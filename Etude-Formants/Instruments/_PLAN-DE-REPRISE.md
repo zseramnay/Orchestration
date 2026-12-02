@@ -5,6 +5,12 @@ date: 2026-10-26
 etat: liste consolidée ; remplace les listes dispersées dans les sept autres documents
 ---
 
+
+<!-- AVERTISSEMENT-JOURNAL -->
+> **Journal antérieur au protocole v1.2 ; statuts à jour dans la fiche.**
+> Les mots « établi », « unisson », « acquis » et les comptes de formants ci-dessous datent d'avant les tests contre le hasard et la marge de détection : voir `PROTOCOLE.md`, `_PERMUTATION-5-CORPUS.md`, `_ROUTE-B-NUL.md`, `_MARGE-DETECTION.md`.
+<!-- /AVERTISSEMENT-JOURNAL -->
+
 # Plan de reprise — la seule liste à tenir
 
 > **Les sept autres documents ne portent plus de liste de travaux.** Tout est ici. Si vous

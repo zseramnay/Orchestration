@@ -5,6 +5,12 @@ date: 2026-10-25
 corpus: SOL2020+Yan_Adds · ZSamples · Xsamples · VO · VN
 ---
 
+
+<!-- AVERTISSEMENT-JOURNAL -->
+> **Journal antérieur au protocole v1.2 ; statuts à jour dans la fiche.**
+> Les mots « établi », « unisson », « acquis » et les comptes de formants ci-dessous datent d'avant les tests contre le hasard et la marge de détection : voir `PROTOCOLE.md`, `_PERMUTATION-5-CORPUS.md`, `_ROUTE-B-NUL.md`, `_MARGE-DETECTION.md`.
+<!-- /AVERTISSEMENT-JOURNAL -->
+
 # Cinq corpus croisés
 
 > **À lire avec** `_REPLICATION.md` (le critère à deux routes) et

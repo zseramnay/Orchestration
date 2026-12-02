@@ -41,6 +41,12 @@ RESUME_DYN = json.load(open(os.path.join(MES, 'Largeur-par-registre',
                                          'largeur-par-registre.json'),
                             encoding='utf-8'))['resume']
 
+# Statut publié (PROTOCOLE.md § 5) : on le lit dans Resultats-v7, pas dans le CSV de C4,
+# dont la colonne « statut » est la route du 27/10 (corrigé le 02/12/2026).
+STATUT = {(r['instrument'], int(float(r['hz']))): r['statut']
+          for r in lire_csv(os.path.join(ETUDE, 'Resultats-v7', 'formants-v7.csv'))}
+
+
 def bloc_lpc(nom):
     L = [r for r in LPC if r['instrument'] == nom and r['rang_percentile']]
     if not L:
@@ -53,15 +59,16 @@ def bloc_lpc(nom):
               '| Formant | Statut | Rang |', '|---|---|---|']
     for r in sorted(L, key=lambda r: float(r['formant_hz'])):
         lignes.append('| {} Hz | {} | {} % |'.format(
-            r['formant_hz'], r['statut'], r['rang_percentile'].replace('.', ',')))
+            r['formant_hz'], STATUT.get((nom, int(float(r['formant_hz']))), '—'),
+            r['rang_percentile'].replace('.', ',')))
     if nom in ANCHE_DOUBLE:
         lignes += ['', '> **Cet instrument est une anche double, et le LPC y échoue par '
                    'construction** : il suppose une source filtrée par une cavité séparable, '
                    'alors que l\'anche et la perce sont couplées et que la résonance de '
                    'l\'anche fait partie de la source. Les six formants des anches doubles '
-                   'sont tous sous la médiane. **Ses formants restent établis par la route A '
-                   '— le critère le plus exigeant — mais ne peuvent pas revendiquer de '
-                   'corroboration LPC.**']
+                   'sont tous sous la médiane. **Ses formants ne peuvent pas revendiquer de '
+                   'corroboration LPC** : leur statut repose sur la seule réplication entre '
+                   'corpus.']
     return '\n'.join(lignes)
 
 def bloc_dyn(nom):
@@ -183,7 +190,7 @@ def bloc_coincidence(nom):
             titre, '',
             '**Non.** {} — soit le hasard, ou moins. Les deux méthodes ne mesurent pas la '
             'même région du spectre : F1 se situe en médiane à 15,5 demi-tons du formant '
-            'établi le plus proche, parce que la méthode 8 ne mesure rien sous 3,2 à 5,7 fois '
+            'retenu le plus proche, parce que la méthode 8 ne mesure rien sous 3,2 à 5,7 fois '
             'f0_min.'.format(pires), '', ref])
     lignes = [titre, '',
               '**Oui, et c\'est le seul cas de l\'étude.** Rapport mesure / témoin :', '',
@@ -217,7 +224,8 @@ def bloc_mel(nom):
     moy = st.mean([int(r['pct_fusion'] or 0) for r in L])
     lignes = ['### Dans la table des mélanges',
               '',
-              '{} paires calculées. **Fusion moyenne : {:.0f} %.** '
+              '{} paires calculées. **Indice acoustique de fusion moyen (méthode 12) : '
+              '{:.0f} %.** Indices calculés, sans validation par l\'écoute. '
               'Voir `../_MELANGES.md`.'.format(len(L), moy),
               '',
               '| Couleur nouvelle avec | | Se fond avec | |', '|---|---|---|---|']
@@ -241,8 +249,8 @@ def main():
                              bloc_coincidence(nom), bloc_mel(nom)) if b]
         if not blocs:
             print('  — {:30s} aucune donnée'.format(nom)); continue
-        section = (DEBUT + '\n## Ce que les travaux des 27 et 28/10/2026 disent de cet '
-                   'instrument\n\n'
+        section = (DEBUT + '\n## Lignes de preuve complémentaires (générées depuis les '
+                   'travaux des 27–28/10/2026)\n\n'
                    + '\n\n'.join(blocs) + '\n\n' + FIN + '\n\n')
         if DEBUT in t:
             t = re.sub(re.escape(DEBUT) + r'.*?' + re.escape(FIN) + r'\n\n',

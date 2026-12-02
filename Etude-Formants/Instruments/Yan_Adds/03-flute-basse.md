@@ -36,82 +36,63 @@ version_mesure: 2026-10-23-wav-v1
 
 # Flûte basse
 
-> ## Statut des formants — protocole v1.0 (PROTOCOLE.md § 5)
+> ## Statut des formants — protocole v1.2 (PROTOCOLE.md § 5)
 >
 > Cinq corpus confrontés. Provenance de ce corpus : **VSL / ConTimbre / perso (Yan_Adds)**.
 >
-> Aucun formant retenu dans ce corpus. Statut : **indéterminé** tant que la marge de détection (PROTOCOLE.md § 6.3) n'est pas mesurée — un résultat négatif n'est publiable comme « non détecté » qu'avec elle.
+> **Sensibilité** (PROTOCOLE.md § 6.3) : la méthode 8 n'explore ici que 2216–5583 Hz (16 demi-tons). Un renforcement de 1/3 d'octave y est retenu dans 100 % des positions à 6 dB et 100 % à 12 dB : un formant réel peut donc échapper à un corpus et pas à un autre.
+>
+> Aucun formant retenu dans ce corpus. Statut de l'instrument : **observé hors SOL** — candidats retenus dans Xsamples (1567 Hz · 4974 Hz), ZSamples (2792 Hz · 3726 Hz), sans accord entre corpus.
 >
 > **répliqué** : ≥ 3 corpus de provenances distinctes · **probable** : q ≤ 0,10 dans un test contre le hasard · **observé** : vu, mais non distinguable du hasard (ce n'est pas une réfutation). Voir `PROTOCOLE.md`, `_PERMUTATION-5-CORPUS.md`, `_ROUTE-B-NUL.md`.
 >
 > `etendue_residu` dans l'en-tête **n'est pas une largeur de bande** : c'est l'étendue du résidu de la méthode 8, souvent une butée de plage. Les largeurs mesurées sont dans `_LARGEURS-DE-BANDE.md`.
 
-## Aucun formant retenu — corpus insuffisant et classe B
+## Mesure
 
-> **Méthode 8 appliquée — aucun formant retenu.** Voir `00-METHODE.md`.
+### Méthode et domaine
 
-Deux causes se cumulent, et il importe de ne pas les confondre.
+Méthode 8, selon `PROTOCOLE.md`, sur 39 échantillons. La méthode explore **2 216–5 583 Hz**
+dans SOL (16 demi-tons). Malgré la petite taille du corpus, la sensibilité y est bonne : un
+renforcement de 1/3 d'octave est retenu dans toutes les positions dès 4 dB (6 dB pour les
+largeurs de 1/6 et 2/3 d'octave ; `_MARGE-DETECTION.md`). Sous 2 216 Hz, rien n'est mesuré.
 
-**Cause structurelle.** La flûte basse est de classe B, ρ = 0,84 : son spectre suit la
-hauteur. L'écart-type de l'enveloppe vraie, σ = 776 Hz, est le deuxième plus élevé du
-corpus des bois après le piccolo. Comme pour toute la famille, l'invariant pertinent est la
-coupure, non une résonance de corps.
+### Formants
 
-**Cause contingente.** Le corpus ne compte que **39 échantillons**. C'est trop peu pour
-peupler les groupes de rang harmonique du test d'indépendance : le seul candidat détecté
-n'atteint 4 notes distinctes dans aucun groupe, contre 5 requises. La conclusion « aucun
-formant » est donc ici moins solide que pour le piccolo, où elle reposait sur 111
-échantillons et sur un argument de principe. **Un corpus élargi pourrait changer ce
-résultat.**
+**Aucun formant retenu dans SOL.** Le seul candidat, vers 2 635 Hz, a un résidu quasi nul
+dans tous les groupes de rang et il est rejeté.
 
-## Candidat rejeté
+D'autres corpus retiennent des candidats, mais **sans accord** entre eux :
 
-| Zone | Résidu | k = 4–7 | k = 8–15 | k ≥ 16 | Robustesse | Verdict |
-|---|---|---|---|---|---|---|
-| 2 635 Hz | +1,0 dB | +0,1 | 0,0 | +0,9 | non | **rejeté** |
-
-Les résidus sont quasi nuls sur tous les groupes de rang : ce n'est pas un problème de
-couverture mais une absence de signal. Le rejet est franc.
-
-## Descripteurs valides
-
-| Descripteur | Valeur | Lecture |
-|---|---|---|
-| **Pente spectrale médiane** | **−12,5 dB/octave** (σ 4,7) | près de deux fois plus plate que le piccolo |
-| Harmoniques par note | 29 [10–83] | spectre riche |
-| Balance impair − pair | −4,0 dB | tuyau ouvert |
-| Enveloppe vraie | 420 Hz, σ 776 | σ considérable : pas de formant fixe |
-
-La pente est le résultat le plus parlant. À −12,5 dB/octave contre −21,2 pour le piccolo et
-−18,3 pour la grande flûte, elle quantifie précisément ce que l'on décrit comme un « son
-chaud et soufflé, plus riche en harmoniques » : la flûte basse conserve beaucoup plus
-d'énergie dans l'aigu relatif. La dispersion σ = 4,7 traduit en outre une forte variation
-selon la dynamique et le souffle.
-
-C'est un bon exemple de ce que l'abandon du formant fait gagner : la pente décrit
-l'instrument mieux que ne le faisait un F1 de 301 Hz, qui était la zone de la fondamentale.
-
-## Comparaison avec la littérature
-
-| Source | Valeur annoncée | Notre mesure | Lecture |
+| Corpus | Candidats retenus | Domaine exploré | Marge |
 |---|---|---|---|
-| Yan_Adds (ancien) | F1 = 301 ± 92 Hz, /u/ | — | zone de la fondamentale, pas un formant |
-| Ancien Fp | 1 338 Hz | — | artefact de fenêtre |
-| Backus, Giesler, Meyer | aucune donnée | — | instrument non étudié dans les sources classiques |
+| SOL | — | 2 216–5 583 Hz | 4 dB |
+| Xsamples | 1 567 · 4 974 Hz | 987–5 583 Hz | 6 dB |
+| ZSamples | 2 792 · 3 726 Hz | 2 216–5 583 Hz | non atteinte (33 % à 6 dB) |
+| VO | — | — | — |
 
-Aucune source académique classique ne traite la flûte basse. Il n'y a donc rien à confirmer
-ni à contredire, et les valeurs antérieures ne reposaient que sur le pipeline `specenv`.
+Statut de l'instrument : **observé hors SOL**.
 
-## Registres
+### Descripteurs globaux
 
-Non défini dans `Data/registres.md`. À établir.
+| Descripteur | Valeur |
+|---|---|
+| Pente spectrale médiane | −12,5 dB/octave (σ 4,7) |
+| Harmoniques par note | 29 [10–83] |
+| Balance impair − pair | −4,0 dB |
+| Enveloppe vraie (méthode 6) | 420 Hz, σ 776 Hz |
+| ρ hauteur (SOL · ZSamples · Xsamples · VO) | 0,84 · 0,93 · 0,84 · 0,85 |
+
+### Registres
+
+Non définis dans `Data/registres.md`.
 
 <!-- DEBUT-TRAVAUX-27-10 -->
-## Ce que les travaux des 27 et 28/10/2026 disent de cet instrument
+## Lignes de preuve complémentaires (générées depuis les travaux des 27–28/10/2026)
 
 ### Dans la table des mélanges
 
-18 paires calculées. **Fusion moyenne : 15 %.** Voir `../_MELANGES.md`.
+18 paires calculées. **Indice acoustique de fusion moyen (méthode 12) : 15 %.** Indices calculés, sans validation par l'écoute. Voir `../_MELANGES.md`.
 
 | Couleur nouvelle avec | | Se fond avec | |
 |---|---|---|---|
@@ -121,31 +102,34 @@ Non défini dans `Data/registres.md`. À établir.
 
 <!-- FIN-TRAVAUX-27-10 -->
 
-## Observations pour l'orchestration
+## Interprétation acoustique
 
-À compléter. Pistes ouvertes :
+Le spectre suit la hauteur dans les quatre corpus (ρ de 0,84 à 0,93). Dans SOL, la marge
+permet une conclusion bornée : **aucun renforcement de 6 dB ou plus entre 2,2 et 5,6 kHz**.
+Le 4 974 Hz de Xsamples tombe dans cette bande. S'il est réel, il est plus faible que 4 dB
+dans SOL, ou propre à l'enregistrement de Xsamples. Les quatre candidats des autres corpus ne
+s'accordent pas entre eux.
 
-- L'ancienne étude annonçait une « excellente » convergence flûte basse–clarinette basse à
-  Δ = 22 Hz (301 contre 323 Hz). Les deux valeurs étant des zones de fondamentale et non
-  des formants, cette convergence est à reprendre entièrement. Elle n'est ni confirmée ni
-  infirmée : elle n'a simplement jamais été mesurée.
-- La pente très plate suggère un rôle de soutien harmonique plutôt que de projection
-  mélodique dans les mélanges, hypothèse à tester par la méthode 12.
+La fiche du 23/10 attribuait le négatif à l'insuffisance du corpus (39 échantillons). La
+marge corrige ce point : pour la détection, 39 notes suffisent dans cette bande. En revanche,
+sous 2,2 kHz, la question reste ouverte.
 
-## Graphiques
+La **pente** est le descripteur le plus parlant : −12,5 dB/octave, contre −21,2 pour le
+piccolo et −18,3 pour la flûte. La flûte basse garde beaucoup plus d'énergie dans ses
+harmoniques élevés relatifs. Aucune source classique (Backus, Giesler, Meyer) ne traite
+l'instrument.
 
-Aucun à ce stade. Figures prévues dans `../Versions-html-and-docx/media/` :
+## Hypothèse d'orchestration
 
-| Fichier prévu | Contenu |
-|---|---|
-| `flute_basse_composite.png` | enveloppe composite, avec la couverture par bande montrant l'insuffisance du corpus |
-| `flutes_pentes.png` | comparaison des quatre pentes de la famille (piccolo → contrebasse) — figure de famille |
-
-La seconde figure est à partager avec les trois autres flûtes : c'est la pente, et non le
-formant, qui différencie la famille.
+- La convergence flûte basse–clarinette basse annoncée par l'ancienne étude (« Δ = 22 Hz »)
+  comparait deux zones de fondamentale. Elle n'a jamais été mesurée et ne peut être ni
+  affirmée ni niée.
+- La pente plate **suggère** un rôle de soutien harmonique dans les mélanges plutôt que de
+  projection. Hypothèse à tester par la méthode 12 puis à l'écoute.
 
 ## Journal
 
-- **2026-10-23** — Aucun formant retenu. À distinguer du piccolo : ici la cause principale
-  est l'insuffisance du corpus (39 échantillons), non un argument de principe. À revoir si
-  le corpus est élargi.
+- **2026-10-23** — Aucun formant retenu ; négatif attribué à l'insuffisance du corpus.
+- **2026-12-02** — Marge mesurée : 4 dB dans SOL entre 2,2 et 5,6 kHz. Candidats non
+  concordants dans Xsamples et ZSamples : statut **observé hors SOL**. Fiche réécrite selon
+  `PROTOCOLE.md` v1.2. Version antérieure : commit `14d82d7`.

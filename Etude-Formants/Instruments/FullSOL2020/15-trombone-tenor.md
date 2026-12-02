@@ -36,9 +36,11 @@ version_mesure: 2026-10-23-wav-v1
 
 # Trombone ténor
 
-> ## Statut des formants — protocole v1.0 (PROTOCOLE.md § 5)
+> ## Statut des formants — protocole v1.2 (PROTOCOLE.md § 5)
 >
 > Cinq corpus confrontés. Provenance de ce corpus : **IRCAM (FullSOL2020)**.
+>
+> **Sensibilité** (PROTOCOLE.md § 6.3) : la méthode 8 n'explore ici que 440–5583 Hz (44 demi-tons). Un renforcement de 1/3 d'octave y est retenu dans 44 % des positions à 6 dB et 89 % à 12 dB : un formant réel peut donc échapper à un corpus et pas à un autre.
 >
 > | Formant | Statut | Corpus au même point de grille | Test contre le hasard |
 > |---|---|---|---|
@@ -51,95 +53,46 @@ version_mesure: 2026-10-23-wav-v1
 >
 > `etendue_residu` dans l'en-tête **n'est pas une largeur de bande** : c'est l'étendue du résidu de la méthode 8, souvent une butée de plage. Les largeurs mesurées sont dans `_LARGEURS-DE-BANDE.md`.
 
-## Méthode retenue, et pourquoi
+## Mesure
 
-> **Méthode 8 — quatre formants retenus, aucun rejeté. Classe A nettement établie.**
-> Voir `00-METHODE.md`.
+### Méthode et domaine
 
-Le trombone ténor est, avec le trombone basse, le cuivre dont le caractère de classe A est
-le mieux établi : **ρ = 0,27**, du même ordre que le hautbois. Contrairement au cor et à la
-trompette, son spectre ne suit ni la hauteur ni fortement la dynamique — la dispersion de
-pente n'est que de 2,5 dB/octave, contre 5,0 pour la trompette.
+Méthode 8, selon `PROTOCOLE.md`, sur 117 échantillons (62 harmoniques par note en médiane). La
+méthode explore **440–5 583 Hz** (44 demi-tons). Un renforcement de 1/3 d'octave y est retenu
+dans 44 % des positions à 6 dB et 89 % à 12 dB (`_MARGE-DETECTION.md`).
 
-Avec 117 échantillons, une médiane de **62 harmoniques par note** et une enveloppe vraie
-très stable (538 Hz, σ = 174 Hz), toutes les conditions sont réunies. C'est le seul cuivre
-dont **les quatre candidats détectés passent les deux tests de rejet** : aucun rejet, aucun
-cas fragile.
+### Formants
 
-Comme pour tous les cuivres, l'analyse par dynamique reste souhaitable, mais elle est ici
-moins urgente.
-
-## Formants
-
-| Zone | Résidu | Largeur −3 dB | Notes distinctes | Verdict |
+| Zone | Note | Résidu | Notes distinctes | Statut |
 |---|---|---|---|---|
-| **830 Hz** | +3,3 dB | 415–4 695 Hz | 14 | **retenu** |
-| **1 567 Hz** | +3,9 dB | 622–4 183 Hz | 23 | **retenu** |
-| **2 091 Hz** | +3,2 dB | 415–4 974 Hz | 27 | **retenu** |
-| **3 134 Hz** | +3,9 dB | 622–4 183 Hz | 32 | **retenu** |
+| **830 Hz** | Sol♯5 | +3,3 dB | 14 | **répliqué** — SOL, ZSamples, Xsamples et VO au même point (zone à 835 Hz) |
+| 1 567 Hz | Sol6 | +3,9 dB | 23 | observé — ZSamples à un demi-ton, sans couple strict |
+| 2 091 Hz | Do7 | +3,2 dB | 27 | observé — Xsamples à un demi-ton ; LPC mai26 à 2 120 Hz |
+| 3 134 Hz | Sol7 | +3,9 dB | 32 | observé (SOL seul) |
 
-## Tests de rejet
+Le **830 Hz est le formant le mieux répliqué de l'étude** : quatre corpus de provenances
+distinctes au même point de grille, q ≤ 0,001 sous les deux modèles nuls
+(`_PERMUTATION-5-CORPUS.md`). Dans SOL, son résidu varie de moins de 1 dB d'un groupe de rang
+à l'autre (+3,5 à +3,8 dB). Les étendues de résidu des quatre formants sont larges et se
+recouvrent (415–4 974 Hz).
 
-| Zone | k = 2–3 | k = 4–7 | k = 8–15 | k ≥ 16 | Robustesse |
-|---|---|---|---|---|---|
-| 830 Hz | +3,7 | +3,8 | +3,5 | — | oui |
-| 1 567 Hz | — | +4,3 | +4,1 | +3,3 | oui |
-| 2 091 Hz | — | +2,2 | +2,3 | +2,6 | oui |
-| 3 134 Hz | — | +4,6 | +4,4 | +3,4 | oui |
+### Descripteurs globaux
 
-La régularité est remarquable : pour chaque formant, le résidu varie de moins de 1 dB entre
-les groupes de rang. C'est la signature d'une résonance véritablement indépendante de la
-hauteur — le critère est satisfait non pas de justesse mais largement.
+| Descripteur | Valeur |
+|---|---|
+| Pente spectrale médiane | −15,6 dB/octave (σ 2,5) |
+| Harmoniques par note | 62 [20–90] |
+| Balance impair − pair | −2,8 dB |
+| Enveloppe vraie (méthode 6) | 538 Hz, σ 174 Hz ; aucun pic sur un harmonique |
+| ρ hauteur (SOL · ZSamples · Xsamples · VO) | 0,27 · 0,60 · 0,21 · 0,52 |
 
-En revanche, les bandes à −3 dB sont larges et se recouvrent. Les quatre formants forment
-peut-être une série de modes plutôt que quatre résonances indépendantes : leurs positions
-(830, 1 567, 2 091, 3 134 Hz) sont approximativement dans les rapports 1 : 1,9 : 2,5 : 3,8.
-À examiner.
+### Registres
 
-## Descripteurs globaux
-
-| Descripteur | Valeur | Lecture |
-|---|---|---|
-| Pente spectrale médiane | −15,6 dB/octave (σ 2,5) | régulière, peu sensible à la dynamique |
-| Harmoniques par note | 62 [20–90] | spectre très riche |
-| Balance impair − pair | −2,8 dB | tuyau cylindrique à pavillon |
-| Enveloppe vraie (méthode 6) | 538 Hz, **σ 174** | stable |
-| Fraction de pics sur un harmonique | **0 %** | ordre adaptatif valide |
-
-## Comparaison avec la littérature
-
-| Source | Valeur annoncée | Notre mesure | Accord |
-|---|---|---|---|
-| Backus (1969) | 500 Hz | env. vraie 538 Hz | **bon** |
-| Giesler (1985) | 520–600 Hz, *o-ähnlich* | env. vraie 538 Hz | **bon** |
-| Meyer (2009) | 480–600 Hz et ~1 200 Hz | env. vraie 538 Hz ; formant 1 567 Hz | **bon** |
-| Ancien pipeline `specenv` | F1 = 237 Hz, zone /u/ | — | zone de la fondamentale |
-| Ancien Fp | 1 218 Hz | formant retenu 1 567 Hz | proche |
-
-Le cas du trombone est instructif sur le plan du diagnostic. L'ancienne étude relevait que
-« Backus 500, Giesler 520–600 et Meyer 480–600 correspondent au Fp = 1 218 Hz, pas au F1
-strict » de 237 Hz, et en concluait que « sa fusion avec les instruments de la zone /o/ opère
-via le Fp ». Ce raisonnement était bancal : il rapprochait des valeurs de 500 Hz d'un Fp de
-1 218 Hz, soit plus d'une octave d'écart, en invoquant un mécanisme non mesuré.
-
-La mesure actuelle tranche : **les trois sources classiques avaient raison**, et c'est notre
-enveloppe vraie à 538 Hz qui le confirme. Le F1 de 237 Hz était la zone de la fondamentale,
-et le Fp de 1 218 Hz une mesure de pente bornée. Les sources n'avaient pas besoin d'être
-réconciliées par un mécanisme : elles étaient simplement justes.
-
-## Registres
-
-`Data/registres.md` : sons pédale E1–A#1 · grave A#1–E3 · médium E3–E4 · aigu au-dessus.
-
-Mesure par registre : non effectuée.
-
-Note sur l'ancienne analyse par registre : elle donnait F1 = 215 Hz au grave, 301 Hz au
-médium et 431 Hz à l'aigu — une progression qui suit les fondamentales des registres. La
-« convergence exacte Δ = 0 Hz » annoncée entre le trombone grave et le chalumeau de la
-clarinette était donc la rencontre de deux zones de fondamentale.
+`Data/registres.md` : sons pédale E1–A#1 · grave A#1–E3 · médium E3–E4 · aigu au-dessus. Les
+formants n'ont pas été mesurés par registre ni par nuance.
 
 <!-- DEBUT-TRAVAUX-27-10 -->
-## Ce que les travaux des 27 et 28/10/2026 disent de cet instrument
+## Lignes de preuve complémentaires (générées depuis les travaux des 27–28/10/2026)
 
 ### Corroboration par le LPC, note par note
 
@@ -147,7 +100,7 @@ Rang du formant dans son propre spectre : 50 % signifie que les deux méthodes n
 
 | Formant | Statut | Rang |
 |---|---|---|
-| 3134 Hz | 1 corpus | 77,8 % |
+| 3134 Hz | observé | 77,8 % |
 
 ### Effet de la nuance sur la localisation
 
@@ -193,7 +146,7 @@ Témoin : les propres formants de l'instrument transposés de ±2 à ±6 demi-to
 
 ### Dans la table des mélanges
 
-20 paires calculées. **Fusion moyenne : 27 %.** Voir `../_MELANGES.md`.
+20 paires calculées. **Indice acoustique de fusion moyen (méthode 12) : 27 %.** Indices calculés, sans validation par l'écoute. Voir `../_MELANGES.md`.
 
 | Couleur nouvelle avec | | Se fond avec | |
 |---|---|---|---|
@@ -203,38 +156,40 @@ Témoin : les propres formants de l'instrument transposés de ±2 à ±6 demi-to
 
 <!-- FIN-TRAVAUX-27-10 -->
 
-## Observations pour l'orchestration
+## Interprétation acoustique
 
-À compléter. Éléments acquis :
+Le spectre suit peu la hauteur (ρ de 0,21 à 0,60) et sa pente varie peu (σ 2,5). C'est
+compatible avec une résonance fixe (classe A). Le 830 Hz en est la manifestation la plus
+solide de l'étude.
 
-- Le formant à **1 567 Hz est identique à celui de la clarinette en Sib** (1 567 Hz), tous
-  deux validés indépendamment par les deux tests. C'est une convergence inter-familles
-  précise, qui mériterait d'être testée à l'écoute : la doublure trombone–clarinette n'est
-  pas un lieu commun du répertoire, et si cette convergence se confirme perceptivement, ce
-  serait un résultat neuf plutôt qu'une confirmation.
-- Les doublures annoncées antérieurement avec les tubas et le contrebasson à Δ = 11 Hz
-  reposaient toutes sur des F1 dans des bins voisins, autour de 226–237 Hz, c'est-à-dire sur
-  des zones de fondamentale. À reprendre entièrement.
-- La zone 2 091 Hz rapproche le trombone du cor (2 216 Hz) et du cor anglais (2 216 Hz).
-- L'homogénéité du pupitre de trombones est confirmée autrement que par l'ancienne étude :
-  voir le fichier du trombone basse, dont deux formants sur trois sont très proches.
+La littérature place le formant du trombone plus bas : Backus 500 Hz, Giesler 520–600 Hz,
+Meyer 480–600 Hz (et ~1 200 Hz). Le 830 Hz en est à **5,5 à 9,5 demi-tons** : il ne s'agit pas
+de la même région. Le pic d'enveloppe vraie (538 Hz) tombe, lui, dans la zone des sources.
+Mais c'est une mesure note par note, pas un formant validé, et la méthode 8 ne retient rien
+vers 500–600 Hz. Lecture prudente : les sources sont **compatibles** avec l'enveloppe vraie,
+et le 830 Hz répliqué est une région que les sources consultées ne décrivent pas.
 
-## Graphiques
+Les quatre zones de SOL sont approximativement dans les rapports 1 : 1,9 : 2,5 : 3,8. Ce peut
+être une série de modes d'un même résonateur. Rien ne le démontre.
 
-Aucun à ce stade. Figures prévues dans `../Versions-html-and-docx/media/` :
+## Hypothèse d'orchestration
 
-| Fichier prévu | Contenu |
-|---|---|
-| `trombone_composite.png` | enveloppe composite — quatre formants, tous retenus : bonne figure de référence |
-| `trombone_rangs.png` | résidu par groupe de rang : illustration de la régularité |
-| `trombones_pupitre.png` | superposition trombone ténor / trombone basse |
-| `trombone_litterature.png` | positions de Backus, Giesler et Meyer reportées sur l'enveloppe vraie |
+- **Le pupitre de trombones.** Le 830 Hz du ténor et le 879 Hz du basse, **tous deux
+  répliqués**, sont à un demi-ton : c'est la **seule région partagée entre formants validés**
+  de toute l'étude (page « Synthèse — le chapitre »). Elle est **compatible avec** l'homogénéité
+  du pupitre. Faute de résolution plus fine qu'un demi-ton, on ne peut pas parler d'unisson,
+  et l'effet perceptif n'est pas testé.
+- Le 1 567 Hz du trombone coïncide avec le 1 567 Hz probable de la clarinette en Si♭, mais
+  celui du trombone n'est qu'observé. La doublure trombone–clarinette reste une **hypothèse
+  à tester à l'écoute**.
+- Les doublures annoncées autrefois avec les tubas et le contrebasson (« Δ = 11 Hz ») et la
+  « convergence exacte » avec le chalumeau de la clarinette comparaient des zones de
+  fondamentale. Elles sont écartées.
 
 ## Journal
 
-- **2026-10-23** — Quatre formants retenus, aucun rejet : seul cas du corpus.
-- **2026-10-23** — Les trois sources classiques (Backus, Giesler, Meyer) sont confirmées par
-  l'enveloppe vraie à 538 Hz. Le raisonnement antérieur, qui les rattachait au Fp de
-  1 218 Hz, est écarté : elles n'avaient pas besoin d'être réconciliées.
-- **2026-10-23** — Formant à 1 567 Hz identique à celui de la clarinette en Sib ;
-  convergence inter-familles à vérifier à l'écoute.
+- **2026-10-23** — Quatre zones retenues dans SOL, aucune rejetée.
+- **2026-10-25** — 830 Hz retrouvé au même point dans ZSamples, Xsamples et VO.
+- **2026-12-02** — Fiche réécrite selon `PROTOCOLE.md` v1.2 : 830 Hz **répliqué** (quatre
+  corpus), les trois autres zones observées. La « confirmation » des sources par l'enveloppe
+  vraie devient une compatibilité. Version antérieure : commit `14d82d7`.

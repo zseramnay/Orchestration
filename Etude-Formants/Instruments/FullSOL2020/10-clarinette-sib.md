@@ -38,9 +38,11 @@ version_mesure: 2026-10-23-wav-v1
 
 # Clarinette en Sib
 
-> ## Statut des formants — protocole v1.0 (PROTOCOLE.md § 5)
+> ## Statut des formants — protocole v1.2 (PROTOCOLE.md § 5)
 >
 > Cinq corpus confrontés. Provenance de ce corpus : **IRCAM (FullSOL2020)**.
+>
+> **Sensibilité** (PROTOCOLE.md § 6.3) : la méthode 8 n'explore ici que 1108–5583 Hz (28 demi-tons). Un renforcement de 1/3 d'octave y est retenu dans 43 % des positions à 6 dB et 71 % à 12 dB : un formant réel peut donc échapper à un corpus et pas à un autre.
 >
 > | Formant | Statut | Corpus au même point de grille | Test contre le hasard |
 > |---|---|---|---|
@@ -51,101 +53,47 @@ version_mesure: 2026-10-23-wav-v1
 >
 > `etendue_residu` dans l'en-tête **n'est pas une largeur de bande** : c'est l'étendue du résidu de la méthode 8, souvent une butée de plage. Les largeurs mesurées sont dans `_LARGEURS-DE-BANDE.md`.
 
-## Méthode retenue, et pourquoi
+## Mesure
 
-> **Méthode 8 — deux formants retenus. Réconcilie deux sources que l'ancienne étude
-> croyait contradictoires.** Voir `00-METHODE.md`.
+### Méthode et domaine
 
-La clarinette en Sib est de classe B — ρ = 0,77, son spectre suit largement la hauteur, et
-l'ancienne étude avait raison sur ce point : « pas de formant fixe » au sens d'une résonance
-de corps unique. Mais avec 126 échantillons et une médiane de 22 harmoniques par note,
-l'agrégation détecte des zones de renforcement réelles, d'où la mention « partielle ».
+Méthode 8, selon `PROTOCOLE.md`, sur 126 échantillons. La méthode explore **1 108–5 583 Hz**
+(28 demi-tons). Un renforcement de 1/3 d'octave y est retenu dans 43 % des positions à 6 dB
+et 71 % à 12 dB (`_MARGE-DETECTION.md`).
 
-Le résultat le plus important de cet instrument est une réconciliation. L'ancienne étude
-présentait Backus et Meyer (1 500 Hz) comme contredisant Giesler (3 000–4 000 Hz), et
-expliquait l'écart par le fait que chaque source « capturait un registre différent ». La
-mesure montre autre chose : **les deux sources mesuraient deux formants réels et distincts
-du même instrument.**
+### Formants
 
-| Source | Valeur | Notre mesure | Accord |
-|---|---|---|---|
-| Backus (1969) et Meyer (2009) | 1 500 Hz | **1 567 Hz** | **excellent** |
-| Giesler (1985) | 3 000–4 000 Hz | **3 517 Hz** | **excellent** |
-
-Les deux passent les deux tests de rejet indépendamment. Il n'y avait pas de désaccord à
-expliquer, seulement deux formants à distinguer.
-
-## Formants
-
-| Zone | Résidu | Largeur −3 dB | Notes distinctes | Verdict |
-|---|---|---|---|---|
-| **1 567 Hz** | +6,7 dB | 1 108–1 759 Hz | 8 | **retenu** |
-| **3 517 Hz** | +4,9 dB | 2 792–5 915 Hz | 22 | **retenu** |
-| 4 974 Hz | +4,0 dB | 2 635–5 915 Hz | 26 | fragile |
-
-## Tests de rejet
-
-| Zone | k = 2–3 | k = 4–7 | k = 8–15 | k ≥ 16 | Robustesse |
+| Zone | Note | Résidu | Notes distinctes | Statut | Preuve |
 |---|---|---|---|---|---|
-| 1 567 Hz | +11,3 | +6,6 | +5,1 | — | oui |
-| 3 517 Hz | +7,5 | +5,0 | +3,8 | +6,8 | oui |
-| 4 974 Hz | — | +5,9 | +5,5 | +2,8 | **non** |
-| 1 108 Hz | **+15,4** | +4,3 | — | — | **non** |
+| **1 567 Hz** | Sol6 | +6,7 dB | 8 | **probable** | route B : cepstre mai26 1 636 Hz, Backus/Meyer 1 500 Hz, carte vocalique 1 498 Hz (q = 0,10) ; aucun autre corpus |
+| 3 517 Hz | La7 | +4,9 dB | 22 | observé | route A : SOL + ZSamples au même point ; Xsamples à 3 726 Hz ; q = 0,21 |
+| 4 974 Hz | Ré♯8 | +4,0 dB | 26 | `fragile-cr` (test de fenêtre) | — |
 
-Le rejet de 1 108 Hz mérite attention. Son résidu de +15,4 dB aux rangs 2–3 est le plus
-élevé de tout le corpus, mais il s'effondre à +4,3 dB aux rangs 4–7 et n'est robuste à aucun
-changement de fenêtre. C'est la signature d'un effet de hauteur : les notes dont
-l'harmonique 2 ou 3 tombe vers 1 100 Hz sont les notes du registre de gorge et du clairon,
-et c'est leur propre comportement qui est mesuré, non une résonance de l'instrument. Noter
-que 1 108 Hz se situe par ailleurs dans la bande à −3 dB du formant retenu à 1 567 Hz : il
-peut aussi s'agir du flanc de celui-ci.
+Le candidat de 1 108 Hz est rejeté : +15,4 dB aux rangs 2–3, mais +4,3 dB aux rangs 4–7, et il
+n'est robuste à aucune fenêtre. C'est la signature d'un effet de hauteur, ou du flanc du
+renforcement de 1 567 Hz.
 
-## Descripteurs globaux
+Le LPC note à note place 3 517 Hz au 74e centile de son propre spectre et 1 567 Hz au 29e
+(`_APPARIEMENT-LPC.md`).
 
-| Descripteur | Valeur | Lecture |
-|---|---|---|
-| Pente spectrale médiane | −18,5 dB/octave (σ 5,4) | forte dispersion : registres contrastés |
-| Harmoniques par note | 22 [7–74] | correct |
-| **Balance impair − pair** | **+0,7 dB** | positive, mais la plus faible des clarinettes |
-| Enveloppe vraie (méthode 6) | 678 Hz, σ 531 | σ élevé : classe B confirmée |
+### Descripteurs globaux
 
-La balance de +0,7 dB seulement est un résultat à souligner : la clarinette en Sib est, des
-quatre clarinettes, celle dont la dominance des harmoniques impairs est la **moins** marquée
-(+0,7 contre +4,2, +4,5 et +5,1 dB). Mesurée sur toute la tessiture, la dominance impaire
-s'atténue parce que le registre du clairon et le suraigu, où l'instrument joue sur le
-troisième mode, y contribuent autant que le chalumeau. C'est une raison supplémentaire de
-mener l'analyse par registre.
+| Descripteur | Valeur |
+|---|---|
+| Pente spectrale médiane | −18,5 dB/octave (σ 5,4) |
+| Harmoniques par note | 22 [7–74] |
+| Balance impair − pair | +0,7 dB |
+| Enveloppe vraie (méthode 6) | 678 Hz, σ 531 Hz |
+| ρ hauteur (SOL · ZSamples · Xsamples · VO) | 0,77 · 1,0 · 0,68 · 0,82 |
+| Coude spectral (`_COUPURE-BENADE.md`) | 2 094 · 2 078 · 1 970 · 2 013 Hz sur quatre corpus |
 
-## Comparaison avec la littérature
+### Registres
 
-| Source | Valeur annoncée | Notre mesure | Accord |
-|---|---|---|---|
-| Backus (1969) | 1 500 Hz | 1 567 Hz | **excellent** |
-| Meyer (2009) | 1 500 Hz | 1 567 Hz | **excellent** |
-| Giesler (1985) | 3 000–4 000 Hz, *i-ähnlich* | 3 517 Hz | **excellent** |
-| Ancien pipeline `specenv` | F1 = 463 Hz, zone /o/ | — | hauteur médiane (rapport 0,88) |
-| Ancien Fp | 1 412 Hz | 1 567 Hz | proche |
-| Cepstre mai 2026 (ordre 80) | 1 442 Hz, 44 % sur un harmonique | 1 567 Hz | proche mais non valide |
-
-L'ancien F1 de 463 Hz plaçait la clarinette dans la zone /o/, et c'est ce qui fondait sa
-« convergence quasi-parfaite Δ = 11 Hz » avec le cor anglais (452 Hz). Les deux valeurs
-étant des médianes de tessiture dans des bins voisins, cette convergence est écartée.
-
-## Registres
-
-`Data/registres.md` : chalumeau D3–D4 · gorge D#4–G#4 · clairon A4–A#5 · suraigu à partir
-de B5.
-
-Mesure par registre : **non effectuée, et prioritaire pour cet instrument** — c'est la
-famille où la dispersion de pente et la variation de la balance impair/pair l'exigent le
-plus.
-
-L'ancienne analyse par registre donnait F1 = 215 Hz au chalumeau, 355 Hz à la gorge, 581 Hz
-au clairon et 1 152 Hz au suraigu : une progression qui suit exactement les fondamentales
-des registres. Ce n'étaient pas des formants.
+`Data/registres.md` : chalumeau D3–D4 · gorge D#4–G#4 · clairon A4–A#5 · suraigu à partir de
+B5. Les formants n'ont pas été mesurés registre par registre.
 
 <!-- DEBUT-TRAVAUX-27-10 -->
-## Ce que les travaux des 27 et 28/10/2026 disent de cet instrument
+## Lignes de preuve complémentaires (générées depuis les travaux des 27–28/10/2026)
 
 ### Corroboration par le LPC, note par note
 
@@ -153,8 +101,8 @@ Rang du formant dans son propre spectre : 50 % signifie que les deux méthodes n
 
 | Formant | Statut | Rang |
 |---|---|---|
-| 1567 Hz | 1 corpus | 29,4 % |
-| 3517 Hz | route A | 73,5 % |
+| 1567 Hz | probable | 29,4 % |
+| 3517 Hz | observé | 73,5 % |
 
 ### Effet de la nuance sur la localisation
 
@@ -168,13 +116,13 @@ Part de pics **non localisables** — l'enveloppe n'y redescend pas de 3 dB des 
 
 ### La carte vocalique corrobore-t-elle les formants ?
 
-**Non.** F2 6,7 % contre 5,7 % au témoin — soit le hasard, ou moins. Les deux méthodes ne mesurent pas la même région du spectre : F1 se situe en médiane à 15,5 demi-tons du formant établi le plus proche, parce que la méthode 8 ne mesure rien sous 3,2 à 5,7 fois f0_min.
+**Non.** F2 6,7 % contre 5,7 % au témoin — soit le hasard, ou moins. Les deux méthodes ne mesurent pas la même région du spectre : F1 se situe en médiane à 15,5 demi-tons du formant retenu le plus proche, parce que la méthode 8 ne mesure rien sous 3,2 à 5,7 fois f0_min.
 
 Témoin : les propres formants de l'instrument transposés de ±2 à ±6 demi-tons, ce qui conserve leur nombre et leur espacement. Voir `../_COINCIDENCES-F2.md`.
 
 ### Dans la table des mélanges
 
-21 paires calculées. **Fusion moyenne : 18 %.** Voir `../_MELANGES.md`.
+21 paires calculées. **Indice acoustique de fusion moyen (méthode 12) : 18 %.** Indices calculés, sans validation par l'écoute. Voir `../_MELANGES.md`.
 
 | Couleur nouvelle avec | | Se fond avec | |
 |---|---|---|---|
@@ -184,43 +132,48 @@ Témoin : les propres formants de l'instrument transposés de ±2 à ±6 demi-to
 
 <!-- FIN-TRAVAUX-27-10 -->
 
-## Observations pour l'orchestration
+## Interprétation acoustique
 
-À compléter. Éléments acquis et pistes :
+Le spectre suit largement la hauteur (classe B). Le descripteur le **mieux répliqué** de
+l'instrument n'est pas un formant mais le **coude spectral**, stable vers 2 kHz dans quatre
+corpus, à 1,1 demi-ton près. Il est compatible avec une coupure du réseau de trous latéraux,
+mais l'attribution n'est pas démontrée : le violon, sans trous, donne un coude aussi stable.
 
-- **Flûte–clarinette à l'octave, flûte au-dessus**, l'une des doublures les plus employées
-  du répertoire classique : la fondamentale de la flûte tombe sur l'harmonique 2 de la
-  clarinette, précisément le partiel pair affaibli par le tuyau cylindrique fermé. La flûte
-  comble le spectre lacunaire de la clarinette. La balance mesurée, −4,2 dB pour la flûte
-  contre +0,7 dB pour la clarinette, donne la base quantitative du raisonnement. Ce mécanisme
-  est invisible à toute comparaison F1 contre F1.
-- **Flûte–clarinette à l'unisson** : deux instruments de classe B jouant la même note ont par
-  construction le même pic suiveur. La convergence est réelle et triviale, et l'ancienne
-  matrice ne pouvait pas la voir puisqu'elle comparait des médianes globales.
-- Le formant à 3 517 Hz est proche du candidat de la clarinette en Mib (3 320 Hz) : parenté
-  de famille probable, à confirmer quand le corpus de la Mib sera élargi.
-- La convergence cor anglais–clarinette Sib de l'ancienne étude est écartée.
+Les deux zones de renforcement sont **compatibles** avec la littérature :
 
-## Graphiques
+- **1 567 Hz** est à 0,8 demi-ton du 1 500 Hz de Backus et Meyer. C'est le seul formant de
+  l'étude qui réunit trois lignes de preuve indépendantes de la méthode 8. Il n'est retrouvé
+  par aucun autre corpus. Il est « probable », pas répliqué.
+- **3 517 Hz** tombe dans la plage 3 000–4 000 Hz de Giesler. Deux corpus le placent au même
+  point de grille, mais cet accord ne dépasse pas le hasard une fois les cinq corpus pris en
+  compte (`_PERMUTATION-5-CORPUS.md`).
 
-Aucun à ce stade. Figures prévues dans `../Versions-html-and-docx/media/` :
+L'idée que Backus–Meyer et Giesler décrivent **deux régions distinctes** plutôt que des
+valeurs contradictoires reste la lecture la plus simple des mesures. Elle n'est cependant
+établie qu'au niveau « probable » pour l'une et « observé » pour l'autre.
 
-| Fichier prévu | Contenu |
-|---|---|
-| `clarinette_sib_composite.png` | enveloppe composite avec les deux formants retenus |
-| `clarinette_sib_registres.png` | enveloppes par registre — **prioritaire** |
-| `clarinette_sib_litterature.png` | positions de Backus/Meyer et de Giesler reportées sur l'enveloppe composite — figure de réconciliation |
-| `flute_clarinette_peigne.png` | partagée avec la flûte : peignes harmoniques à l'octave |
+La balance impair − pair (+0,7 dB) est la plus faible des clarinettes. C'est compatible avec
+une mesure sur toute la tessiture, où le clairon et le suraigu (troisième mode) diluent la
+dominance impaire du chalumeau.
 
-La figure de réconciliation a une valeur pédagogique forte : elle montre que deux sources
-jugées contradictoires pendant toute l'étude antérieure décrivaient en fait deux formants
-distincts du même instrument.
+## Hypothèse d'orchestration
+
+- **Flûte au-dessus de la clarinette, à l'octave.** La fondamentale de la flûte tombe sur
+  l'harmonique 2 de la clarinette, partiel affaibli par le tuyau fermé (balance −4,2 dB pour
+  la flûte, +0,7 dB pour la clarinette). La flûte **pourrait** combler ce creux. Mesurée sur
+  toute la tessiture, la dominance impaire de la Si♭ est toutefois faible : l'effet serait à
+  chercher surtout au chalumeau. Hypothèse à tester par registre.
+- La convergence cor anglais–clarinette « Δ = 11 Hz » de l'ancienne étude comparait deux
+  médianes de tessiture. Elle est écartée.
+- Le 3 517 Hz de la Si♭ et le 3 320 Hz de la Mi♭ (fragile) **suggèrent** une région commune
+  à la famille. Ce n'est pas établi.
 
 ## Journal
 
-- **2026-10-23** — Deux formants retenus : 1 567 Hz (Backus, Meyer) et 3 517 Hz (Giesler).
-  Le désaccord supposé entre ces sources est levé : ce sont deux formants réels.
-- **2026-10-23** — Candidat à 1 108 Hz rejeté malgré un résidu de +15,4 dB aux rangs 2–3 :
-  effet de hauteur caractéristique, ou flanc du formant à 1 567 Hz.
-- **2026-10-23** — Balance impair/pair de +0,7 dB seulement, la plus faible des clarinettes,
-  parce que la mesure porte sur toute la tessiture et non sur le seul chalumeau.
+- **2026-10-23** — Zones à 1 567 et 3 517 Hz ; le « désaccord » Backus–Meyer / Giesler relu
+  comme deux régions distinctes. Candidat à 1 108 Hz rejeté (effet de hauteur).
+- **2026-10-28** — Coude spectral stable sur quatre corpus (tâche C10).
+- **2026-12-02** — Fiche réécrite selon `PROTOCOLE.md` v1.2 : 1 567 Hz **probable** (route B),
+  3 517 Hz observé (accord à deux corpus non distinguable du hasard). Les accords
+  « excellents » avec la littérature deviennent des compatibilités chiffrées. Version
+  antérieure : commit `14d82d7`.

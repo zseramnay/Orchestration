@@ -10,6 +10,12 @@ donnees: Etude-Formants/Mesures/Registres-Pedale/
 figure: Site-v2/figures/synthese-registres-pedale.png
 ---
 
+
+<!-- AVERTISSEMENT-JOURNAL -->
+> **Journal antérieur au protocole v1.2 ; statuts à jour dans la fiche.**
+> Les mots « établi », « unisson », « acquis » et les comptes de formants ci-dessous datent d'avant les tests contre le hasard et la marge de détection : voir `PROTOCOLE.md`, `_PERMUTATION-5-CORPUS.md`, `_ROUTE-B-NUL.md`, `_MARGE-DETECTION.md`.
+<!-- /AVERTISSEMENT-JOURNAL -->
+
 # Les cuivres, relancés avec leurs registres pédale
 
 ## Ce que la tâche demandait, et ce qu'elle a trouvé

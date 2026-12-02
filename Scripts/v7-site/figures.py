@@ -256,7 +256,7 @@ def fig_composite(inst, env_par_corpus, formants, chemin):
     n = len(formants)
     nR = sum(1 for r in formants if r['statut'] == 'répliqué')
     nP = sum(1 for r in formants if r['statut'] == 'probable')
-    sous = ('aucun formant retenu — indéterminé' if n == 0 else
+    sous = ('aucun formant retenu — ' + (inst.get('statut_instrument') or 'indéterminé') if n == 0 else
             '{} formant{} retenu{} · {} répliqué · {} probable'.format(
                 n, 's' if n > 1 else '', 's' if n > 1 else '', nR, nP))
     titre(ax, inst['instrument'], 'classe {} · {}'.format(inst['classe'] or '—', sous))

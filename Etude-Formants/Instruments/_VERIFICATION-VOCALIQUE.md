@@ -9,6 +9,12 @@ script: Scripts/v7-formants-2026/verification_vocalique.py
 donnees: Etude-Formants/Mesures/Verification-Vocalique/
 ---
 
+
+<!-- AVERTISSEMENT-JOURNAL -->
+> **Journal antérieur au protocole v1.2 ; statuts à jour dans la fiche.**
+> Les mots « établi », « unisson », « acquis » et les comptes de formants ci-dessous datent d'avant les tests contre le hasard et la marge de détection : voir `PROTOCOLE.md`, `_PERMUTATION-5-CORPUS.md`, `_ROUTE-B-NUL.md`, `_MARGE-DETECTION.md`.
+<!-- /AVERTISSEMENT-JOURNAL -->
+
 # Étendre la vérification vocalique aux instruments non comparés
 
 ## Le trou n'était pas un manque de données

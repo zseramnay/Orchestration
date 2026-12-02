@@ -7,6 +7,12 @@ source: Mesures/SOL/carte-vocalique-SOL-*.json · formants-v7.csv · Data/regist
 script: Scripts/v7-site/fig_simplifiee.py
 ---
 
+
+<!-- AVERTISSEMENT-JOURNAL -->
+> **Journal antérieur au protocole v1.2 ; statuts à jour dans la fiche.**
+> Les mots « établi », « unisson », « acquis » et les comptes de formants ci-dessous datent d'avant les tests contre le hasard et la marge de détection : voir `PROTOCOLE.md`, `_PERMUTATION-5-CORPUS.md`, `_ROUTE-B-NUL.md`, `_MARGE-DETECTION.md`.
+<!-- /AVERTISSEMENT-JOURNAL -->
+
 # Carte vocalique simplifiée
 
 > **Aucune mesure nouvelle.** Ces figures reprennent les valeurs de la

@@ -39,9 +39,11 @@ version_mesure: 2026-10-23-wav-v1
 
 # Basson
 
-> ## Statut des formants — protocole v1.0 (PROTOCOLE.md § 5)
+> ## Statut des formants — protocole v1.2 (PROTOCOLE.md § 5)
 >
 > Cinq corpus confrontés. Provenance de ce corpus : **IRCAM (FullSOL2020)**.
+>
+> **Sensibilité** (PROTOCOLE.md § 6.3) : la méthode 8 n'explore ici que 440–5583 Hz (44 demi-tons). Un renforcement de 1/3 d'octave y est retenu dans 45 % des positions à 6 dB et 82 % à 12 dB : un formant réel peut donc échapper à un corpus et pas à un autre.
 >
 > | Formant | Statut | Corpus au même point de grille | Test contre le hasard |
 > |---|---|---|---|
@@ -55,103 +57,50 @@ version_mesure: 2026-10-23-wav-v1
 >
 > `etendue_residu` dans l'en-tête **n'est pas une largeur de bande** : c'est l'étendue du résidu de la méthode 8, souvent une butée de plage. Les largeurs mesurées sont dans `_LARGEURS-DE-BANDE.md`.
 
-## Méthode retenue, et pourquoi
+## Mesure
 
-> **Méthode 8 — enveloppe composite par agrégation des amplitudes harmoniques.**
-> Mesure sur les 126 échantillons *ordinario*, spectres moyens recalculés depuis
-> les WAV en excluant le transitoire d'attaque (onset + 200 ms, fenêtre de 1,5 s).
+### Méthode et domaine
 
-Le basson est le cas idéal pour cette méthode, pour une raison quantifiable : avec
-une médiane de **57 harmoniques par note** (de 17 à 90 selon le registre), chaque note
-échantillonne densément la réponse du tuyau sur toute la plage analysée. L'agrégation
-des 126 notes éclaire donc le filtre par autant de sources différentes, ce qui est la
-définition physique même du formant.
+Méthode 8, selon `PROTOCOLE.md`, sur 126 échantillons `ordinario`. Avec une médiane de
+57 harmoniques par note (17 à 90), chaque note échantillonne densément la réponse de
+l'instrument, et l'agrégation l'éclaire par 126 fondamentales différentes. La méthode
+explore **440–5 583 Hz** (44 demi-tons). Un renforcement de 1/3 d'octave y est retenu dans
+45 % des positions à 6 dB et 82 % à 12 dB (`_MARGE-DETECTION.md`) : un formant réel de taille
+moyenne peut échapper à un corpus.
 
-La notion de formant est ici **pleinement pertinente**. Trois arguments convergent :
+### Formants
 
-1. **ρ = 0,40** entre le pic de l'enveloppe vraie et la hauteur jouée — la valeur la plus
-   basse des bois après le hautbois et le cor anglais. Le spectre ne suit pas la note.
-2. Les quatre candidats détectés passent le test d'indépendance au rang harmonique :
-   le résidu reste positif quel que soit le rang qui vient éclairer la bande.
-3. **Pente σ = 1,7 dB/octave**, la plus régulière de toute la famille des bois : le
-   comportement spectral de l'instrument varie très peu d'une note à l'autre.
-
-La méthode 6 (enveloppe vraie à ordre cepstral adaptatif) est utilisable note par note,
-avec des ordres allant de 24 à 264 selon la hauteur. Elle donne **538 Hz, σ = 87 Hz**,
-en accord direct avec le premier formant composite.
-
-## Formants validés
-
-| Zone | Résidu | Largeur −3 dB | Notes distinctes | Verdict |
-|---|---|---|---|---|
-| **554 Hz** | +7,5 dB | 523–659 Hz | 7 | **retenu** |
-| **1 108 Hz** | +4,7 dB | 987–1 396 Hz | 18 | **retenu** |
-| **1 974 Hz** | +7,6 dB | 1 759–2 216 Hz | 26 | **retenu** |
-| 3 320 Hz | +2,5 dB | très large | 34 | fragile |
-
-Le résidu est l'écart, en dB, entre l'amplitude mesurée d'un harmonique et la médiane
-locale des harmoniques de la même note dans une fenêtre de ±3/4 d'octave. Un résidu
-positif signale une résonance plus étroite que ~1,5 octave.
-
-## Tests de rejet
-
-Chaque bande doit rester élevée **quel que soit le rang harmonique** qui y tombe : c'est
-le test direct de l'indépendance à la hauteur. Un pic qui ne serait qu'un effet de
-hauteur s'effondre dès que le rang change.
-
-| Zone | k = 2–3 | k = 4–7 | k = 8–15 | k ≥ 16 | Robustesse fenêtre |
+| Zone | Note | Résidu | Notes distinctes | Q (enveloppe vraie) | Statut |
 |---|---|---|---|---|---|
-| 554 Hz | +10,4 | +8,1 | +6,3 | — | oui |
-| 1 108 Hz | +5,3 | +2,1 | +5,9 | −2,2 | oui |
-| 1 974 Hz | — | +7,7 | +8,3 | +9,1 | oui |
-| 3 320 Hz | — | +0,4 | +1,2 | +2,1 | **non** |
+| 554 Hz | Do♯5 | +7,5 dB | 7 | — | observé |
+| **1 108 Hz** | Do♯6 | +4,7 dB | 18 | 4,0 (pic localisé) | **répliqué** — SOL + Xsamples + ZSamples |
+| **1 974 Hz** | Si6 | +7,6 dB | 26 | 7,8 (pic localisé) | **probable** — SOL + ZSamples (Xsamples à 1 863 Hz) |
+| 3 320 Hz | Sol♯7 | +2,5 dB | 34 | — | `fragile-cr` (test de fenêtre échoué) |
 
-Le pic à 3 320 Hz est classé fragile : ses résidus sont faibles et il ne survit pas au
-changement de fenêtre de redressement (±1/2 et ±1 octave). Il traduit probablement une
-tendance large plutôt qu'une résonance.
+S'y ajoute une zone **absente de SOL** : **494 Hz**, retenue par Xsamples et ZSamples au même
+point de grille (observé).
 
-Le cas de 1 108 Hz mérite une note : le résidu devient négatif aux rangs ≥ 16, c'est-à-dire
-pour les notes les plus graves de la tessiture. La résonance est donc bien réelle mais
-moins marquée dans le registre grave — à vérifier par une mesure par registre.
+Le formant de 1 108 Hz est l'un des **trois formants répliqués de l'étude**. Il passe les
+deux tests de rejet. Son résidu devient toutefois négatif aux rangs ≥ 16, c'est-à-dire dans
+les notes les plus graves : la résonance y semble moins marquée.
 
-## Descripteurs globaux
+### Descripteurs globaux
 
-| Descripteur | Valeur | Lecture |
-|---|---|---|
-| Pente spectrale médiane | **−14,7 dB/octave** (σ 1,7) | décroissance modérée et très régulière |
-| Harmoniques par note | 57 [17–90] | spectre très riche, mesure densément échantillonnée |
-| Balance impair − pair | −3,3 dB | tuyau conique : harmoniques pairs présents |
-| Enveloppe vraie (méthode 6) | 538 Hz, σ 87 | confirme le premier formant |
+| Descripteur | Valeur |
+|---|---|
+| Pente spectrale médiane | −14,7 dB/octave (σ 1,7), la plus régulière des bois |
+| Harmoniques par note | 57 [17–90] |
+| Balance impair − pair | −3,3 dB |
+| Enveloppe vraie (méthode 6) | 538 Hz, σ 87 Hz |
+| ρ hauteur (SOL · ZSamples · Xsamples) | 0,40 · 0,58 · 0,65 |
 
-## Comparaison avec la littérature
+### Registres
 
-Valeurs de la littérature telles que relevées dans les tableaux de l'étude précédente
-(à revérifier aux sources primaires).
-
-| Source | Valeur annoncée | Notre mesure | Accord |
-|---|---|---|---|
-| Backus (1969) | 440–500 Hz | 554 Hz | proche |
-| Giesler (1985) | 500 Hz, *o-ähnlich* | 554 Hz | **bon** |
-| Meyer (2009) | ~500 Hz et ~1 000 Hz | 554 et 1 108 Hz | **bon sur les deux** |
-| Cepstre mai 2026 | 527 Hz | 554 Hz | **bon** |
-| Ancien pipeline `specenv` | F1 = 495 Hz | 554 Hz | proche |
-
-C'est le seul instrument dont la valeur de l'ancien pipeline ressort intacte, et pour une
-raison précise : avec un f0 maximal de 622 Hz, une grande partie de la tessiture du basson
-reste sous la limite de validité du lissage Orchidea à l'ordre 160 (276 Hz), et le reste
-n'en est pas très loin. Le formant à 1 974 Hz, en revanche, est nouveau et n'apparaît dans
-aucune source consultée.
-
-## Registres
-
-Découpage de référence (`Data/registres.md`) :
-grave A#1–A2 · bas médium A#2–A3 · haut médium A#3–A4 · aigu à partir de A#4.
-
-Mesure par registre : **non encore effectuée** avec la nouvelle méthode. À faire, en
-particulier pour trancher le comportement de la bande 1 108 Hz dans le grave.
+`Data/registres.md` : grave A#1–A2 · bas médium A#2–A3 · haut médium A#3–A4 · aigu à partir
+de A#4. Les formants n'ont pas été mesurés registre par registre.
 
 <!-- DEBUT-TRAVAUX-27-10 -->
-## Ce que les travaux des 27 et 28/10/2026 disent de cet instrument
+## Lignes de preuve complémentaires (générées depuis les travaux des 27–28/10/2026)
 
 ### Corroboration par le LPC, note par note
 
@@ -159,12 +108,12 @@ Rang du formant dans son propre spectre : 50 % signifie que les deux méthodes n
 
 | Formant | Statut | Rang |
 |---|---|---|
-| 494 Hz | route A | 2,9 % |
-| 554 Hz | 1 corpus | 0,0 % |
-| 1108 Hz | route A | 29,4 % |
-| 1974 Hz | route A | 5,9 % |
+| 494 Hz | observé | 2,9 % |
+| 554 Hz | observé | 0,0 % |
+| 1108 Hz | répliqué | 29,4 % |
+| 1974 Hz | probable | 5,9 % |
 
-> **Cet instrument est une anche double, et le LPC y échoue par construction** : il suppose une source filtrée par une cavité séparable, alors que l'anche et la perce sont couplées et que la résonance de l'anche fait partie de la source. Les six formants des anches doubles sont tous sous la médiane. **Ses formants restent établis par la route A — le critère le plus exigeant — mais ne peuvent pas revendiquer de corroboration LPC.**
+> **Cet instrument est une anche double, et le LPC y échoue par construction** : il suppose une source filtrée par une cavité séparable, alors que l'anche et la perce sont couplées et que la résonance de l'anche fait partie de la source. Les six formants des anches doubles sont tous sous la médiane. **Ses formants ne peuvent pas revendiquer de corroboration LPC** : leur statut repose sur la seule réplication entre corpus.
 
 ### Effet de la nuance sur la localisation
 
@@ -201,7 +150,7 @@ Témoin : les propres formants de l'instrument transposés de ±2 à ±6 demi-to
 
 ### Dans la table des mélanges
 
-20 paires calculées. **Fusion moyenne : 31 %.** Voir `../_MELANGES.md`.
+20 paires calculées. **Indice acoustique de fusion moyen (méthode 12) : 31 %.** Indices calculés, sans validation par l'écoute. Voir `../_MELANGES.md`.
 
 | Couleur nouvelle avec | | Se fond avec | |
 |---|---|---|---|
@@ -211,39 +160,47 @@ Témoin : les propres formants de l'instrument transposés de ±2 à ±6 demi-to
 
 <!-- FIN-TRAVAUX-27-10 -->
 
-## Observations pour l'orchestration
+## Interprétation acoustique
 
-À compléter. Pistes ouvertes, non encore mesurées :
+Le spectre du basson suit peu la hauteur (ρ de 0,40 à 0,65). C'est compatible avec des
+résonances fixes (classe A). La région grave est la plus intéressante, et aussi la plus
+délicate :
 
-- La doublure **flûte deux octaves au-dessus du basson**, préférée de Mozart : pour un
-  basson entre D3 et D4, la flûte joue entre 587 et 1 175 Hz, donc sa fondamentale tombe
-  exactement entre les formants mesurés à 554 et 1 108 Hz, et sur l'harmonique 4 du basson.
-  Convergence de type « fondamentale suiveuse × formant fixe », à valider par la méthode 12.
-- Le formant à 1 974 Hz, inédit, est le plus fort de l'instrument (+7,6 dB) et le mieux
-  attesté (26 notes, positif sur trois groupes de rang). Son rôle dans la projection du
-  basson reste à examiner.
-- Zone 1 108 Hz commune au basson et au contrebasson (1 174 Hz) : parenté de famille
-  mesurée, et non postulée.
+- **Vers 500–550 Hz**, trois corpus voient un maximum, mais pas au même point : 554 Hz dans
+  SOL, 494 Hz dans Xsamples et ZSamples, à deux demi-tons. L'enveloppe vraie note par note
+  (538 Hz, σ 87 Hz), le cepstre de mai 2026 (538 Hz) et la carte vocalique (554 Hz) vont dans
+  le même sens. Au sens du protocole, aucune de ces deux valeurs n'est répliquée, et la
+  corroboration de route B n'atteint pas le seuil (q = 0,74). La littérature (Backus
+  440–500 Hz, Giesler et Meyer ~500 Hz) est à moins d'un demi-ton de 494 Hz et à près de
+  deux demi-tons de 554 Hz. Lecture prudente : une **région de renforcement vers 500 Hz
+  est compatible** avec les mesures et avec la littérature, mais sa position n'est pas fixée
+  à mieux que deux demi-tons.
+- **1 108 Hz** est répliqué. Meyer annonce ~1 000 Hz, soit 1,8 demi-ton plus bas : c'est
+  compatible si l'on admet que « ~1 000 Hz » désigne une région, ce qui n'est pas une
+  concordance au sens du protocole.
+- **1 974 Hz** est probable. Aucune source consultée ne le mentionne.
 
-## Graphiques
+Le LPC ne peut pas corroborer les formants d'une anche double (`_APPARIEMENT-LPC.md`).
 
-Aucun graphique produit à ce stade (décision du 23/10/2026 : tableaux d'abord).
-Figures prévues, à placer dans `../Versions-html-and-docx/media/` :
+## Hypothèse d'orchestration
 
-| Fichier prévu | Contenu |
-|---|---|
-| `basson_composite.png` | enveloppe composite : résidu médian par bande de 1/12 d'octave, avec couverture |
-| `basson_rangs.png` | résidu par groupe de rang harmonique, pour chaque formant retenu |
-| `basson_te_registres.png` | enveloppes vraies superposées, une par registre |
+- **Flûte deux octaves au-dessus du basson.** Pour un basson entre Ré3 et Do♯4, la
+  fondamentale de la flûte (587–1 109 Hz) se place entre la région de 500–550 Hz et le
+  formant répliqué de 1 108 Hz, sur l'harmonique 4 du basson. Au-dessus de Do♯4 au basson,
+  elle dépasse 1 108 Hz. Hypothèse à tester par la méthode 12, puis à l'écoute.
+- **Basson et contrebasson.** Le 1 108 Hz du basson (répliqué) et le 1 174 Hz du
+  contrebasson (observé) sont à un demi-ton. Le rapprochement **suggère** une parenté de
+  pupitre, mais l'un des deux membres n'est pas distinguable du hasard : c'est une
+  hypothèse, pas un unisson formantique.
+- Le formant probable de 1 974 Hz, le plus fort de l'instrument, **pourrait** contribuer à
+  la projection du basson. Rien ne l'a encore testé.
 
 ## Journal
 
-- **2026-10-23** — Reprise complète. Abandon des `specenv` d'Orchidea (lissage cepstral
-  à ordre fixe 160, non valide au-dessus de 276 Hz) et du Fp par centroïde (grandeur bornée
-  par sa propre fenêtre d'analyse, ne mesure pas une résonance). Passage à la méthode 8 sur
-  les fichiers `spectrum` non lissés, puis recalcul depuis les WAV avec exclusion de l'attaque.
-- **2026-10-23** — Les deux mesures (attaque incluse / exclue) concordent à un ou deux
-  douzièmes d'octave près : 554 / 1 174 / 1 974 contre 554 / 1 108 / 1 974.
-- **2026-10-23** — Premier essai avec redressement linéaire en log-fréquence abandonné :
-  sur un spectre concave, il fabrique une bosse médiane artificielle. Remplacé par un
-  redressement local à ±3/4 d'octave.
+- **2026-10-23** — Reprise complète : abandon des `specenv` et du Fp, méthode 8 sur spectres
+  recalculés depuis les WAV, attaque exclue (accord à 1–2 douzièmes d'octave avec la mesure
+  attaque incluse). Redressement linéaire abandonné : il fabrique une bosse médiane.
+- **2026-10-25** — 1 108 Hz retrouvé dans Xsamples et ZSamples au même point de grille.
+- **2026-12-02** — Fiche réécrite selon `PROTOCOLE.md` v1.2 : 1 108 Hz **répliqué**, 1 974 Hz
+  **probable**, 554 Hz observé. Tolérances avec la littérature rendues explicites. Version
+  antérieure : commit `14d82d7`.

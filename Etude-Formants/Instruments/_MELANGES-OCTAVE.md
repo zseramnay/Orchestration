@@ -8,6 +8,12 @@ donnees: Etude-Formants/Mesures/Melanges-octave/
 corpus: SOL · 402 paires orientées
 ---
 
+
+<!-- AVERTISSEMENT-JOURNAL -->
+> **Journal antérieur au protocole v1.2 ; statuts à jour dans la fiche.**
+> Les mots « établi », « unisson », « acquis » et les comptes de formants ci-dessous datent d'avant les tests contre le hasard et la marge de détection : voir `PROTOCOLE.md`, `_PERMUTATION-5-CORPUS.md`, `_ROUTE-B-NUL.md`, `_MARGE-DETECTION.md`.
+<!-- /AVERTISSEMENT-JOURNAL -->
+
 # Le doublage à l'octave
 
 La tâche C9 avait mesuré 215 paires **à l'unisson**, en signalant que c'était le cas rare : on

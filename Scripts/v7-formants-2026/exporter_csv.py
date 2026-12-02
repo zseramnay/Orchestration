@@ -141,6 +141,10 @@ def main():
     os.makedirs(o.sortie, exist_ok=True)
 
     CORPUS = charger_corpus(o.racine)
+    import statut_formants as SF0
+    import statut_protocole as SP0
+    C_sf0, _ = SF0.charger_corpus(o.racine)
+    MARGES = SP0.charger_marges(o.racine)
     RHO = charger_csv(os.path.join(o.racine, 'Largeurs', 'Comparaison', 'rho_par_corpus.csv'))
     LOC = charger_csv(os.path.join(o.racine, 'Largeurs', 'Comparaison',
                                    'confrontation_lpc_enveloppe.csv'))
@@ -166,6 +170,7 @@ def main():
         for f in retenus:
             par_statut[f['statut']] = par_statut.get(f['statut'], 0) + 1
 
+        ms = SP0.marge_sol(MARGES, os.path.basename(p)[:-3]) or {}   # PROTOCOLE.md § 6.3
         lignes_i.append(dict(
             id=champ(y, 'id'), instrument=nom, nom_en=champ(y, 'nom_en'),
             famille=champ(y, 'famille'), sous_famille=champ(y, 'sous_famille'),
@@ -183,7 +188,12 @@ def main():
             n_replique=par_statut.get('répliqué', 0),
             n_probable=par_statut.get('probable', 0),
             n_observe=par_statut.get('observé', 0),
-            statut_instrument=('indéterminé' if not retenus else ''),
+            statut_instrument=('' if retenus else
+                               SP0.statut_instrument(k, os.path.basename(p)[:-3], C_sf0, MARGES)[0]),
+            domaine_min_hz=(ms.get('domaine_hz') or ['', ''])[0],
+            domaine_max_hz=(ms.get('domaine_hz') or ['', ''])[1],
+            detection_6db=ms.get('part_detectee', {}).get('6.0', ''),
+            marge_db=ms.get('marge_db') or '',
             pente_db_octave=champ(y, 'pente_db_octave'), pente_sd=champ(y, 'pente_sd'),
             harmoniques_par_note=champ(y, 'harmoniques_par_note'),
             balance_impair_pair_db=champ(y, 'balance_impair_pair_db'),
@@ -258,8 +268,10 @@ def main():
         *[sum(1 for x in lignes_f if x['statut'] == s) for s in ('répliqué', 'probable', 'observé')]))
     print('   route — route A : {}   indéterminé : {}   1 corpus : {}'.format(
         *[sum(1 for x in lignes_f if x['route'] == s) for s in ('route A', 'indéterminé', '1 corpus')]))
-    print('   sans aucun formant retenu : {}'.format(
-        sum(1 for x in lignes_i if x['n_formants_retenus'] == 0)))
+    print('   sans formant retenu dans SOL : {}  ({})'.format(
+        sum(1 for x in lignes_i if x['n_formants_retenus'] == 0),
+        ' · '.join('{} : {}'.format(x['id'], x['statut_instrument'])
+                   for x in lignes_i if x['n_formants_retenus'] == 0)))
 
 
 if __name__ == '__main__':

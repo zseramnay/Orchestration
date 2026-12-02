@@ -44,6 +44,7 @@ SYNTHESES = [
     ('protocole', 'Le protocole figé', 'PROTOCOLE.md'),
     ('test-hasard-route-a', 'Route A contre le hasard — cinq corpus', '_PERMUTATION-5-CORPUS.md'),
     ('test-hasard-route-b', 'Route B contre le hasard', '_ROUTE-B-NUL.md'),
+    ('marge-detection', 'Ce que la méthode aurait vu — marge de détection', '_MARGE-DETECTION.md'),
     ('formants-etablis', 'Réplication entre cinq corpus (journal)', '_CORPUS-CROISES.md'),
     ('replication', 'Le critère de réplication', '_REPLICATION.md'),
     ('carte-simplifiee', 'Carte vocalique simplifiée — pour l\'enseignement',
@@ -263,7 +264,8 @@ def construire(racine, sortie, css_v6=''):
         n_rep = sum(1 for f in fs if f['statut'] == 'répliqué')
         n_pro = sum(1 for f in fs if f['statut'] == 'probable')
         n_obs = sum(1 for f in fs if f['statut'] == 'observé')
-        resume = ('indéterminé' if not (n_rep or n_pro or n_obs) else
+        resume = ((INST.get(ident, {}).get('statut_instrument') or 'indéterminé')
+                  if not (n_rep or n_pro or n_obs) else
                   f'{n_rep} répliqué · {n_pro} probable · {n_obs} observé')
         entete = ['<table class="sommaire"><tr><th>Classe</th><th>Provenance</th>'
                   '<th>Échantillons</th><th>Tessiture</th><th>Formants</th></tr>'
@@ -323,8 +325,9 @@ def construire(racine, sortie, css_v6=''):
          '<a href="syntheses/protocole.html">protocole figé</a> : <b>répliqué</b> — même point '
          'de grille dans au moins trois corpus de provenances distinctes ; <b>probable</b> — '
          'dépasse le hasard dans un des tests ; <b>observé</b> — vu, mais non distinguable du '
-         'hasard ; <b>indéterminé</b> — aucun formant retenu, marge de détection non '
-         'encore mesurée.</p>']
+         'hasard ; <b>observé hors SOL</b> — rien dans SOL, candidats ailleurs sans accord ; '
+         '<b>indéterminé</b> — la méthode n\'explore pas assez du spectre pour conclure ; '
+         '<b>non détecté</b> — aucun formant, avec une marge de détection mesurée.</p>']
     for d, libelle, rg in FAMILLES:
         c.append(f'<h2>{libelle}</h2><table class="sommaire">'
                  '<tr><th>Instrument</th><th>Classe</th><th>Provenance</th>'
@@ -339,7 +342,8 @@ def construire(racine, sortie, css_v6=''):
                  + ' ' + pastille(sum(1 for f in fs if f['statut'] == 'probable'), 'probable', 'probable')
                  + ' ' + pastille(sum(1 for f in fs if f['statut'] == 'observé'), 'observe', 'observé'))
             if not p.strip():
-                p = '<span class="pastille indet">indéterminé</span>'
+                si = i.get('statut_instrument') or 'indéterminé'
+                p = f'<span class="pastille {"observe" if "observé" in si else "indet"}">{si}</span>'
             rhos = [i.get(k, '') for k in ('rho_SOL', 'rho_ZSamples', 'rho_Xsamples',
                                            'rho_VO', 'rho_VN')]
             rhos = ' · '.join(x for x in rhos if x)

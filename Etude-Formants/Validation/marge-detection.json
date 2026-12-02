@@ -1,0 +1,1822 @@
+{
+ "Mesures/SOL/spectres/01-petite-flute.spectres.txt · 0.33 oct": {
+  "fichier": "Mesures/SOL/spectres/01-petite-flute.spectres.txt",
+  "n_notes": 111,
+  "retenus_de_base": [],
+  "largeur_oct": 0.3333333333333333,
+  "domaine_hz": [
+   4432,
+   5583
+  ],
+  "domaine_demi_tons": 4,
+  "positions": [
+   {
+    "hz": 4432,
+    "amplitude_min_db": null
+   },
+   {
+    "hz": 4974,
+    "amplitude_min_db": 6.0
+   },
+   {
+    "hz": 5583,
+    "amplitude_min_db": null
+   }
+  ],
+  "part_detectee": {
+   "1.0": 0.0,
+   "2.0": 0.0,
+   "3.0": 0.0,
+   "4.0": 0.0,
+   "6.0": 0.33,
+   "8.0": 0.33,
+   "12.0": 0.33
+  },
+  "marge_db": null
+ },
+ "Mesures/SOL/spectres/02-flute.spectres.txt · 0.33 oct": {
+  "fichier": "Mesures/SOL/spectres/02-flute.spectres.txt",
+  "n_notes": 118,
+  "retenus_de_base": [
+   2216,
+   3320
+  ],
+  "largeur_oct": 0.3333333333333333,
+  "domaine_hz": [
+   1863,
+   5583
+  ],
+  "domaine_demi_tons": 19,
+  "positions": [
+   {
+    "hz": 4695,
+    "amplitude_min_db": 4.0
+   },
+   {
+    "hz": 5270,
+    "amplitude_min_db": 2.0
+   }
+  ],
+  "part_detectee": {
+   "1.0": 0.0,
+   "2.0": 0.5,
+   "3.0": 0.5,
+   "4.0": 1.0,
+   "6.0": 1.0,
+   "8.0": 1.0,
+   "12.0": 1.0
+  },
+  "marge_db": 4.0
+ },
+ "Mesures/SOL/spectres/03-flute-basse.spectres.txt · 0.33 oct": {
+  "fichier": "Mesures/SOL/spectres/03-flute-basse.spectres.txt",
+  "n_notes": 39,
+  "retenus_de_base": [],
+  "largeur_oct": 0.3333333333333333,
+  "domaine_hz": [
+   2216,
+   5583
+  ],
+  "domaine_demi_tons": 16,
+  "positions": [
+   {
+    "hz": 2216,
+    "amplitude_min_db": 3.0
+   },
+   {
+    "hz": 2487,
+    "amplitude_min_db": 3.0
+   },
+   {
+    "hz": 2792,
+    "amplitude_min_db": 3.0
+   },
+   {
+    "hz": 3134,
+    "amplitude_min_db": 2.0
+   },
+   {
+    "hz": 3517,
+    "amplitude_min_db": 4.0
+   },
+   {
+    "hz": 3948,
+    "amplitude_min_db": 3.0
+   },
+   {
+    "hz": 4432,
+    "amplitude_min_db": 2.0
+   },
+   {
+    "hz": 4974,
+    "amplitude_min_db": 2.0
+   },
+   {
+    "hz": 5583,
+    "amplitude_min_db": 4.0
+   }
+  ],
+  "part_detectee": {
+   "1.0": 0.0,
+   "2.0": 0.33,
+   "3.0": 0.78,
+   "4.0": 1.0,
+   "6.0": 1.0,
+   "8.0": 1.0,
+   "12.0": 1.0
+  },
+  "marge_db": 4.0
+ },
+ "Mesures/SOL/spectres/04-flute-contrebasse.spectres.txt · 0.33 oct": {
+  "fichier": "Mesures/SOL/spectres/04-flute-contrebasse.spectres.txt",
+  "n_notes": 38,
+  "retenus_de_base": [
+   1759
+  ],
+  "largeur_oct": 0.3333333333333333,
+  "domaine_hz": [
+   1660,
+   5583
+  ],
+  "domaine_demi_tons": 21,
+  "positions": [
+   {
+    "hz": 2348,
+    "amplitude_min_db": 6.0
+   },
+   {
+    "hz": 2635,
+    "amplitude_min_db": 3.0
+   },
+   {
+    "hz": 2958,
+    "amplitude_min_db": 2.0
+   },
+   {
+    "hz": 3320,
+    "amplitude_min_db": 3.0
+   },
+   {
+    "hz": 3726,
+    "amplitude_min_db": 3.0
+   },
+   {
+    "hz": 4183,
+    "amplitude_min_db": 3.0
+   },
+   {
+    "hz": 4695,
+    "amplitude_min_db": 3.0
+   },
+   {
+    "hz": 5270,
+    "amplitude_min_db": 4.0
+   }
+  ],
+  "part_detectee": {
+   "1.0": 0.0,
+   "2.0": 0.12,
+   "3.0": 0.75,
+   "4.0": 0.88,
+   "6.0": 1.0,
+   "8.0": 1.0,
+   "12.0": 1.0
+  },
+  "marge_db": 4.0
+ },
+ "Mesures/SOL/spectres/05-hautbois.spectres.txt · 0.33 oct": {
+  "fichier": "Mesures/SOL/spectres/05-hautbois.spectres.txt",
+  "n_notes": 107,
+  "retenus_de_base": [
+   4183
+  ],
+  "largeur_oct": 0.3333333333333333,
+  "domaine_hz": [
+   1759,
+   5583
+  ],
+  "domaine_demi_tons": 20,
+  "positions": [
+   {
+    "hz": 1759,
+    "amplitude_min_db": null
+   },
+   {
+    "hz": 1974,
+    "amplitude_min_db": 12.0
+   },
+   {
+    "hz": 2216,
+    "amplitude_min_db": 6.0
+   },
+   {
+    "hz": 2487,
+    "amplitude_min_db": 12.0
+   },
+   {
+    "hz": 2792,
+    "amplitude_min_db": 12.0
+   },
+   {
+    "hz": 3134,
+    "amplitude_min_db": 12.0
+   },
+   {
+    "hz": 5583,
+    "amplitude_min_db": null
+   }
+  ],
+  "part_detectee": {
+   "1.0": 0.0,
+   "2.0": 0.0,
+   "3.0": 0.0,
+   "4.0": 0.0,
+   "6.0": 0.14,
+   "8.0": 0.14,
+   "12.0": 0.71
+  },
+  "marge_db": null
+ },
+ "Mesures/SOL/spectres/06-cor-anglais.spectres.txt · 0.33 oct": {
+  "fichier": "Mesures/SOL/spectres/06-cor-anglais.spectres.txt",
+  "n_notes": 128,
+  "retenus_de_base": [
+   2216,
+   4183
+  ],
+  "largeur_oct": 0.3333333333333333,
+  "domaine_hz": [
+   1244,
+   5583
+  ],
+  "domaine_demi_tons": 26,
+  "positions": [
+   {
+    "hz": 1244,
+    "amplitude_min_db": null
+   },
+   {
+    "hz": 1396,
+    "amplitude_min_db": null
+   },
+   {
+    "hz": 1567,
+    "amplitude_min_db": null
+   },
+   {
+    "hz": 2792,
+    "amplitude_min_db": 12.0
+   },
+   {
+    "hz": 3134,
+    "amplitude_min_db": null
+   },
+   {
+    "hz": 5583,
+    "amplitude_min_db": null
+   }
+  ],
+  "part_detectee": {
+   "1.0": 0.0,
+   "2.0": 0.0,
+   "3.0": 0.0,
+   "4.0": 0.0,
+   "6.0": 0.0,
+   "8.0": 0.0,
+   "12.0": 0.17
+  },
+  "marge_db": null
+ },
+ "Mesures/SOL/spectres/07-basson.spectres.txt · 0.33 oct": {
+  "fichier": "Mesures/SOL/spectres/07-basson.spectres.txt",
+  "n_notes": 126,
+  "retenus_de_base": [
+   1974,
+   554,
+   1108
+  ],
+  "largeur_oct": 0.3333333333333333,
+  "domaine_hz": [
+   440,
+   5583
+  ],
+  "domaine_demi_tons": 44,
+  "positions": [
+   {
+    "hz": 440,
+    "amplitude_min_db": null
+   },
+   {
+    "hz": 783,
+    "amplitude_min_db": 12.0
+   },
+   {
+    "hz": 879,
+    "amplitude_min_db": 12.0
+   },
+   {
+    "hz": 1567,
+    "amplitude_min_db": null
+   },
+   {
+    "hz": 2792,
+    "amplitude_min_db": 4.0
+   },
+   {
+    "hz": 3134,
+    "amplitude_min_db": 2.0
+   },
+   {
+    "hz": 3517,
+    "amplitude_min_db": 2.0
+   },
+   {
+    "hz": 3948,
+    "amplitude_min_db": 4.0
+   },
+   {
+    "hz": 4432,
+    "amplitude_min_db": 6.0
+   },
+   {
+    "hz": 4974,
+    "amplitude_min_db": 8.0
+   },
+   {
+    "hz": 5583,
+    "amplitude_min_db": 12.0
+   }
+  ],
+  "part_detectee": {
+   "1.0": 0.0,
+   "2.0": 0.18,
+   "3.0": 0.18,
+   "4.0": 0.36,
+   "6.0": 0.45,
+   "8.0": 0.55,
+   "12.0": 0.82
+  },
+  "marge_db": 12.0
+ },
+ "Mesures/SOL/spectres/08-contrebasson.spectres.txt · 0.33 oct": {
+  "fichier": "Mesures/SOL/spectres/08-contrebasson.spectres.txt",
+  "n_notes": 110,
+  "retenus_de_base": [
+   698,
+   329,
+   1174
+  ],
+  "largeur_oct": 0.3333333333333333,
+  "domaine_hz": [
+   207,
+   5583
+  ],
+  "domaine_demi_tons": 57,
+  "positions": [
+   {
+    "hz": 207,
+    "amplitude_min_db": null
+   },
+   {
+    "hz": 233,
+    "amplitude_min_db": 6.0
+   },
+   {
+    "hz": 261,
+    "amplitude_min_db": 12.0
+   },
+   {
+    "hz": 466,
+    "amplitude_min_db": 12.0
+   },
+   {
+    "hz": 523,
+    "amplitude_min_db": null
+   },
+   {
+    "hz": 1660,
+    "amplitude_min_db": 4.0
+   },
+   {
+    "hz": 1863,
+    "amplitude_min_db": 2.0
+   },
+   {
+    "hz": 2091,
+    "amplitude_min_db": 3.0
+   },
+   {
+    "hz": 2348,
+    "amplitude_min_db": 12.0
+   },
+   {
+    "hz": 2635,
+    "amplitude_min_db": 8.0
+   },
+   {
+    "hz": 2958,
+    "amplitude_min_db": 12.0
+   },
+   {
+    "hz": 3320,
+    "amplitude_min_db": 12.0
+   },
+   {
+    "hz": 3726,
+    "amplitude_min_db": 12.0
+   },
+   {
+    "hz": 4183,
+    "amplitude_min_db": 6.0
+   },
+   {
+    "hz": 4695,
+    "amplitude_min_db": 4.0
+   },
+   {
+    "hz": 5270,
+    "amplitude_min_db": 8.0
+   }
+  ],
+  "part_detectee": {
+   "1.0": 0.0,
+   "2.0": 0.06,
+   "3.0": 0.12,
+   "4.0": 0.25,
+   "6.0": 0.38,
+   "8.0": 0.5,
+   "12.0": 0.88
+  },
+  "marge_db": 12.0
+ },
+ "Mesures/SOL/spectres/09-clarinette-mib.spectres.txt · 0.33 oct": {
+  "fichier": "Mesures/SOL/spectres/09-clarinette-mib.spectres.txt",
+  "n_notes": 45,
+  "retenus_de_base": [],
+  "largeur_oct": 0.3333333333333333,
+  "domaine_hz": [
+   3320,
+   5583
+  ],
+  "domaine_demi_tons": 9,
+  "positions": [
+   {
+    "hz": 3320,
+    "amplitude_min_db": 1.0
+   },
+   {
+    "hz": 3726,
+    "amplitude_min_db": null
+   },
+   {
+    "hz": 4183,
+    "amplitude_min_db": 4.0
+   },
+   {
+    "hz": 4695,
+    "amplitude_min_db": null
+   },
+   {
+    "hz": 5270,
+    "amplitude_min_db": 8.0
+   }
+  ],
+  "part_detectee": {
+   "1.0": 0.2,
+   "2.0": 0.2,
+   "3.0": 0.2,
+   "4.0": 0.4,
+   "6.0": 0.4,
+   "8.0": 0.6,
+   "12.0": 0.6
+  },
+  "marge_db": null
+ },
+ "Mesures/SOL/spectres/10-clarinette-sib.spectres.txt · 0.33 oct": {
+  "fichier": "Mesures/SOL/spectres/10-clarinette-sib.spectres.txt",
+  "n_notes": 126,
+  "retenus_de_base": [
+   1567,
+   3517
+  ],
+  "largeur_oct": 0.3333333333333333,
+  "domaine_hz": [
+   1108,
+   5583
+  ],
+  "domaine_demi_tons": 28,
+  "positions": [
+   {
+    "hz": 1108,
+    "amplitude_min_db": null
+   },
+   {
+    "hz": 1974,
+    "amplitude_min_db": 8.0
+   },
+   {
+    "hz": 2216,
+    "amplitude_min_db": 6.0
+   },
+   {
+    "hz": 2487,
+    "amplitude_min_db": null
+   },
+   {
+    "hz": 2792,
+    "amplitude_min_db": 8.0
+   },
+   {
+    "hz": 4974,
+    "amplitude_min_db": 1.0
+   },
+   {
+    "hz": 5583,
+    "amplitude_min_db": 1.0
+   }
+  ],
+  "part_detectee": {
+   "1.0": 0.29,
+   "2.0": 0.29,
+   "3.0": 0.29,
+   "4.0": 0.29,
+   "6.0": 0.43,
+   "8.0": 0.71,
+   "12.0": 0.71
+  },
+  "marge_db": null
+ },
+ "Mesures/SOL/spectres/11-clarinette-basse.spectres.txt · 0.33 oct": {
+  "fichier": "Mesures/SOL/spectres/11-clarinette-basse.spectres.txt",
+  "n_notes": 173,
+  "retenus_de_base": [
+   2487,
+   1244
+  ],
+  "largeur_oct": 0.3333333333333333,
+  "domaine_hz": [
+   440,
+   5583
+  ],
+  "domaine_demi_tons": 44,
+  "positions": [
+   {
+    "hz": 440,
+    "amplitude_min_db": null
+   },
+   {
+    "hz": 494,
+    "amplitude_min_db": null
+   },
+   {
+    "hz": 554,
+    "amplitude_min_db": null
+   },
+   {
+    "hz": 622,
+    "amplitude_min_db": null
+   },
+   {
+    "hz": 698,
+    "amplitude_min_db": 8.0
+   },
+   {
+    "hz": 783,
+    "amplitude_min_db": 6.0
+   },
+   {
+    "hz": 879,
+    "amplitude_min_db": 4.0
+   },
+   {
+    "hz": 1759,
+    "amplitude_min_db": 6.0
+   },
+   {
+    "hz": 3517,
+    "amplitude_min_db": 3.0
+   },
+   {
+    "hz": 3948,
+    "amplitude_min_db": 3.0
+   },
+   {
+    "hz": 4432,
+    "amplitude_min_db": 6.0
+   },
+   {
+    "hz": 4974,
+    "amplitude_min_db": 6.0
+   },
+   {
+    "hz": 5583,
+    "amplitude_min_db": 4.0
+   }
+  ],
+  "part_detectee": {
+   "1.0": 0.0,
+   "2.0": 0.0,
+   "3.0": 0.15,
+   "4.0": 0.31,
+   "6.0": 0.62,
+   "8.0": 0.69,
+   "12.0": 0.69
+  },
+  "marge_db": null
+ },
+ "Mesures/SOL/spectres/12-clarinette-contrebasse.spectres.txt · 0.33 oct": {
+  "fichier": "Mesures/SOL/spectres/12-clarinette-contrebasse.spectres.txt",
+  "n_notes": 45,
+  "retenus_de_base": [
+   1759
+  ],
+  "largeur_oct": 0.3333333333333333,
+  "domaine_hz": [
+   587,
+   5583
+  ],
+  "domaine_demi_tons": 39,
+  "positions": [
+   {
+    "hz": 587,
+    "amplitude_min_db": null
+   },
+   {
+    "hz": 659,
+    "amplitude_min_db": null
+   },
+   {
+    "hz": 739,
+    "amplitude_min_db": 12.0
+   },
+   {
+    "hz": 830,
+    "amplitude_min_db": 8.0
+   },
+   {
+    "hz": 932,
+    "amplitude_min_db": 8.0
+   },
+   {
+    "hz": 1046,
+    "amplitude_min_db": 2.0
+   },
+   {
+    "hz": 1174,
+    "amplitude_min_db": 2.0
+   },
+   {
+    "hz": 1318,
+    "amplitude_min_db": 6.0
+   },
+   {
+    "hz": 2348,
+    "amplitude_min_db": 2.0
+   },
+   {
+    "hz": 2635,
+    "amplitude_min_db": 3.0
+   },
+   {
+    "hz": 2958,
+    "amplitude_min_db": 6.0
+   },
+   {
+    "hz": 3320,
+    "amplitude_min_db": 6.0
+   },
+   {
+    "hz": 3726,
+    "amplitude_min_db": 6.0
+   },
+   {
+    "hz": 4183,
+    "amplitude_min_db": 12.0
+   },
+   {
+    "hz": 4695,
+    "amplitude_min_db": null
+   },
+   {
+    "hz": 5270,
+    "amplitude_min_db": 12.0
+   }
+  ],
+  "part_detectee": {
+   "1.0": 0.0,
+   "2.0": 0.19,
+   "3.0": 0.25,
+   "4.0": 0.25,
+   "6.0": 0.5,
+   "8.0": 0.62,
+   "12.0": 0.81
+  },
+  "marge_db": 12.0
+ },
+ "Mesures/SOL/spectres/13-cor.spectres.txt · 0.33 oct": {
+  "fichier": "Mesures/SOL/spectres/13-cor.spectres.txt",
+  "n_notes": 134,
+  "retenus_de_base": [
+   739,
+   2216,
+   4183
+  ],
+  "largeur_oct": 0.3333333333333333,
+  "domaine_hz": [
+   370,
+   5583
+  ],
+  "domaine_demi_tons": 47,
+  "positions": [
+   {
+    "hz": 370,
+    "amplitude_min_db": null
+   },
+   {
+    "hz": 415,
+    "amplitude_min_db": 2.0
+   },
+   {
+    "hz": 466,
+    "amplitude_min_db": 3.0
+   },
+   {
+    "hz": 523,
+    "amplitude_min_db": 6.0
+   },
+   {
+    "hz": 587,
+    "amplitude_min_db": null
+   },
+   {
+    "hz": 1046,
+    "amplitude_min_db": 2.0
+   },
+   {
+    "hz": 1174,
+    "amplitude_min_db": 3.0
+   },
+   {
+    "hz": 1318,
+    "amplitude_min_db": 6.0
+   },
+   {
+    "hz": 1479,
+    "amplitude_min_db": 8.0
+   },
+   {
+    "hz": 1660,
+    "amplitude_min_db": 12.0
+   },
+   {
+    "hz": 2958,
+    "amplitude_min_db": 8.0
+   }
+  ],
+  "part_detectee": {
+   "1.0": 0.0,
+   "2.0": 0.18,
+   "3.0": 0.36,
+   "4.0": 0.36,
+   "6.0": 0.55,
+   "8.0": 0.73,
+   "12.0": 0.82
+  },
+  "marge_db": 12.0
+ },
+ "Mesures/SOL/spectres/14-trompette.spectres.txt · 0.33 oct": {
+  "fichier": "Mesures/SOL/spectres/14-trompette.spectres.txt",
+  "n_notes": 96,
+  "retenus_de_base": [
+   4695,
+   2792
+  ],
+  "largeur_oct": 0.3333333333333333,
+  "domaine_hz": [
+   1396,
+   5583
+  ],
+  "domaine_demi_tons": 24,
+  "positions": [
+   {
+    "hz": 1396,
+    "amplitude_min_db": null
+   },
+   {
+    "hz": 1567,
+    "amplitude_min_db": 6.0
+   },
+   {
+    "hz": 1759,
+    "amplitude_min_db": 2.0
+   },
+   {
+    "hz": 1974,
+    "amplitude_min_db": 1.0
+   },
+   {
+    "hz": 2216,
+    "amplitude_min_db": 3.0
+   }
+  ],
+  "part_detectee": {
+   "1.0": 0.2,
+   "2.0": 0.4,
+   "3.0": 0.6,
+   "4.0": 0.6,
+   "6.0": 0.8,
+   "8.0": 0.8,
+   "12.0": 0.8
+  },
+  "marge_db": 6.0
+ },
+ "Mesures/SOL/spectres/15-trombone-tenor.spectres.txt · 0.33 oct": {
+  "fichier": "Mesures/SOL/spectres/15-trombone-tenor.spectres.txt",
+  "n_notes": 117,
+  "retenus_de_base": [
+   3134,
+   1567,
+   830,
+   2091
+  ],
+  "largeur_oct": 0.3333333333333333,
+  "domaine_hz": [
+   440,
+   5583
+  ],
+  "domaine_demi_tons": 44,
+  "positions": [
+   {
+    "hz": 440,
+    "amplitude_min_db": null
+   },
+   {
+    "hz": 494,
+    "amplitude_min_db": 6.0
+   },
+   {
+    "hz": 554,
+    "amplitude_min_db": 6.0
+   },
+   {
+    "hz": 622,
+    "amplitude_min_db": 6.0
+   },
+   {
+    "hz": 1108,
+    "amplitude_min_db": 12.0
+   },
+   {
+    "hz": 3948,
+    "amplitude_min_db": 3.0
+   },
+   {
+    "hz": 4432,
+    "amplitude_min_db": 8.0
+   },
+   {
+    "hz": 4974,
+    "amplitude_min_db": 8.0
+   },
+   {
+    "hz": 5583,
+    "amplitude_min_db": 12.0
+   }
+  ],
+  "part_detectee": {
+   "1.0": 0.0,
+   "2.0": 0.0,
+   "3.0": 0.11,
+   "4.0": 0.11,
+   "6.0": 0.44,
+   "8.0": 0.67,
+   "12.0": 0.89
+  },
+  "marge_db": 12.0
+ },
+ "Mesures/SOL/spectres/16-trombone-basse.spectres.txt · 0.33 oct": {
+  "fichier": "Mesures/SOL/spectres/16-trombone-basse.spectres.txt",
+  "n_notes": 144,
+  "retenus_de_base": [
+   1759,
+   879
+  ],
+  "largeur_oct": 0.3333333333333333,
+  "domaine_hz": [
+   247,
+   5583
+  ],
+  "domaine_demi_tons": 54,
+  "positions": [
+   {
+    "hz": 247,
+    "amplitude_min_db": null
+   },
+   {
+    "hz": 277,
+    "amplitude_min_db": 12.0
+   },
+   {
+    "hz": 311,
+    "amplitude_min_db": 8.0
+   },
+   {
+    "hz": 349,
+    "amplitude_min_db": 8.0
+   },
+   {
+    "hz": 392,
+    "amplitude_min_db": 4.0
+   },
+   {
+    "hz": 440,
+    "amplitude_min_db": 2.0
+   },
+   {
+    "hz": 494,
+    "amplitude_min_db": 3.0
+   },
+   {
+    "hz": 554,
+    "amplitude_min_db": 4.0
+   },
+   {
+    "hz": 622,
+    "amplitude_min_db": 4.0
+   },
+   {
+    "hz": 1108,
+    "amplitude_min_db": 12.0
+   },
+   {
+    "hz": 1244,
+    "amplitude_min_db": 6.0
+   },
+   {
+    "hz": 1396,
+    "amplitude_min_db": 4.0
+   },
+   {
+    "hz": 2487,
+    "amplitude_min_db": 12.0
+   },
+   {
+    "hz": 2792,
+    "amplitude_min_db": 6.0
+   },
+   {
+    "hz": 3134,
+    "amplitude_min_db": 12.0
+   },
+   {
+    "hz": 3517,
+    "amplitude_min_db": 12.0
+   },
+   {
+    "hz": 3948,
+    "amplitude_min_db": 12.0
+   },
+   {
+    "hz": 4432,
+    "amplitude_min_db": 12.0
+   },
+   {
+    "hz": 4974,
+    "amplitude_min_db": 12.0
+   },
+   {
+    "hz": 5583,
+    "amplitude_min_db": null
+   }
+  ],
+  "part_detectee": {
+   "1.0": 0.0,
+   "2.0": 0.05,
+   "3.0": 0.1,
+   "4.0": 0.3,
+   "6.0": 0.4,
+   "8.0": 0.5,
+   "12.0": 0.9
+  },
+  "marge_db": 12.0
+ },
+ "Mesures/SOL/spectres/17-tuba-basse.spectres.txt · 0.33 oct": {
+  "fichier": "Mesures/SOL/spectres/17-tuba-basse.spectres.txt",
+  "n_notes": 108,
+  "retenus_de_base": [
+   659,
+   1479,
+   466,
+   987
+  ],
+  "largeur_oct": 0.3333333333333333,
+  "domaine_hz": [
+   349,
+   5583
+  ],
+  "domaine_demi_tons": 48,
+  "positions": [
+   {
+    "hz": 349,
+    "amplitude_min_db": null
+   },
+   {
+    "hz": 1974,
+    "amplitude_min_db": 3.0
+   },
+   {
+    "hz": 2216,
+    "amplitude_min_db": 6.0
+   },
+   {
+    "hz": 2487,
+    "amplitude_min_db": 8.0
+   },
+   {
+    "hz": 2792,
+    "amplitude_min_db": 6.0
+   },
+   {
+    "hz": 3134,
+    "amplitude_min_db": 8.0
+   },
+   {
+    "hz": 3517,
+    "amplitude_min_db": 12.0
+   },
+   {
+    "hz": 3948,
+    "amplitude_min_db": 12.0
+   },
+   {
+    "hz": 4432,
+    "amplitude_min_db": null
+   },
+   {
+    "hz": 4974,
+    "amplitude_min_db": null
+   },
+   {
+    "hz": 5583,
+    "amplitude_min_db": null
+   }
+  ],
+  "part_detectee": {
+   "1.0": 0.0,
+   "2.0": 0.0,
+   "3.0": 0.09,
+   "4.0": 0.09,
+   "6.0": 0.27,
+   "8.0": 0.45,
+   "12.0": 0.64
+  },
+  "marge_db": null
+ },
+ "Mesures/SOL/spectres/18-tuba-contrebasse.spectres.txt · 0.33 oct": {
+  "fichier": "Mesures/SOL/spectres/18-tuba-contrebasse.spectres.txt",
+  "n_notes": 158,
+  "retenus_de_base": [
+   370,
+   1396,
+   879
+  ],
+  "largeur_oct": 0.3333333333333333,
+  "domaine_hz": [
+   174,
+   5583
+  ],
+  "domaine_demi_tons": 60,
+  "positions": [
+   {
+    "hz": 174,
+    "amplitude_min_db": null
+   },
+   {
+    "hz": 196,
+    "amplitude_min_db": null
+   },
+   {
+    "hz": 220,
+    "amplitude_min_db": 8.0
+   },
+   {
+    "hz": 247,
+    "amplitude_min_db": 4.0
+   },
+   {
+    "hz": 277,
+    "amplitude_min_db": 12.0
+   },
+   {
+    "hz": 494,
+    "amplitude_min_db": 4.0
+   },
+   {
+    "hz": 554,
+    "amplitude_min_db": 8.0
+   },
+   {
+    "hz": 622,
+    "amplitude_min_db": 3.0
+   },
+   {
+    "hz": 1108,
+    "amplitude_min_db": 12.0
+   },
+   {
+    "hz": 1974,
+    "amplitude_min_db": 6.0
+   },
+   {
+    "hz": 2216,
+    "amplitude_min_db": 12.0
+   },
+   {
+    "hz": 2487,
+    "amplitude_min_db": null
+   },
+   {
+    "hz": 2792,
+    "amplitude_min_db": null
+   },
+   {
+    "hz": 3134,
+    "amplitude_min_db": null
+   },
+   {
+    "hz": 3517,
+    "amplitude_min_db": null
+   },
+   {
+    "hz": 3948,
+    "amplitude_min_db": 12.0
+   },
+   {
+    "hz": 4432,
+    "amplitude_min_db": 4.0
+   },
+   {
+    "hz": 4974,
+    "amplitude_min_db": 3.0
+   },
+   {
+    "hz": 5583,
+    "amplitude_min_db": 6.0
+   }
+  ],
+  "part_detectee": {
+   "1.0": 0.0,
+   "2.0": 0.0,
+   "3.0": 0.11,
+   "4.0": 0.26,
+   "6.0": 0.37,
+   "8.0": 0.47,
+   "12.0": 0.68
+  },
+  "marge_db": null
+ },
+ "Mesures/SOL/spectres/19-violon.spectres.txt · 0.33 oct": {
+  "fichier": "Mesures/SOL/spectres/19-violon.spectres.txt",
+  "n_notes": 284,
+  "retenus_de_base": [
+   4432,
+   2348
+  ],
+  "largeur_oct": 0.3333333333333333,
+  "domaine_hz": [
+   1479,
+   5583
+  ],
+  "domaine_demi_tons": 23,
+  "positions": [
+   {
+    "hz": 1479,
+    "amplitude_min_db": 6.0
+   },
+   {
+    "hz": 1660,
+    "amplitude_min_db": 4.0
+   },
+   {
+    "hz": 3320,
+    "amplitude_min_db": null
+   }
+  ],
+  "part_detectee": {
+   "1.0": 0.0,
+   "2.0": 0.0,
+   "3.0": 0.0,
+   "4.0": 0.33,
+   "6.0": 0.67,
+   "8.0": 0.67,
+   "12.0": 0.67
+  },
+  "marge_db": null
+ },
+ "Mesures/SOL/spectres/20-alto.spectres.txt · 0.33 oct": {
+  "fichier": "Mesures/SOL/spectres/20-alto.spectres.txt",
+  "n_notes": 309,
+  "retenus_de_base": [
+   3517,
+   4974,
+   2091,
+   1318
+  ],
+  "largeur_oct": 0.3333333333333333,
+  "domaine_hz": [
+   987,
+   5583
+  ],
+  "domaine_demi_tons": 30,
+  "positions": [
+   {
+    "hz": 987,
+    "amplitude_min_db": 12.0
+   },
+   {
+    "hz": 2792,
+    "amplitude_min_db": 12.0
+   }
+  ],
+  "part_detectee": {
+   "1.0": 0.0,
+   "2.0": 0.0,
+   "3.0": 0.0,
+   "4.0": 0.0,
+   "6.0": 0.0,
+   "8.0": 0.0,
+   "12.0": 1.0
+  },
+  "marge_db": 12.0
+ },
+ "Mesures/SOL/spectres/21-violoncelle.spectres.txt · 0.33 oct": {
+  "fichier": "Mesures/SOL/spectres/21-violoncelle.spectres.txt",
+  "n_notes": 291,
+  "retenus_de_base": [
+   2216,
+   1108,
+   3948,
+   554
+  ],
+  "largeur_oct": 0.3333333333333333,
+  "domaine_hz": [
+   494,
+   5583
+  ],
+  "domaine_demi_tons": 42,
+  "positions": [
+   {
+    "hz": 783,
+    "amplitude_min_db": 12.0
+   },
+   {
+    "hz": 879,
+    "amplitude_min_db": 6.0
+   },
+   {
+    "hz": 1567,
+    "amplitude_min_db": null
+   },
+   {
+    "hz": 2792,
+    "amplitude_min_db": 6.0
+   },
+   {
+    "hz": 3134,
+    "amplitude_min_db": null
+   },
+   {
+    "hz": 5583,
+    "amplitude_min_db": null
+   }
+  ],
+  "part_detectee": {
+   "1.0": 0.0,
+   "2.0": 0.0,
+   "3.0": 0.0,
+   "4.0": 0.0,
+   "6.0": 0.33,
+   "8.0": 0.33,
+   "12.0": 0.5
+  },
+  "marge_db": null
+ },
+ "Mesures/SOL/spectres/22-contrebasse.spectres.txt · 0.33 oct": {
+  "fichier": "Mesures/SOL/spectres/22-contrebasse.spectres.txt",
+  "n_notes": 309,
+  "retenus_de_base": [
+   1396,
+   466,
+   2635,
+   3948
+  ],
+  "largeur_oct": 0.3333333333333333,
+  "domaine_hz": [
+   349,
+   5583
+  ],
+  "domaine_demi_tons": 48,
+  "positions": [
+   {
+    "hz": 349,
+    "amplitude_min_db": 12.0
+   },
+   {
+    "hz": 622,
+    "amplitude_min_db": 12.0
+   },
+   {
+    "hz": 698,
+    "amplitude_min_db": 8.0
+   },
+   {
+    "hz": 783,
+    "amplitude_min_db": 8.0
+   },
+   {
+    "hz": 879,
+    "amplitude_min_db": 8.0
+   },
+   {
+    "hz": 987,
+    "amplitude_min_db": 12.0
+   },
+   {
+    "hz": 1108,
+    "amplitude_min_db": null
+   },
+   {
+    "hz": 1974,
+    "amplitude_min_db": 6.0
+   },
+   {
+    "hz": 5583,
+    "amplitude_min_db": null
+   }
+  ],
+  "part_detectee": {
+   "1.0": 0.0,
+   "2.0": 0.0,
+   "3.0": 0.0,
+   "4.0": 0.0,
+   "6.0": 0.11,
+   "8.0": 0.44,
+   "12.0": 0.78
+  },
+  "marge_db": null
+ },
+ "Mesures/ZSamples/Petite flûte.spectres.txt · 0.33 oct": {
+  "fichier": "Mesures/ZSamples/Petite flûte.spectres.txt",
+  "n_notes": 52,
+  "retenus_de_base": [],
+  "largeur_oct": 0.3333333333333333,
+  "domaine_hz": null,
+  "domaine_demi_tons": 0,
+  "positions": [],
+  "marge_db": null,
+  "note": "aucun domaine exploré"
+ },
+ "Mesures/VO/Petite flute.spectres.txt · 0.33 oct": {
+  "fichier": "Mesures/VO/Petite flute.spectres.txt",
+  "n_notes": 36,
+  "retenus_de_base": [],
+  "largeur_oct": 0.3333333333333333,
+  "domaine_hz": null,
+  "domaine_demi_tons": 0,
+  "positions": [],
+  "marge_db": null,
+  "note": "aucun domaine exploré"
+ },
+ "Mesures/Xsamples/Flute basse.spectres.txt · 0.33 oct": {
+  "fichier": "Mesures/Xsamples/Flute basse.spectres.txt",
+  "n_notes": 117,
+  "retenus_de_base": [
+   1567,
+   4974
+  ],
+  "largeur_oct": 0.3333333333333333,
+  "domaine_hz": [
+   987,
+   5583
+  ],
+  "domaine_demi_tons": 30,
+  "positions": [
+   {
+    "hz": 987,
+    "amplitude_min_db": 6.0
+   },
+   {
+    "hz": 1108,
+    "amplitude_min_db": 4.0
+   },
+   {
+    "hz": 1974,
+    "amplitude_min_db": 1.0
+   },
+   {
+    "hz": 2216,
+    "amplitude_min_db": 2.0
+   },
+   {
+    "hz": 2487,
+    "amplitude_min_db": 2.0
+   },
+   {
+    "hz": 2792,
+    "amplitude_min_db": 4.0
+   },
+   {
+    "hz": 3134,
+    "amplitude_min_db": 6.0
+   },
+   {
+    "hz": 3517,
+    "amplitude_min_db": 3.0
+   }
+  ],
+  "part_detectee": {
+   "1.0": 0.12,
+   "2.0": 0.38,
+   "3.0": 0.5,
+   "4.0": 0.75,
+   "6.0": 1.0,
+   "8.0": 1.0,
+   "12.0": 1.0
+  },
+  "marge_db": 6.0
+ },
+ "Mesures/ZSamples/Flûte basse.spectres.txt · 0.33 oct": {
+  "fichier": "Mesures/ZSamples/Flûte basse.spectres.txt",
+  "n_notes": 52,
+  "retenus_de_base": [
+   2792,
+   3726
+  ],
+  "largeur_oct": 0.3333333333333333,
+  "domaine_hz": [
+   2216,
+   5583
+  ],
+  "domaine_demi_tons": 16,
+  "positions": [
+   {
+    "hz": 2216,
+    "amplitude_min_db": null
+   },
+   {
+    "hz": 4974,
+    "amplitude_min_db": 8.0
+   },
+   {
+    "hz": 5583,
+    "amplitude_min_db": 6.0
+   }
+  ],
+  "part_detectee": {
+   "1.0": 0.0,
+   "2.0": 0.0,
+   "3.0": 0.0,
+   "4.0": 0.0,
+   "6.0": 0.33,
+   "8.0": 0.67,
+   "12.0": 0.67
+  },
+  "marge_db": null
+ },
+ "Mesures/ZSamples/Clarinette en Mib.spectres.txt · 0.33 oct": {
+  "fichier": "Mesures/ZSamples/Clarinette en Mib.spectres.txt",
+  "n_notes": 60,
+  "retenus_de_base": [
+   5270
+  ],
+  "largeur_oct": 0.3333333333333333,
+  "domaine_hz": [
+   3948,
+   5583
+  ],
+  "domaine_demi_tons": 6,
+  "positions": [
+   {
+    "hz": 3948,
+    "amplitude_min_db": 2.0
+   }
+  ],
+  "part_detectee": {
+   "1.0": 0.0,
+   "2.0": 1.0,
+   "3.0": 1.0,
+   "4.0": 1.0,
+   "6.0": 1.0,
+   "8.0": 1.0,
+   "12.0": 1.0
+  },
+  "marge_db": 2.0
+ },
+ "Mesures/VO/Clarinette en Mib.spectres.txt · 0.33 oct": {
+  "fichier": "Mesures/VO/Clarinette en Mib.spectres.txt",
+  "n_notes": 45,
+  "retenus_de_base": [
+   3726
+  ],
+  "largeur_oct": 0.3333333333333333,
+  "domaine_hz": [
+   3517,
+   5583
+  ],
+  "domaine_demi_tons": 8,
+  "positions": [
+   {
+    "hz": 4974,
+    "amplitude_min_db": 12.0
+   },
+   {
+    "hz": 5583,
+    "amplitude_min_db": null
+   }
+  ],
+  "part_detectee": {
+   "1.0": 0.0,
+   "2.0": 0.0,
+   "3.0": 0.0,
+   "4.0": 0.0,
+   "6.0": 0.0,
+   "8.0": 0.0,
+   "12.0": 0.5
+  },
+  "marge_db": null
+ },
+ "Mesures/SOL/spectres/01-petite-flute.spectres.txt · 0.17 oct": {
+  "fichier": "Mesures/SOL/spectres/01-petite-flute.spectres.txt",
+  "n_notes": 111,
+  "retenus_de_base": [],
+  "largeur_oct": 0.1667,
+  "domaine_hz": [
+   4432,
+   5583
+  ],
+  "domaine_demi_tons": 4,
+  "positions": [
+   {
+    "hz": 4432,
+    "amplitude_min_db": null
+   },
+   {
+    "hz": 4974,
+    "amplitude_min_db": 12.0
+   },
+   {
+    "hz": 5583,
+    "amplitude_min_db": null
+   }
+  ],
+  "part_detectee": {
+   "1.0": 0.0,
+   "2.0": 0.0,
+   "3.0": 0.0,
+   "4.0": 0.0,
+   "6.0": 0.0,
+   "8.0": 0.0,
+   "12.0": 0.33
+  },
+  "marge_db": null
+ },
+ "Mesures/SOL/spectres/03-flute-basse.spectres.txt · 0.17 oct": {
+  "fichier": "Mesures/SOL/spectres/03-flute-basse.spectres.txt",
+  "n_notes": 39,
+  "retenus_de_base": [],
+  "largeur_oct": 0.1667,
+  "domaine_hz": [
+   2216,
+   5583
+  ],
+  "domaine_demi_tons": 16,
+  "positions": [
+   {
+    "hz": 2216,
+    "amplitude_min_db": 4.0
+   },
+   {
+    "hz": 2487,
+    "amplitude_min_db": 4.0
+   },
+   {
+    "hz": 2792,
+    "amplitude_min_db": 3.0
+   },
+   {
+    "hz": 3134,
+    "amplitude_min_db": 3.0
+   },
+   {
+    "hz": 3517,
+    "amplitude_min_db": 6.0
+   },
+   {
+    "hz": 3948,
+    "amplitude_min_db": 4.0
+   },
+   {
+    "hz": 4432,
+    "amplitude_min_db": 3.0
+   },
+   {
+    "hz": 4974,
+    "amplitude_min_db": 3.0
+   },
+   {
+    "hz": 5583,
+    "amplitude_min_db": 6.0
+   }
+  ],
+  "part_detectee": {
+   "1.0": 0.0,
+   "2.0": 0.0,
+   "3.0": 0.44,
+   "4.0": 0.78,
+   "6.0": 1.0,
+   "8.0": 1.0,
+   "12.0": 1.0
+  },
+  "marge_db": 6.0
+ },
+ "Mesures/SOL/spectres/09-clarinette-mib.spectres.txt · 0.17 oct": {
+  "fichier": "Mesures/SOL/spectres/09-clarinette-mib.spectres.txt",
+  "n_notes": 45,
+  "retenus_de_base": [],
+  "largeur_oct": 0.1667,
+  "domaine_hz": [
+   3320,
+   5583
+  ],
+  "domaine_demi_tons": 9,
+  "positions": [
+   {
+    "hz": 3320,
+    "amplitude_min_db": 1.0
+   },
+   {
+    "hz": 3726,
+    "amplitude_min_db": null
+   },
+   {
+    "hz": 4183,
+    "amplitude_min_db": 6.0
+   },
+   {
+    "hz": 4695,
+    "amplitude_min_db": 6.0
+   },
+   {
+    "hz": 5270,
+    "amplitude_min_db": 12.0
+   }
+  ],
+  "part_detectee": {
+   "1.0": 0.2,
+   "2.0": 0.2,
+   "3.0": 0.2,
+   "4.0": 0.2,
+   "6.0": 0.6,
+   "8.0": 0.6,
+   "12.0": 0.8
+  },
+  "marge_db": 12.0
+ },
+ "Mesures/SOL/spectres/01-petite-flute.spectres.txt · 0.67 oct": {
+  "fichier": "Mesures/SOL/spectres/01-petite-flute.spectres.txt",
+  "n_notes": 111,
+  "retenus_de_base": [],
+  "largeur_oct": 0.6667,
+  "domaine_hz": [
+   4432,
+   5583
+  ],
+  "domaine_demi_tons": 4,
+  "positions": [
+   {
+    "hz": 4432,
+    "amplitude_min_db": null
+   },
+   {
+    "hz": 4974,
+    "amplitude_min_db": 8.0
+   },
+   {
+    "hz": 5583,
+    "amplitude_min_db": null
+   }
+  ],
+  "part_detectee": {
+   "1.0": 0.0,
+   "2.0": 0.0,
+   "3.0": 0.0,
+   "4.0": 0.0,
+   "6.0": 0.0,
+   "8.0": 0.33,
+   "12.0": 0.33
+  },
+  "marge_db": null
+ },
+ "Mesures/SOL/spectres/03-flute-basse.spectres.txt · 0.67 oct": {
+  "fichier": "Mesures/SOL/spectres/03-flute-basse.spectres.txt",
+  "n_notes": 39,
+  "retenus_de_base": [],
+  "largeur_oct": 0.6667,
+  "domaine_hz": [
+   2216,
+   5583
+  ],
+  "domaine_demi_tons": 16,
+  "positions": [
+   {
+    "hz": 2216,
+    "amplitude_min_db": 3.0
+   },
+   {
+    "hz": 2487,
+    "amplitude_min_db": 6.0
+   },
+   {
+    "hz": 2792,
+    "amplitude_min_db": 4.0
+   },
+   {
+    "hz": 3134,
+    "amplitude_min_db": 4.0
+   },
+   {
+    "hz": 3517,
+    "amplitude_min_db": 6.0
+   },
+   {
+    "hz": 3948,
+    "amplitude_min_db": 6.0
+   },
+   {
+    "hz": 4432,
+    "amplitude_min_db": 3.0
+   },
+   {
+    "hz": 4974,
+    "amplitude_min_db": 2.0
+   },
+   {
+    "hz": 5583,
+    "amplitude_min_db": 6.0
+   }
+  ],
+  "part_detectee": {
+   "1.0": 0.0,
+   "2.0": 0.11,
+   "3.0": 0.33,
+   "4.0": 0.56,
+   "6.0": 1.0,
+   "8.0": 1.0,
+   "12.0": 1.0
+  },
+  "marge_db": 6.0
+ },
+ "Mesures/SOL/spectres/09-clarinette-mib.spectres.txt · 0.67 oct": {
+  "fichier": "Mesures/SOL/spectres/09-clarinette-mib.spectres.txt",
+  "n_notes": 45,
+  "retenus_de_base": [],
+  "largeur_oct": 0.6667,
+  "domaine_hz": [
+   3320,
+   5583
+  ],
+  "domaine_demi_tons": 9,
+  "positions": [
+   {
+    "hz": 3320,
+    "amplitude_min_db": 1.0
+   },
+   {
+    "hz": 3726,
+    "amplitude_min_db": null
+   },
+   {
+    "hz": 4183,
+    "amplitude_min_db": 6.0
+   },
+   {
+    "hz": 4695,
+    "amplitude_min_db": null
+   },
+   {
+    "hz": 5270,
+    "amplitude_min_db": null
+   }
+  ],
+  "part_detectee": {
+   "1.0": 0.2,
+   "2.0": 0.2,
+   "3.0": 0.2,
+   "4.0": 0.2,
+   "6.0": 0.4,
+   "8.0": 0.4,
+   "12.0": 0.4
+  },
+  "marge_db": null
+ }
+}

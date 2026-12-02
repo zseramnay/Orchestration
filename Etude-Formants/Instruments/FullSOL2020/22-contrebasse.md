@@ -36,9 +36,11 @@ version_mesure: 2026-10-23-wav-v1
 
 # Contrebasse
 
-> ## Statut des formants — protocole v1.0 (PROTOCOLE.md § 5)
+> ## Statut des formants — protocole v1.2 (PROTOCOLE.md § 5)
 >
 > Cinq corpus confrontés. Provenance de ce corpus : **IRCAM (FullSOL2020)**.
+>
+> **Sensibilité** (PROTOCOLE.md § 6.3) : la méthode 8 n'explore ici que 349–5583 Hz (48 demi-tons). Un renforcement de 1/3 d'octave y est retenu dans 11 % des positions à 6 dB et 78 % à 12 dB : un formant réel peut donc échapper à un corpus et pas à un autre.
 >
 > | Formant | Statut | Corpus au même point de grille | Test contre le hasard |
 > |---|---|---|---|
@@ -51,106 +53,45 @@ version_mesure: 2026-10-23-wav-v1
 >
 > `etendue_residu` dans l'en-tête **n'est pas une largeur de bande** : c'est l'étendue du résidu de la méthode 8, souvent une butée de plage. Les largeurs mesurées sont dans `_LARGEURS-DE-BANDE.md`.
 
-## Classe C — quatre formants retenus, dont deux très bien circonscrits
+## Mesure
 
-> **Méthode 8 — quatre formants retenus, aucun rejeté.** Voir `00-METHODE.md`, section
-> « Typologie — trois classes ».
+### Méthode et domaine
 
-La contrebasse présente le **ρ le plus élevé des cordes, 0,90**, à égalité avec les flûtes —
-et pourtant les quatre candidats détectés passent tous les deux tests, dont deux avec des
-bandes à −3 dB étroites (392–587 Hz et 1 174–1 660 Hz). C'est, avec le violon, la
-démonstration la plus claire que ρ seul ne peut pas servir d'indice d'absence de formant.
+Méthode 8, selon `PROTOCOLE.md`, sur 309 échantillons (83 harmoniques par note en médiane). La
+méthode explore **349–5 583 Hz** (48 demi-tons). Sa sensibilité y est très faible à amplitude
+modérée : un renforcement de 1/3 d'octave n'est retenu que dans 11 % des positions à 6 dB, et
+78 % à 12 dB (`_MARGE-DETECTION.md`).
 
-Conditions de mesure optimales : 309 échantillons, une médiane de **83 harmoniques par
-note**, une tessiture descendant à 41 Hz entièrement sous la limite de validité des méthodes
-à ordre fixe, et une pente très régulière (σ = 1,7 dB/octave).
+### Formants
 
-## Formants
-
-| Zone | Résidu | Largeur −3 dB | Notes distinctes | Verdict |
-|---|---|---|---|---|
-| **466 Hz** | +3,5 dB | 392–587 Hz | 9 | **retenu** |
-| **1 396 Hz** | +6,2 dB | 1 174–1 660 Hz | 29 | **retenu** |
-| **2 635 Hz** | +3,4 dB | 987–4 695 Hz | 37 | **retenu** |
-| **3 948 Hz** | +2,5 dB | large | 39 | **retenu** (faible) |
-
-## Tests de rejet
-
-| Zone | k = 2–3 | k = 4–7 | k = 8–15 | k ≥ 16 | Robustesse |
+| Zone | Note | Résidu | Notes distinctes | Q (enveloppe vraie) | Statut |
 |---|---|---|---|---|---|
-| 466 Hz | +4,3 | +3,9 | +2,5 | — | oui |
-| 1 396 Hz | — | +6,7 | +7,4 | +7,5 | oui |
-| 2 635 Hz | — | +4,1 | +4,1 | +2,9 | oui |
-| 3 948 Hz | — | — | +1,6 | +1,8 | oui |
+| 466 Hz | La♯4 | +3,5 dB | 9 | — | observé — ZSamples à un demi-ton ; carte vocalique à 493 Hz |
+| 1 396 Hz | Fa6 | +6,2 dB | 29 | — | observé — VO à un demi-ton ; LPC et cepstre de mai 2026 à 1 364 et 1 389 Hz |
+| 2 635 Hz | Mi7 | +3,4 dB | 37 | 15,3 (pic localisé) | observé — SOL + ZSamples au même point ; q = 0,21 |
+| 3 948 Hz | Si7 | +2,5 dB | 39 | — | observé (SOL seul) |
 
-Le formant à **1 396 Hz** est le mieux établi : résidu croissant régulièrement de +6,7 à
-+7,5 dB sur trois groupes de rang, avec une bande étroite (1 174–1 660 Hz, moins d'une
-demi-octave). C'est l'un des formants les plus nets de tout le corpus des cordes.
+Les quatre zones de SOL passent les deux tests de rejet. Le 1 396 Hz est la plus marquée (+6,7
+à +7,5 dB sur trois groupes de rang). Le LPC note à note place 2 635 Hz au 90e centile de son
+propre spectre et 3 948 Hz au 83e (`_APPARIEMENT-LPC.md`).
 
-## Descripteurs globaux
+### Descripteurs globaux
 
-| Descripteur | Valeur | Lecture |
-|---|---|---|
-| Pente spectrale médiane | −12,8 dB/octave (σ 1,7) | la plus plate des cordes |
-| **Harmoniques par note** | **83 [20–90]** | quasi au plafond de mesure |
-| Balance impair − pair | −2,8 dB | corde frottée |
-| Enveloppe vraie (méthode 6) | 151 Hz, σ 236 | σ supérieur à la valeur |
-| **ρ(pic, f0)** | **0,90** | le plus élevé des cordes |
+| Descripteur | Valeur |
+|---|---|
+| Pente spectrale médiane | −12,8 dB/octave (σ 1,7), la plus plate des cordes |
+| Harmoniques par note | 83 [20–90] |
+| Balance impair − pair | −2,8 dB |
+| Enveloppe vraie (méthode 6) | 151 Hz, σ 236 Hz |
+| ρ hauteur (SOL · ZSamples · VO) | 0,90 · 0,76 · 0,78 |
 
-## Comparaison avec la littérature
+### Registres
 
-| Source | Valeur annoncée | Notre mesure | Lecture |
-|---|---|---|---|
-| Backus, Giesler, Meyer | pas de valeur propre à la contrebasse dans les tableaux de l'étude | — | à chercher aux sources primaires |
-| Ancien pipeline `specenv` | F1 = 172 Hz, zone /u/ | — | zone de la fondamentale (rapport 1,36) |
-| Cepstre mai 2026 (ordre 80) | 1 388 Hz, σ 840 | **1 396 Hz** | **excellent accord** |
-| Cepstre mai 2026, **ensemble** | 344 Hz, σ 1 050 | — | incohérent avec le soliste |
-
-Le cepstre de mai 2026 donnait **1 388 Hz** pour la contrebasse soliste, à 8 Hz de notre
-formant retenu à 1 396 Hz. C'est le meilleur accord entre l'ancienne et la nouvelle méthode
-de tout le corpus. L'explication est la même que pour le trombone basse : la tessiture de la
-contrebasse étant presque entièrement sous 276 Hz, le cepstre d'ordre fixe 80 **était
-valide** pour cet instrument, et seulement 4 % de ses pics tombaient sur un harmonique.
-
-En revanche, l'ancienne étude avait publié le F1 de 172 Hz et placé la contrebasse dans la
-ligne /u/ « 200–400 Hz » du tableau vocalique — alors que 172 Hz est **en dehors** de la
-plage de sa propre ligne. Cette incohérence était visible sans aucune mesure.
-
-L'ancienne étude relevait aussi que « le Fp du trombone converge avec la contrebasse
-(Fp ≈ 1 283–1 297 Hz) dans tous les registres ». Nos mesures donnent 1 396 Hz pour la
-contrebasse et 1 567 Hz pour le trombone ténor : la convergence existe mais est moins serrée
-qu'annoncé, et elle portait sur une grandeur qui n'était pas un formant.
-
-## Registres
-
-`Data/registres.md` : grave C1–C2 · médium C2–C3 · aigu C3–C4 · suraigu C4 et au-dessus.
-
-Mesure par registre : non effectuée.
-
-## Résonance de caisse : non mesurable par la méthode 12
-
-**Constaté le 27/10/2026, tâche C1.** Le test appliqué avec succès au violoncelle ne donne rien
-ici, et les trois raisons sont identifiables — elles valent avis de ne pas réessayer par cette
-voie.
-
-1. **Les corpus ne s'accordent pas.** Au grave, F1 médian vaut 106, 112 et 122 Hz selon le
-   corpus, soit 2,4 demi-tons ; les pentes vont de −0,70 à +0,84. Au médium, SOL donne 106 Hz
-   avec une pente de +1,41 et **70 % de cellules marquées `F1=f0`** — chez SOL, F1 au médium
-   *est* la fondamentale — pendant que ZSamples et VO donnent 184 et 192 Hz.
-2. **Un tiers du registre grave est sous le plancher du calcul.** Le masque du motif
-   d'excitation commence à 50 Hz ; **31 des 91 notes du registre grave, soit 34 %, ont une
-   fondamentale en dessous** (Mi1 = 41 Hz). Leur fondamentale est partiellement exclue du motif,
-   ce qui pousse F1 vers le haut. Le registre grave de la contrebasse est **hors du domaine de
-   validité de la méthode 12 telle qu'elle est réglée**.
-3. **Les modes attendus coïncident avec les fondamentales.** La littérature place le corps de la
-   contrebasse vers 70–110 Hz, c'est-à-dire *à l'intérieur* de son propre registre médium.
-   Résonance et fondamentale ne sont alors pas séparables par un détecteur de maximum.
-
-Ce qui débloquerait : abaisser le plancher du masque sous 50 Hz et refaire la mesure. Sans cela
-la question restera sans réponse par cette voie. Voir `../_RESONANCE-DE-CAISSE.md`.
+`Data/registres.md` : grave C1–C2 · médium C2–C3 · aigu C3–C4 · suraigu C4 et au-dessus. Les
+formants n'ont pas été mesurés par registre.
 
 <!-- DEBUT-TRAVAUX-27-10 -->
-## Ce que les travaux des 27 et 28/10/2026 disent de cet instrument
+## Lignes de preuve complémentaires (générées depuis les travaux des 27–28/10/2026)
 
 ### Corroboration par le LPC, note par note
 
@@ -158,8 +99,8 @@ Rang du formant dans son propre spectre : 50 % signifie que les deux méthodes n
 
 | Formant | Statut | Rang |
 |---|---|---|
-| 2635 Hz | route A | 90,4 % |
-| 3948 Hz | 1 corpus | 82,7 % |
+| 2635 Hz | observé | 90,4 % |
+| 3948 Hz | observé | 82,7 % |
 
 ### Effet de la nuance sur la localisation
 
@@ -177,13 +118,13 @@ Part de pics **non localisables** — l'enveloppe n'y redescend pas de 3 dB des 
 
 ### La carte vocalique corrobore-t-elle les formants ?
 
-**Non.** F1 0,0 % contre 0,0 % au témoin · F2 0,0 % contre 0,0 % au témoin — soit le hasard, ou moins. Les deux méthodes ne mesurent pas la même région du spectre : F1 se situe en médiane à 15,5 demi-tons du formant établi le plus proche, parce que la méthode 8 ne mesure rien sous 3,2 à 5,7 fois f0_min.
+**Non.** F1 0,0 % contre 0,0 % au témoin · F2 0,0 % contre 0,0 % au témoin — soit le hasard, ou moins. Les deux méthodes ne mesurent pas la même région du spectre : F1 se situe en médiane à 15,5 demi-tons du formant retenu le plus proche, parce que la méthode 8 ne mesure rien sous 3,2 à 5,7 fois f0_min.
 
 Témoin : les propres formants de l'instrument transposés de ±2 à ±6 demi-tons, ce qui conserve leur nombre et leur espacement. Voir `../_COINCIDENCES-F2.md`.
 
 ### Dans la table des mélanges
 
-20 paires calculées. **Fusion moyenne : 27 %.** Voir `../_MELANGES.md`.
+20 paires calculées. **Indice acoustique de fusion moyen (méthode 12) : 27 %.** Indices calculés, sans validation par l'écoute. Voir `../_MELANGES.md`.
 
 | Couleur nouvelle avec | | Se fond avec | |
 |---|---|---|---|
@@ -193,40 +134,46 @@ Témoin : les propres formants de l'instrument transposés de ±2 à ±6 demi-to
 
 <!-- FIN-TRAVAUX-27-10 -->
 
-## Observations pour l'orchestration
+## Interprétation acoustique
 
-À compléter. Éléments acquis :
+**Classe C** : ρ élevé et plusieurs régions de renforcement. La région la plus documentée est
+**1 396 Hz** : retenue dans SOL avec le résidu le plus fort de l'instrument, retrouvée par VO
+à un demi-ton, et visée par le LPC et le cepstre de mai 2026. Pour cette tessiture grave, le
+cepstre d'ordre fixe était valide (4 % de pics sur un harmonique). Ces deux mesures viennent
+cependant de la même chaîne et ne comptent que pour une famille. Le 25/10, cette valeur
+figurait parmi les « trois résultats les plus solides de l'étude ». Au sens du protocole, elle
+est observée : l'accord avec VO est à un demi-ton, pas au même point.
 
-- La zone **466 Hz est commune à la contrebasse et au tuba basse** (466 Hz, exactement),
-  tous deux validés indépendamment. Convergence précise entre les deux fondations graves de
-  l'orchestre, cordes et cuivres.
-- La zone **1 396 Hz est commune à la contrebasse et au tuba contrebasse** (1 396 Hz,
-  exactement) et proche du tuba basse (1 479 Hz). Trois instruments, deux familles.
-- La zone **3 948 Hz est commune à la contrebasse et au violoncelle** (3 948 Hz,
-  exactement) : parenté de famille mesurée.
-- L'ancienne étude annonçait la contrebasse comme « fondation » convergeant avec le
-  contrebasson (Δ = 54 Hz), le trombone basse (Δ = 86 Hz) et la clarinette basse (Δ = 0 Hz
-  dans le registre grave). Tous ces écarts portaient sur des zones de fondamentale. Ils sont
-  à reprendre, mais les correspondances réelles à 466 et 1 396 Hz pourraient les remplacer —
-  et elles sont, elles, mesurées.
+Le 2 635 Hz est la seule zone répliquée au même point de grille (SOL + ZSamples), avec un pic
+localisé et une bonne corroboration LPC. Son accord à deux corpus ne dépasse pas le hasard
+attendu à cinq corpus.
 
-## Graphiques
+La résonance de caisse n'est pas mesurable par la méthode 12 pour cet instrument
+(`_RESONANCE-DE-CAISSE.md`). Les corpus ne s'accordent pas, un tiers du registre grave est sous
+le plancher du calcul (50 Hz), et les modes attendus (70–110 Hz) coïncident avec les
+fondamentales. Abaisser le plancher serait le préalable.
 
-Aucun à ce stade. Figures prévues dans `../Versions-html-and-docx/media/` :
+L'ancien « F1 » de 172 Hz plaçait la contrebasse dans une ligne vocalique « 200–400 Hz »
+qu'il ne respectait pas lui-même.
 
-| Fichier prévu | Contenu |
-|---|---|
-| `contrebasse_composite.png` | enveloppe composite — quatre formants retenus |
-| `contrebasse_1396.png` | résidu par rang à 1 396 Hz : +6,7 → +7,5 dB, formant le plus net des cordes |
-| `graves_466.png` | convergence contrebasse / tuba basse à 466 Hz |
-| `cordes_composite.png` | figure de famille partagée : les quatre cordes solistes |
+## Hypothèse d'orchestration
+
+Les « convergences exactes » relevées le 23/10 rapprochaient des formants aujourd'hui tous
+observés. Ce sont des hypothèses, à tester :
+
+- 466 Hz avec le tuba basse (observé) : les deux fondations graves, cordes et cuivres ;
+- 1 396 Hz avec le tuba contrebasse (observé, sans second corpus indépendant), et 1 479 Hz
+  au tuba basse ;
+- 3 948 Hz avec le violoncelle (observé).
+
+Les convergences de l'ancienne étude avec le contrebasson, le trombone basse et la clarinette
+basse comparaient des zones de fondamentale. Elles sont écartées.
 
 ## Journal
 
-- **2026-10-23** — Quatre formants retenus (466, 1 396, 2 635, 3 948 Hz), aucun rejet.
-- **2026-10-23** — ρ = 0,90, le plus élevé des cordes, et pourtant quatre formants retenus :
-  confirmation décisive de la nécessité de la classe C.
-- **2026-10-23** — Meilleur accord ancienne/nouvelle méthode du corpus : cepstre mai 2026 à
-  1 388 Hz contre 1 396 Hz mesuré, l'ordre fixe 80 étant valide pour cette tessiture.
-- **2026-10-23** — Convergences exactes relevées : 466 Hz avec le tuba basse, 1 396 Hz avec
-  le tuba contrebasse, 3 948 Hz avec le violoncelle.
+- **2026-10-23** — Quatre zones retenues dans SOL, aucune rejetée ; accord du cepstre de mai
+  2026 avec 1 396 Hz.
+- **2026-10-27** — 1 396 Hz passe en « indéterminé » à cinq corpus (VO à un demi-ton) ;
+  résonance de caisse non mesurable par la méthode 12.
+- **2026-12-02** — Fiche réécrite selon `PROTOCOLE.md` v1.2 : toutes les zones observées ; les
+  convergences exactes deviennent des hypothèses. Version antérieure : commit `14d82d7`.

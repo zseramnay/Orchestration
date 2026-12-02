@@ -40,9 +40,11 @@ version_mesure: 2026-10-23-wav-v1
 
 # Cor en Fa
 
-> ## Statut des formants — protocole v1.0 (PROTOCOLE.md § 5)
+> ## Statut des formants — protocole v1.2 (PROTOCOLE.md § 5)
 >
 > Cinq corpus confrontés. Provenance de ce corpus : **IRCAM (FullSOL2020)**.
+>
+> **Sensibilité** (PROTOCOLE.md § 6.3) : la méthode 8 n'explore ici que 370–5583 Hz (47 demi-tons). Un renforcement de 1/3 d'octave y est retenu dans 55 % des positions à 6 dB et 82 % à 12 dB : un formant réel peut donc échapper à un corpus et pas à un autre.
 >
 > | Formant | Statut | Corpus au même point de grille | Test contre le hasard |
 > |---|---|---|---|
@@ -54,97 +56,44 @@ version_mesure: 2026-10-23-wav-v1
 >
 > `etendue_residu` dans l'en-tête **n'est pas une largeur de bande** : c'est l'étendue du résidu de la méthode 8, souvent une butée de plage. Les largeurs mesurées sont dans `_LARGEURS-DE-BANDE.md`.
 
-## Méthode retenue, et pourquoi
+## Mesure
 
-> **Méthode 8 — trois formants retenus.** Voir `00-METHODE.md`.
+### Méthode et domaine
 
-Le cor présente un profil singulier qu'il faut signaler d'emblée : **ρ = 0,71**, une valeur
-élevée, qui le classerait parmi les instruments suiveurs. Pourtant, son enveloppe vraie
-note par note donne **388 Hz avec σ = 131 Hz seulement** — une stabilité comparable à celle
-du basson. Les deux indicateurs semblent se contredire.
+Méthode 8, selon `PROTOCOLE.md`, sur 134 échantillons, toutes nuances confondues. La méthode
+explore **370–5 583 Hz** (47 demi-tons). Un renforcement de 1/3 d'octave y est retenu dans 55 %
+des positions à 6 dB et 82 % à 12 dB (`_MARGE-DETECTION.md`). Pour les cuivres, la lecture au-
+dessus du médium est limitée (`_REGISTRES-PEDALE.md`).
 
-L'explication tient à la nature du spectre des cuivres : leur enrichissement harmonique
-dépend fortement de la **dynamique** plus que du registre. Le pic de l'enveloppe vraie se
-déplace donc avec la force de jeu, et comme les échantillons couvrent toutes les dynamiques
-sur toute la tessiture, la corrélation avec f0 capte en partie cet effet. Le ρ élevé n'indique
-pas ici un spectre suiveur au sens des flûtes, mais une dépendance à la dynamique.
+### Formants
 
-C'est pourquoi la classe est notée **A/B** et la pertinence formantique maintenue
-« pertinente » : les trois formants détectés passent les deux tests, et l'instrument offre
-une médiane de **56 harmoniques par note**, ce qui rend l'agrégation très fiable.
-
-Conséquence méthodologique : pour les cuivres, une analyse **par dynamique** est plus
-nécessaire qu'une analyse par registre. C'est l'inverse des clarinettes.
-
-## Formants
-
-| Zone | Résidu | Largeur −3 dB | Notes distinctes | Verdict |
+| Zone | Note | Résidu | Notes distinctes | Statut |
 |---|---|---|---|---|
-| **739 Hz** | +5,4 dB | 554–1 174 Hz | 12 | **retenu** |
-| **2 216 Hz** | +3,7 dB | large | 32 | **retenu** |
-| **4 183 Hz** | +3,6 dB | large | 41 | **retenu** |
+| 739 Hz | Fa♯5 | +5,4 dB | 12 | observé (SOL seul) |
+| 2 216 Hz | Do♯7 | +3,7 dB | 32 | observé — SOL + VN au même point ; q = 0,21 |
+| 4 183 Hz | Do8 | +3,6 dB | 41 | observé (SOL seul) |
+| 466 Hz | La♯4 | +3,0 / +3,2 dB | — | `fragile-cr` : test de rang passé, test de fenêtre échoué |
 
-## Tests de rejet
+Le 739 Hz est le mieux circonscrit (résidu de 554 à 1 174 Hz). Le LPC note à note place
+2 216 Hz au 31e centile de son propre spectre : pas de corroboration (`_APPARIEMENT-LPC.md`).
 
-| Zone | k = 2–3 | k = 4–7 | k = 8–15 | k ≥ 16 | Robustesse |
-|---|---|---|---|---|---|
-| 739 Hz | +6,9 | +5,3 | +7,2 | — | oui |
-| 2 216 Hz | — | +3,8 | +2,3 | +3,9 | oui |
-| 4 183 Hz | — | +6,8 | +4,9 | +4,1 | oui |
-| 466 Hz | +4,5 | +2,5 | +3,3 | — | **non** |
+### Descripteurs globaux
 
-Le formant à 739 Hz est le mieux circonscrit : bande à −3 dB de 554 à 1 174 Hz, résidu
-supérieur à +5 dB sur trois groupes de rang.
+| Descripteur | Valeur |
+|---|---|
+| Pente spectrale médiane | −16,8 dB/octave (σ 2,9) |
+| Harmoniques par note | 56 [15–90] |
+| Balance impair − pair | −3,8 dB |
+| Enveloppe vraie (méthode 6) | 388 Hz, σ 131 Hz |
+| ρ hauteur (SOL · ZSamples · Xsamples · VN) | 0,71 · 0,66 · 0,51 · 0,36 |
 
-Le rejet de 466 Hz est un cas limite : ses résidus sont positifs et cohérents sur trois
-groupes, mais il ne survit pas au changement de fenêtre de redressement. Il se situe par
-ailleurs dans la bande du formant à 739 Hz, dont il pourrait être le flanc. **À revoir lors
-de l'analyse par dynamique**, car c'est la zone où l'ancien pipeline plaçait le F1 du cor
-(388 Hz) et où toutes les sources classiques le situent.
+### Registres
 
-## Descripteurs globaux
-
-| Descripteur | Valeur | Lecture |
-|---|---|---|
-| Pente spectrale médiane | −16,8 dB/octave (σ 2,9) | régulière |
-| Harmoniques par note | 56 [15–90] | spectre très riche |
-| Balance impair − pair | −3,8 dB | tuyau conique à pavillon |
-| **Enveloppe vraie (méthode 6)** | **388 Hz, σ 131** | très stable, malgré un ρ élevé |
-
-## Comparaison avec la littérature
-
-| Source | Valeur annoncée | Notre mesure | Accord |
-|---|---|---|---|
-| Backus (1969) | 400–500 Hz | env. vraie 388 Hz ; candidat 466 rejeté | **plausible** |
-| Giesler (1985) | 250–500 Hz, *o-ähnlich* | env. vraie 388 Hz | **bon** |
-| Meyer (2009) | ~450 Hz, /o/ | env. vraie 388 Hz ; candidat 466 rejeté | **plausible** |
-| Ancien pipeline `specenv` | F1 = 388 Hz | env. vraie 388 Hz | **identique** |
-| Ancien Fp | 738 Hz | **formant retenu à 739 Hz** | **identique** |
-
-Ce cas est le plus favorable de tout le corpus aux mesures antérieures, et il faut le dire :
-l'ancien F1 (388 Hz) coïncide exactement avec notre enveloppe vraie, et l'ancien Fp (738 Hz)
-coïncide exactement avec notre premier formant retenu (739 Hz).
-
-L'explication est cohérente avec le diagnostic général. D'une part, la tessiture du cor
-descend à 49 Hz et sa majeure partie reste sous la limite de validité du lissage Orchidea
-(276 Hz), contrairement aux instruments aigus. D'autre part, le rapport entre l'ancien F1 et
-le milieu géométrique de la tessiture valait **1,87** pour le cor, l'un des plus élevés du
-corpus : c'était le signe que la valeur mesurait une résonance réelle et non la hauteur
-médiane. Les anciens chiffres du cor étaient donc justes — par chance de configuration, non
-par validité de méthode.
-
-Les formants à 2 216 et 4 183 Hz sont en revanche inédits.
-
-## Registres
-
-`Data/registres.md` : sons pédale F1–A1 · grave A#1–B2 · médium C3–E4 · aigu F4–F5 ·
-suraigu à partir de F#5.
-
-Mesure par registre : non effectuée. **Priorité moindre que l'analyse par dynamique** pour
-cet instrument (voir ci-dessus).
+`Data/registres.md` : sons pédale F1–A1 · grave A#1–B2 · médium C3–E4 · aigu F4–F5 · suraigu à
+partir de F#5. Les formants n'ont pas été mesurés par registre ni par nuance.
 
 <!-- DEBUT-TRAVAUX-27-10 -->
-## Ce que les travaux des 27 et 28/10/2026 disent de cet instrument
+## Lignes de preuve complémentaires (générées depuis les travaux des 27–28/10/2026)
 
 ### Corroboration par le LPC, note par note
 
@@ -152,9 +101,9 @@ Rang du formant dans son propre spectre : 50 % signifie que les deux méthodes n
 
 | Formant | Statut | Rang |
 |---|---|---|
-| 739 Hz | 1 corpus | 84,6 % |
-| 2216 Hz | route A | 30,8 % |
-| 4183 Hz | 1 corpus | 0,0 % |
+| 739 Hz | observé | 84,6 % |
+| 2216 Hz | observé | 30,8 % |
+| 4183 Hz | observé | 0,0 % |
 
 ### Effet de la nuance sur la localisation
 
@@ -184,7 +133,7 @@ F1 du motif d'excitation, notes **pédale + grave + médium** réunies : au-dess
 
 ### Dans la table des mélanges
 
-21 paires calculées. **Fusion moyenne : 17 %.** Voir `../_MELANGES.md`.
+21 paires calculées. **Indice acoustique de fusion moyen (méthode 12) : 17 %.** Indices calculés, sans validation par l'écoute. Voir `../_MELANGES.md`.
 
 | Couleur nouvelle avec | | Se fond avec | |
 |---|---|---|---|
@@ -194,57 +143,46 @@ F1 du motif d'excitation, notes **pédale + grave + médium** réunies : au-dess
 
 <!-- FIN-TRAVAUX-27-10 -->
 
-## Observations pour l'orchestration
+## Interprétation acoustique
 
-À compléter. Éléments acquis :
+Deux indicateurs semblent se contredire : un ρ élevé dans SOL (0,71) et un pic d'enveloppe
+vraie très stable (388 Hz, σ 131 Hz). Le ρ varie d'ailleurs beaucoup d'un corpus à l'autre
+(0,36 à 0,71). Une explication **compatible** avec les mesures : chez les cuivres,
+l'enrichissement harmonique dépend davantage de la nuance que du registre, et des corpus aux
+nuances différentes donnent des ρ différents. D'où la classe A/B. L'analyse par nuance reste
+à faire.
 
-- Le formant à **4 183 Hz est commun au cor, au hautbois et au cor anglais** — trois
-  instruments de deux familles différentes, chacun validé indépendamment par les deux tests.
-  C'est la convergence inter-familles la mieux établie de cette reprise, et elle pourrait
-  fonder acoustiquement la fusion cor–bois, bien connue des orchestrateurs.
-- L'ancienne étude annonçait une convergence « quasi-parfaite » cor–alto à Δ = 11 Hz
-  (388 contre 377 Hz) et un « super-cluster à 323 Hz » entre cor, trompette et alto dans le
-  registre médium. Ces valeurs tombaient dans des bins voisins ; la convergence cor–alto
-  reste plausible puisque le F1 du cor était ici une mesure valide, mais elle doit être
-  reprise avec les cordes mesurées par la même méthode.
-- Le formant à 739 Hz, confirmé par deux voies, est un bon candidat pour expliquer le
-  caractère « rond et chaleureux » : il se situe dans la zone /o/–/a/ et la bande est large.
+La région où la littérature place le formant du cor (Backus 400–500 Hz, Giesler 250–500 Hz,
+Meyer ~450 Hz) correspond :
 
-## Graphiques
+- au pic d'enveloppe vraie (388 Hz), qui est une mesure note par note et non un formant
+  validé ;
+- au candidat fragile de 466 Hz, qui passe le test de rang des deux côtés mais échoue au
+  test de fenêtre.
 
-Aucun à ce stade. Figures prévues dans `../Versions-html-and-docx/media/` :
+Les deux indices sont **compatibles** avec la littérature. Aucun n'atteint le statut
+« probable ». Si la résonance existe mais se déplace avec la nuance, la bande agrégée est
+étalée, ce qui expliquerait l'échec au test de fenêtre. C'est une hypothèse.
 
-| Fichier prévu | Contenu |
-|---|---|
-| `cor_composite.png` | enveloppe composite avec les trois formants |
-| `cor_dynamiques.png` | **prioritaire** : enveloppes composites par dynamique (p / mf / ff) |
-| `cuivres_rho.png` | figure de famille : ρ des six cuivres, montrant l'effet dynamique |
-| `convergence_4183.png` (ÉCARTÉE 24/10) | figure inter-familles : cor, hautbois, cor anglais à 4 183 Hz |
+L'ancien F1 (388 Hz) et l'ancien Fp (738 Hz) tombent sur l'enveloppe vraie et sur le 739 Hz.
+C'est une configuration favorable (tessiture grave, rapport F1/milieu de tessiture de 1,87),
+pas une validation de l'ancienne méthode.
 
-## Révision du 23/10/2026 — critère assoupli
+## Hypothèse d'orchestration
 
-La zone à **466 Hz** passe de *rejetée* à **fragile-cr**, et c'est important pour cet
-instrument. Le bootstrap donne +3,0 dB [IC +2,4] en dessous du rang 5 et +3,2 dB [IC +2,7]
-au-dessus : le test d'indépendance au rang est **franchement passé des deux côtés**. Seule la
-robustesse de fenêtre échoue encore.
-
-Or c'est précisément la zone où **les trois sources classiques situent le formant du cor** —
-Backus 400–500 Hz, Giesler 250–500 Hz, Meyer ~450 Hz — et où l'ancien pipeline donnait
-F1 = 388 Hz, valeur que notre enveloppe vraie confirme. Le rejet initial était donc trop
-sévère.
-
-Ce fichier signalait déjà ce candidat comme « cas limite » à revoir lors de l'analyse par
-dynamique. Cette analyse reste à faire, et elle devrait trancher : si la résonance est
-réelle mais sa position dépend de la force de jeu, la bande globale est nécessairement
-étalée, ce qui expliquerait l'échec de robustesse sans infirmer le formant.
+- La région de **4 183 Hz** rapproche le cor, le hautbois et le cor anglais, trois formants
+  observés chacun dans SOL seul. Présentée jusqu'ici comme « la convergence inter-familles la
+  mieux établie », elle **pourrait** participer à la fusion cor–bois. C'est une hypothèse,
+  pas un résultat.
+- Le 739 Hz, large et situé dans la zone /o/–/a/, **est compatible avec** le caractère rond
+  qu'on prête au cor. Aucune écoute ne l'a testé.
+- Le « super-cluster à 323 Hz » de l'ancienne étude (cor, trompette, alto) réunissait des
+  valeurs qui suivaient les fondamentales. Il est écarté.
 
 ## Journal
 
-- **2026-10-23** — Trois formants retenus (739, 2 216, 4 183 Hz).
-- **2026-10-23** — Contradiction apparente entre ρ = 0,71 et σ(enveloppe vraie) = 131 Hz
-  résolue : pour les cuivres, la dépendance est à la dynamique plus qu'au registre. Analyse
-  par dynamique à mener en priorité pour toute la famille.
-- **2026-10-23** — Seul instrument du corpus dont les deux valeurs antérieures (F1 = 388 et
-  Fp = 738) sont confirmées. Configuration favorable, non validité de la méthode ancienne.
-- **2026-10-23 (soir)** — Critère assoupli appliqué (voir `00-METHODE.md`).
-- **2026-10-24** — Confrontation au corpus ZSamples : voir la bannière en tête et `_REPLICATION.md`.
+- **2026-10-23** — Zones à 739, 2 216 et 4 183 Hz ; 466 Hz en `fragile-cr` avec le critère
+  assoupli. Contradiction ρ / enveloppe vraie attribuée à la dépendance à la nuance.
+- **2026-12-02** — Fiche réécrite selon `PROTOCOLE.md` v1.2 : trois formants observés.
+  L'accord avec la littérature repose sur des indices (enveloppe vraie, candidat fragile),
+  non sur un formant validé. Version antérieure : commit `14d82d7`.

@@ -36,9 +36,11 @@ version_mesure: 2026-10-23-wav-v1
 
 # Tuba basse
 
-> ## Statut des formants — protocole v1.0 (PROTOCOLE.md § 5)
+> ## Statut des formants — protocole v1.2 (PROTOCOLE.md § 5)
 >
 > Cinq corpus confrontés. Provenance de ce corpus : **IRCAM (FullSOL2020)**.
+>
+> **Sensibilité** (PROTOCOLE.md § 6.3) : la méthode 8 n'explore ici que 349–5583 Hz (48 demi-tons). Un renforcement de 1/3 d'octave y est retenu dans 27 % des positions à 6 dB et 64 % à 12 dB : un formant réel peut donc échapper à un corpus et pas à un autre.
 >
 > | Formant | Statut | Corpus au même point de grille | Test contre le hasard |
 > |---|---|---|---|
@@ -53,92 +55,49 @@ version_mesure: 2026-10-23-wav-v1
 >
 > `etendue_residu` dans l'en-tête **n'est pas une largeur de bande** : c'est l'étendue du résidu de la méthode 8, souvent une butée de plage. Les largeurs mesurées sont dans `_LARGEURS-DE-BANDE.md`.
 
-## Méthode retenue, et pourquoi
+## Mesure
 
-> **Méthode 8 — quatre formants retenus, aucun rejeté.** Voir `00-METHODE.md`.
+### Méthode et domaine
 
-Classe A, ρ = 0,44. Conditions de mesure excellentes : 108 échantillons, une médiane de
-**85 harmoniques par note** avec un minimum de 31, une tessiture (46 à 349 Hz) presque
-entièrement sous la limite de validité des méthodes à ordre fixe, une pente très régulière
-(σ = 2,6 dB/octave) et une enveloppe vraie stable (280 Hz, σ = 110 Hz).
+Méthode 8, selon `PROTOCOLE.md`, sur 108 échantillons, avec 85 harmoniques par note en
+médiane. La méthode explore **349–5 583 Hz** (48 demi-tons). Un renforcement de 1/3 d'octave
+y est retenu dans 27 % des positions à 6 dB et 64 % à 12 dB, sans atteindre 80 %
+(`_MARGE-DETECTION.md`). La région où la littérature place le formant du tuba (200–400 Hz)
+est presque entièrement **sous** le domaine exploré.
 
-C'est, avec le trombone ténor, le second cuivre dont les quatre candidats passent tous les
-deux tests. Et c'est l'instrument des cuivres dont les résidus sont les plus forts : jusqu'à
-+5,8 dB à 659 Hz.
+### Formants
 
-## Formants
-
-| Zone | Résidu | Largeur −3 dB | Notes distinctes | Verdict |
+| Zone | Note | Résidu | Notes distinctes | Statut |
 |---|---|---|---|---|
-| **466 Hz** | +4,0 dB | 329–3 517 Hz | 8 | **retenu** |
-| **659 Hz** | +5,8 dB | 415–1 863 Hz | 11 | **retenu** |
-| **987 Hz** | +3,7 dB | 329–3 726 Hz | 18 | **retenu** |
-| **1 479 Hz** | +4,3 dB | 329–3 320 Hz | 25 | **retenu** |
+| 466 Hz | La♯4 | +4,0 dB | 8 | observé — ZSamples à un demi-ton, sans couple strict |
+| 659 Hz | Mi5 | +5,8 dB | 11 | observé — ZSamples et VN placent un couple à **698 Hz**, un demi-ton plus haut ; q = 0,30 |
+| 987 Hz | Si5 | +3,7 dB | 18 | observé (SOL seul) |
+| 1 479 Hz | Fa♯6 | +4,3 dB | 25 | observé (SOL seul) |
 
-## Tests de rejet
+Zones **absentes de SOL**, retenues par deux autres corpus au même point : **498 Hz** (VO +
+ZSamples) et **1 244 Hz** (VN + ZSamples), toutes deux observées.
 
-| Zone | k = 2–3 | k = 4–7 | k = 8–15 | k ≥ 16 | Robustesse |
-|---|---|---|---|---|---|
-| 466 Hz | +4,2 | +4,4 | +5,8 | — | oui |
-| 659 Hz | +6,5 | +5,8 | +5,8 | — | oui |
-| 987 Hz | +5,4 | +3,7 | +4,7 | +3,6 | oui |
-| 1 479 Hz | — | +5,6 | +3,2 | +4,5 | oui |
+Le 659 Hz a les résidus les plus forts des cuivres dans SOL : +5,8 à +6,5 dB sur trois groupes
+de rang.
 
-Les quatre formants sont stables sur tous les groupes de rang disponibles, sans changement de
-signe. Le cas de 659 Hz est le plus net du corpus des cuivres : résidu entre +5,8 et +6,5 dB
-sur trois groupes consécutifs, avec une bande à −3 dB relativement circonscrite
-(415–1 863 Hz).
+### Descripteurs globaux
 
-Les positions (466, 659, 987, 1 479 Hz) sont approximativement dans les rapports
-**1 : 1,41 : 2,12 : 3,17**, soit des intervalles proches de la quarte augmentée et de
-l'octave. À examiner comme possible série de modes.
+| Descripteur | Valeur |
+|---|---|
+| Pente spectrale médiane | −17,1 dB/octave (σ 2,6) |
+| Harmoniques par note | 85 [31–90] |
+| Balance impair − pair | −4,7 dB, la plus négative des cuivres |
+| Enveloppe vraie (méthode 6) | 280 Hz, σ 110 Hz |
+| ρ hauteur (SOL · ZSamples · VO · VN) | 0,44 · 0,59 · 0,68 · 0,61 |
 
-## Descripteurs globaux
+### Registres
 
-| Descripteur | Valeur | Lecture |
-|---|---|---|
-| Pente spectrale médiane | −17,1 dB/octave (σ 2,6) | régulière |
-| **Harmoniques par note** | **85 [31–90]** | quasi au plafond de mesure |
-| Balance impair − pair | −4,7 dB | la plus négative des cuivres |
-| Enveloppe vraie (méthode 6) | 280 Hz, σ 110 | stable |
-
-La balance de −4,7 dB est la plus négative de la famille : le tuba basse privilégie nettement
-les harmoniques pairs. Associée à une pente de −17,1 dB/octave, c'est la description d'un son
-plein et rond, qui concentre son énergie dans les premiers partiels pairs.
-
-## Comparaison avec la littérature
-
-| Source | Valeur annoncée | Notre mesure | Accord |
-|---|---|---|---|
-| Backus (1969) | 200–400 Hz | env. vraie 280 Hz | **bon** |
-| Meyer (2009) | 210–250 Hz, /u/ | env. vraie 280 Hz | **bon** |
-| Giesler (1985) | 200–350 Hz, *u-ähnlich* | env. vraie 280 Hz | **bon** |
-| Ancien pipeline `specenv` | F1 = 226 Hz, /u/ | env. vraie 280 Hz | proche |
-| Ancien Fp | 1 239 Hz | formant retenu 1 479 Hz | proche |
-
-Les trois sources classiques s'accordent et sont confirmées par l'enveloppe vraie à 280 Hz.
-L'ancien F1 de 226 Hz en était proche, et son rapport au milieu géométrique de la tessiture
-valait **2,00** — signe qu'il mesurait bien une résonance et non la hauteur médiane. Comme
-pour le cor et les trombones, les anciennes valeurs des cuivres graves étaient donc
-globalement justes, la méthode étant valide dans ce registre.
-
-Les formants à 466, 659 et 987 Hz sont inédits : aucune source ne les mentionne, les mesures
-classiques s'étant concentrées sur la zone la plus grave.
-
-## Registres
-
-`Data/registres.md`, entrée commune « tubas » : extrême grave en dessous de F1 · grave F1–F2 ·
-médium F2–F3 · aigu F3–D4 · suraigu au-dessus de D#4.
-
-Mesure par registre : non effectuée.
-
-Note sur l'ancienne analyse par registre : elle donnait F1 = 215 Hz au grave et 205 Hz au
-médium, puis 280 Hz à l'aigu et 334 Hz au suraigu. La « convergence exacte Δ = 0 Hz » avec le
-violoncelle suraigu et avec la flûte grave reposait donc sur des rencontres de zones de
-fondamentale entre instruments de tessitures très différentes.
+`Data/registres.md`, entrée commune « tubas » : extrême grave sous F1 · grave F1–F2 · médium
+F2–F3 · aigu F3–D4 · suraigu au-dessus de D#4. Les formants n'ont pas été mesurés par
+registre ni par nuance.
 
 <!-- DEBUT-TRAVAUX-27-10 -->
-## Ce que les travaux des 27 et 28/10/2026 disent de cet instrument
+## Lignes de preuve complémentaires (générées depuis les travaux des 27–28/10/2026)
 
 ### Corroboration par le LPC, note par note
 
@@ -146,11 +105,11 @@ Rang du formant dans son propre spectre : 50 % signifie que les deux méthodes n
 
 | Formant | Statut | Rang |
 |---|---|---|
-| 498 Hz | route A | 12,9 % |
-| 659 Hz | route A | 87,1 % |
-| 987 Hz | 1 corpus | 87,1 % |
-| 1244 Hz | route A | 74,2 % |
-| 1479 Hz | 1 corpus | 71,0 % |
+| 498 Hz | observé | 12,9 % |
+| 659 Hz | observé | 87,1 % |
+| 987 Hz | observé | 87,1 % |
+| 1244 Hz | observé | 74,2 % |
+| 1479 Hz | observé | 71,0 % |
 
 ### Effet de la nuance sur la localisation
 
@@ -182,13 +141,13 @@ F1 du motif d'excitation, notes **pédale + grave + médium** réunies : au-dess
 
 ### La carte vocalique corrobore-t-elle les formants ?
 
-**Non.** F1 0,0 % contre 3,2 % au témoin — soit le hasard, ou moins. Les deux méthodes ne mesurent pas la même région du spectre : F1 se situe en médiane à 15,5 demi-tons du formant établi le plus proche, parce que la méthode 8 ne mesure rien sous 3,2 à 5,7 fois f0_min.
+**Non.** F1 0,0 % contre 3,2 % au témoin — soit le hasard, ou moins. Les deux méthodes ne mesurent pas la même région du spectre : F1 se situe en médiane à 15,5 demi-tons du formant retenu le plus proche, parce que la méthode 8 ne mesure rien sous 3,2 à 5,7 fois f0_min.
 
 Témoin : les propres formants de l'instrument transposés de ±2 à ±6 demi-tons, ce qui conserve leur nombre et leur espacement. Voir `../_COINCIDENCES-F2.md`.
 
 ### Dans la table des mélanges
 
-20 paires calculées. **Fusion moyenne : 24 %.** Voir `../_MELANGES.md`.
+20 paires calculées. **Indice acoustique de fusion moyen (méthode 12) : 24 %.** Indices calculés, sans validation par l'écoute. Voir `../_MELANGES.md`.
 
 | Couleur nouvelle avec | | Se fond avec | |
 |---|---|---|---|
@@ -198,43 +157,39 @@ Témoin : les propres formants de l'instrument transposés de ±2 à ±6 demi-to
 
 <!-- FIN-TRAVAUX-27-10 -->
 
-## Observations pour l'orchestration
+## Interprétation acoustique
 
-À compléter. Éléments acquis :
+Le spectre suit modérément la hauteur (ρ de 0,44 à 0,68). Les mesures dessinent plusieurs
+régions de renforcement entre 450 et 1 500 Hz, retrouvées en partie par d'autres corpus, mais
+à un demi-ton près plutôt qu'au même point. Aucune n'atteint le statut « probable ». Une
+série de régions répliquées à un demi-ton près est un résultat cohérent avec la
+quantification au demi-ton de la grille. Le protocole ne peut pas le distinguer du hasard.
 
-- **La zone 659 Hz est commune au tuba basse et au contrebasson** (698 Hz, à un demi-ton
-  près), tous deux validés indépendamment et avec les résidus les plus forts de leurs
-  familles respectives (+5,8 et +5,9 dB). C'est une convergence précise entre un cuivre grave
-  et un bois grave, et elle pourrait fonder acoustiquement la doublure tuba–contrebasson.
-- La zone 1 479 Hz rapproche le tuba basse du tuba contrebasse (1 396 Hz) : homogénéité du
-  pupitre, mesurée.
-- **L'« unisson formantique parfait Δ = 0 Hz » annoncé entre tuba basse, tuba contrebasse et
-  contrebasson, tous à 226 Hz, est écarté.** Les trois valeurs tombaient dans le même bin de
-  FFT (bin 21), c'est-à-dire dans la zone de leurs fondamentales respectives. Les formants
-  réels sont 466/659/987/1 479 Hz pour le tuba basse, 370/879/1 396 Hz pour le tuba
-  contrebasse et 329/698/1 174 Hz pour le contrebasson. Il existe bien des correspondances,
-  mais pas celle qui était annoncée, et elles ne sont pas des unissons.
+La littérature (Backus 200–400 Hz, Giesler 200–350 Hz, Meyer 210–250 Hz) est **compatible**
+avec le pic d'enveloppe vraie (280 Hz). C'est une mesure note par note, pas un formant
+validé, et la méthode 8 ne regarde pas sous 349 Hz.
 
-## Graphiques
+La balance impair − pair (−4,7 dB) et la pente régulière décrivent un spectre dont l'énergie
+se concentre dans les premiers partiels, avec une préférence pour les pairs.
 
-Aucun à ce stade. Figures prévues dans `../Versions-html-and-docx/media/` :
+## Hypothèse d'orchestration
 
-| Fichier prévu | Contenu |
-|---|---|
-| `tuba_basse_composite.png` | enveloppe composite — quatre formants retenus |
-| `tubas_pupitre.png` | superposition tuba basse / tuba contrebasse |
-| `graves_convergence.png` | figure inter-familles : tuba basse 659 Hz, contrebasson 698 Hz |
-| `unisson_226_ecarte.png` | figure méthodologique : les trois anciens F1 à 226 Hz contre les formants réels |
-
-La dernière figure a une valeur pédagogique : elle montre comment trois valeurs dans un même
-bin de FFT peuvent produire une « convergence parfaite » entièrement artificielle.
+- **Tuba basse et clarinette basse vers 1 244 Hz.** La zone de 1 244 Hz (VN + ZSamples) du
+  tuba coïncide avec le 1 244 Hz probable de la clarinette basse. C'était l'« unisson dont
+  les deux membres sont corroborés ». Au sens du protocole, le membre tuba n'est pas
+  distinguable du hasard : c'est une **hypothèse à tester**.
+- **Tuba et contrebasson.** Le 659–698 Hz du tuba et le 698 Hz du contrebasson (tous deux
+  observés) **suggèrent** une affinité de cuivre grave et de bois grave. Ce n'est pas établi.
+- **Pupitre des tubas.** 1 479 contre 1 396 Hz, 987 contre 879 Hz : ce sont des rapprochements
+  entre formants observés, chacun dans un seul corpus réellement indépendant.
+- L'« unisson parfait à 226 Hz » de l'ancienne étude avec le tuba contrebasse et le
+  contrebasson réunissait trois valeurs du même bin de FFT. Il est écarté.
 
 ## Journal
 
-- **2026-10-23** — Quatre formants retenus (466, 659, 987, 1 479 Hz), aucun rejet. Résidus
-  les plus forts des cuivres.
-- **2026-10-23** — Les trois sources classiques confirmées par l'enveloppe vraie (280 Hz).
-- **2026-10-23** — L'« unisson parfait à 226 Hz » avec le tuba contrebasse et le
-  contrebasson est écarté : même bin de FFT, zones de fondamentale.
-- **2026-10-23** — Convergence tuba basse 659 Hz / contrebasson 698 Hz relevée comme piste
-  solide.
+- **2026-10-23** — Quatre zones retenues dans SOL, aucune rejetée ; « unisson à 226 Hz »
+  écarté.
+- **2026-10-26** — Zones à 498 et 1 244 Hz retrouvées par d'autres corpus, absentes de SOL.
+- **2026-12-02** — Fiche réécrite selon `PROTOCOLE.md` v1.2 : toutes les zones observées. La
+  « confirmation » des sources par l'enveloppe vraie devient une compatibilité. Version
+  antérieure : commit `14d82d7`.

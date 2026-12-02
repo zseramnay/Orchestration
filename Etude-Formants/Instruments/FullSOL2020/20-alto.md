@@ -36,9 +36,11 @@ version_mesure: 2026-10-23-wav-v1
 
 # Alto
 
-> ## Statut des formants — protocole v1.0 (PROTOCOLE.md § 5)
+> ## Statut des formants — protocole v1.2 (PROTOCOLE.md § 5)
 >
 > Cinq corpus confrontés. Provenance de ce corpus : **IRCAM (FullSOL2020)**.
+>
+> **Sensibilité** (PROTOCOLE.md § 6.3) : la méthode 8 n'explore ici que 987–5583 Hz (30 demi-tons). Un renforcement de 1/3 d'octave y est retenu dans 0 % des positions à 6 dB et 100 % à 12 dB : un formant réel peut donc échapper à un corpus et pas à un autre.
 >
 > | Formant | Statut | Corpus au même point de grille | Test contre le hasard |
 > |---|---|---|---|
@@ -53,117 +55,50 @@ version_mesure: 2026-10-23-wav-v1
 >
 > `etendue_residu` dans l'en-tête **n'est pas une largeur de bande** : c'est l'étendue du résidu de la méthode 8, souvent une butée de plage. Les largeurs mesurées sont dans `_LARGEURS-DE-BANDE.md`.
 
-## Un formant établi, que SOL ne trouve pas — 26/10/2026
+## Mesure
 
-L'alto a été présenté le 25/10 comme **le seul membre du quatuor sans formant établi**. C'était
-une erreur de comptage, corrigée ici.
+### Méthode et domaine
 
-| Corpus | Formants retenus |
-|---|---|
-| SOL | 1 318 · 2 091 · **3 517** · 4 974 Hz |
-| ZSamples | 2 348 · **3 726** · 5 583 Hz |
-| VO | **3 770** · 5 331 Hz |
-| VN | 1 759 · 4 432 Hz |
+Méthode 8, selon `PROTOCOLE.md`, sur 309 échantillons. La méthode explore **987–5 583 Hz**
+(30 demi-tons). Sa sensibilité y est très faible à amplitude modérée : aucun renforcement de
+1/3 d'octave retenu à 6 dB, toutes les positions à 12 dB, sur deux positions testables
+seulement (`_MARGE-DETECTION.md`). Sous 987 Hz, la méthode ne mesure rien. C'est là que se
+trouve la résonance de caisse.
 
-**VO et ZSamples s'accordent à 0,20 demi-ton — 3 770 contre 3 726 Hz.** Deux provenances
-distinctes, même point de grille : c'est une route A, à **3 748 Hz (La♯7)**.
+### Formants
 
-Mais **SOL ne le retrouve pas.** Sa valeur la plus proche, 3 517 Hz, est à **1,1 demi-ton** du
-couple, au-delà du seuil. D'où le statut « indéterminé » qui figure en tête pour cette valeur :
-*le formant de l'alto est établi, mais ce n'est pas celui que mesure ce corpus-ci.*
-
-La zone 5 331 / 5 583 Hz reste à un demi-ton, sans couple strict.
-
-### Ce qu'il faut en écrire
-
-L'alto reste le membre du quatuor le moins bien établi — **un** formant, contre deux au violon
-et trois au violoncelle, et aucun que SOL confirme. Son ρ est élevé et stable partout, de 0,74
-à 0,87 sur quatre corpus.
-
-Et c'est pour lui que la **méthode 12 l'emporte sur la méthode 8** : elle retrouve **au grave** une F1
-entre 374 et 395 Hz sur quatre corpus — 0,9 demi-ton d'écart, pente +0,01 — compatible avec le
-mode B1+ de la caisse, que la littérature situe vers 350–450 Hz, et que le redressement à
-±3/4 d'octave de la méthode 8 efface parce qu'il est trop large.
-
-**Au médium, en revanche, F1 suit la note** : pentes de +0,79 à +1,11 sur les quatre corpus.
-L'affirmation publiée le 24/10, qui couvrait « le grave et le médium », a été corrigée de
-moitié le 27/10. Voir `../_RESONANCE-DE-CAISSE.md` et `../_CARTE-VOCALIQUE.md`.
-
-## Classe C — quatre formants retenus, aucun rejeté
-
-> **Méthode 8 — quatre formants retenus.** Voir `00-METHODE.md`, section
-> « Typologie — trois classes ».
-
-L'alto est l'illustration la plus nette de la classe C. Son ρ atteint **0,87**, aussi élevé
-que celui de la clarinette basse, et son enveloppe vraie est très dispersée (538 Hz,
-σ = 970 Hz). Pourtant **les quatre candidats détectés passent tous les deux tests de rejet**,
-sans aucun rejet ni cas fragile — performance que seuls le trombone ténor et le tuba basse
-égalent dans tout le corpus.
-
-Conditions de mesure favorables : 309 échantillons, le deuxième corpus le plus fourni, et une
-pente d'une régularité exceptionnelle, σ = 1,8 dB/octave.
-
-## Formants
-
-| Zone | Résidu | Largeur −3 dB | Notes distinctes | Verdict |
+| Zone | Note | Résidu | Notes distinctes | Statut |
 |---|---|---|---|---|
-| **1 318 Hz** | +1,8 dB | large | 8 | **retenu** (faible) |
-| **2 091 Hz** | +3,6 dB | large | 15 | **retenu** |
-| **3 517 Hz** | +5,8 dB | 2 792–5 915 Hz | 24 | **retenu** |
-| **4 974 Hz** | +4,1 dB | large | 30 | **retenu** |
+| 1 318 Hz | Mi6 | +1,8 dB | 8 | observé (SOL seul ; carte vocalique à 1 317 Hz) |
+| 2 091 Hz | Do7 | +3,6 dB | 15 | observé (SOL seul ; cepstre mai26 à 2 089 Hz) |
+| 3 517 Hz | La7 | +5,8 dB | 24 | observé — ZSamples à un demi-ton, sans couple strict |
+| 4 974 Hz | Ré♯8 | +4,1 dB | 30 | observé (SOL seul) |
 
-## Tests de rejet
+Zone **absente de SOL**, retenue par VO et ZSamples au même point : **3 748 Hz** (La♯7,
+observé ; q ≈ 0,3–0,4). Le LPC note à note la place au 15e centile de son propre spectre : pas
+de corroboration.
 
-| Zone | k = 2–3 | k = 4–7 | k = 8–15 | k ≥ 16 | Robustesse |
-|---|---|---|---|---|---|
-| 1 318 Hz | +1,5 | +2,1 | +4,7 | — | oui |
-| 2 091 Hz | +3,5 | +4,4 | +6,1 | — | oui |
-| 3 517 Hz | +2,2 | +4,6 | +5,1 | +5,1 | oui |
-| 4 974 Hz | +3,6 | +2,1 | +1,9 | +1,8 | oui |
+Les quatre zones de SOL passent les deux tests de rejet. Leurs résidus sont stables d'un
+groupe de rang à l'autre.
 
-Les quatre formants sont stables, sans changement de signe. Le plus fort, à 3 517 Hz, voit
-son résidu croître avec le rang harmonique puis se stabiliser à +5,1 dB, ce qui est le
-comportement attendu d'une résonance de caisse éclairée par des harmoniques de plus en plus
-serrés.
+### Descripteurs globaux
 
-## Descripteurs globaux
+| Descripteur | Valeur |
+|---|---|
+| Pente spectrale médiane | −15,6 dB/octave (σ 1,8) |
+| Harmoniques par note | 22 [5–83] |
+| Balance impair − pair | −3,6 dB |
+| Enveloppe vraie (méthode 6) | 538 Hz, σ 970 Hz |
+| ρ hauteur (SOL · ZSamples · VO · VN) | 0,87 · 0,86 · 0,74 · 0,85 |
+| F1 de la carte vocalique au grave (méthode 12) | 374–395 Hz sur quatre corpus (0,9 demi-ton) |
 
-| Descripteur | Valeur | Lecture |
-|---|---|---|
-| Pente spectrale médiane | −15,6 dB/octave (**σ 1,8**) | la deuxième plus régulière du corpus |
-| Harmoniques par note | 22 [5–83] | correct |
-| Balance impair − pair | −3,6 dB | corde frottée |
-| Enveloppe vraie (méthode 6) | 538 Hz, σ 970 | inexploitable note par note |
+### Registres
 
-## Comparaison avec la littérature
-
-| Source | Valeur annoncée | Notre mesure | Lecture |
-|---|---|---|---|
-| Backus, Giesler, Meyer | pas de valeur propre à l'alto dans les tableaux de l'étude | — | à chercher aux sources primaires |
-| Ancien pipeline `specenv` | F1 = 377 Hz, zone /o/ | — | hauteur médiane (rapport 0,91) |
-| Ancien Fp | — (non publié séparément) | — | — |
-| Cepstre mai 2026 (ordre 80) | 409 Hz, σ **1 191** | — | σ supérieur à la valeur : inexploitable |
-
-Aucune source classique ne donne de valeur spécifique à l'alto dans les tableaux de l'étude
-antérieure, qui le plaçait dans la zone /o/ à 377 Hz sur la seule base du pipeline `specenv`.
-Les quatre formants mesurés ici sont donc **entièrement inédits**.
-
-Point d'attention relevé dans les données de mai 2026 : le cepstre d'ordre 80 donnait 409 Hz
-pour l'alto soliste mais **393 Hz pour l'ensemble d'altos avec un σ de 25 Hz seulement**,
-contre σ = 1 191 Hz pour le soliste. Cet écart de dispersion d'un facteur 48 entre soliste et
-pupitre est une anomalie qui mérite examen : il suggère que les légers désaccords d'un
-pupitre « remplissent » l'espace entre harmoniques et révèlent mieux le corps de résonance.
-**Les ensembles seraient alors de meilleurs témoins formantiques que les solistes.** À
-tester, et c'est une piste méthodologique potentiellement importante.
-
-## Registres
-
-`Data/registres.md` : grave C3–G3 · médium G3–G4 · aigu G4–G5 · suraigu G5 et au-dessus.
-
-Mesure par registre : non effectuée.
+`Data/registres.md` : grave C3–G3 · médium G3–G4 · aigu G4–G5 · suraigu G5 et au-dessus. Les
+formants n'ont pas été mesurés par registre.
 
 <!-- DEBUT-TRAVAUX-27-10 -->
-## Ce que les travaux des 27 et 28/10/2026 disent de cet instrument
+## Lignes de preuve complémentaires (générées depuis les travaux des 27–28/10/2026)
 
 ### Corroboration par le LPC, note par note
 
@@ -171,10 +106,10 @@ Rang du formant dans son propre spectre : 50 % signifie que les deux méthodes n
 
 | Formant | Statut | Rang |
 |---|---|---|
-| 1318 Hz | 1 corpus | 75,0 % |
-| 2091 Hz | 1 corpus | 75,0 % |
-| 3748 Hz | route A | 15,0 % |
-| 4974 Hz | 1 corpus | 25,0 % |
+| 1318 Hz | observé | 75,0 % |
+| 2091 Hz | observé | 75,0 % |
+| 3748 Hz | observé | 15,0 % |
+| 4974 Hz | observé | 25,0 % |
 
 ### Effet de la nuance sur la localisation
 
@@ -192,13 +127,13 @@ Part de pics **non localisables** — l'enveloppe n'y redescend pas de 3 dB des 
 
 ### La carte vocalique corrobore-t-elle les formants ?
 
-**Non.** F1 0,0 % contre 0,0 % au témoin · F2 4,9 % contre 15,1 % au témoin — soit le hasard, ou moins. Les deux méthodes ne mesurent pas la même région du spectre : F1 se situe en médiane à 15,5 demi-tons du formant établi le plus proche, parce que la méthode 8 ne mesure rien sous 3,2 à 5,7 fois f0_min.
+**Non.** F1 0,0 % contre 0,0 % au témoin · F2 4,9 % contre 15,1 % au témoin — soit le hasard, ou moins. Les deux méthodes ne mesurent pas la même région du spectre : F1 se situe en médiane à 15,5 demi-tons du formant retenu le plus proche, parce que la méthode 8 ne mesure rien sous 3,2 à 5,7 fois f0_min.
 
 Témoin : les propres formants de l'instrument transposés de ±2 à ±6 demi-tons, ce qui conserve leur nombre et leur espacement. Voir `../_COINCIDENCES-F2.md`.
 
 ### Dans la table des mélanges
 
-21 paires calculées. **Fusion moyenne : 22 %.** Voir `../_MELANGES.md`.
+21 paires calculées. **Indice acoustique de fusion moyen (méthode 12) : 22 %.** Indices calculés, sans validation par l'écoute. Voir `../_MELANGES.md`.
 
 | Couleur nouvelle avec | | Se fond avec | |
 |---|---|---|---|
@@ -208,43 +143,41 @@ Témoin : les propres formants de l'instrument transposés de ±2 à ±6 demi-to
 
 <!-- FIN-TRAVAUX-27-10 -->
 
-## Observations pour l'orchestration
+## Interprétation acoustique
 
-À compléter. Éléments acquis :
+L'alto est le membre du quatuor que la méthode 8 décrit le plus mal. Les quatre zones de SOL
+ne sont retrouvées par aucun autre corpus au même point. La seule zone vue deux fois
+(3 748 Hz) est absente de SOL et sans corroboration LPC.
 
-- La zone **3 517 Hz est identique à celle de la clarinette en Sib** (3 517 Hz, exactement)
-  et proche de celle du trombone basse (3 320 Hz) et du basson (3 320 Hz). Quatre
-  instruments de trois familles, tous validés.
-- La zone **2 091 Hz est identique à celle du trombone ténor** (2 091 Hz) et proche de
-  celles du cor (2 216 Hz) et du cor anglais (2 216 Hz).
-- L'ancienne étude annonçait une convergence « quasi-parfaite Δ = 11 Hz » cor–alto
-  (388 contre 377 Hz), fondement supposé de « la fusion cor-cordes ». Le F1 du cor était une
-  mesure valide (rapport 1,87), celui de l'alto non (rapport 0,91) : la convergence reposait
-  donc sur une valeur juste et une valeur fausse, et elle est **écartée**. Mais une
-  correspondance réelle subsiste ailleurs, à 2 091–2 216 Hz, et elle pourrait rendre compte
-  du même phénomène perceptif. À vérifier.
-- La convergence alto–clarinette Sib annoncée à Δ = 86 Hz (377 contre 463 Hz) est écartée,
-  mais remplacée par une coïncidence exacte à 3 517 Hz.
+Ce qui tient le mieux vient de la **méthode 12**. Au grave, sa F1 se place entre 374 et
+395 Hz dans quatre corpus, à 0,9 demi-ton près, sans dépendre de la note (pente +0,01). C'est
+**compatible** avec le mode de caisse B1+, que la littérature situe vers 350–450 Hz. La
+méthode 8 ne peut pas le voir : son domaine commence à 987 Hz. Au médium, en revanche, la F1
+de la carte suit la note (pentes de +0,79 à +1,11). Cette observation n'a pas été soumise à
+un test contre le hasard équivalent à ceux du protocole (`_RESONANCE-DE-CAISSE.md`).
 
-## Graphiques
+Aucune source classique consultée ne donne de valeur propre à l'alto. L'ancien « F1 » de
+377 Hz était la hauteur médiane de la tessiture (rapport 0,91).
 
-Aucun à ce stade. Figures prévues dans `../Versions-html-and-docx/media/` :
+Piste méthodologique tirée des données de mai 2026 : le cepstre donnait σ = 1 191 Hz pour
+l'alto soliste et 25 Hz pour l'ensemble d'altos. Les pupitres révéleraient-ils mieux la caisse
+que les solistes ? C'est une hypothèse à tester.
 
-| Fichier prévu | Contenu |
-|---|---|
-| `alto_composite.png` | enveloppe composite — quatre formants retenus, bonne figure de classe C |
-| `alto_soliste_vs_ensemble.png` | **piste méthodologique** : dispersion soliste (σ 1 191) contre pupitre (σ 25) |
-| `cordes_composite.png` | figure de famille : les quatre cordes solistes superposées |
+## Hypothèse d'orchestration
 
-La deuxième figure concerne une hypothèse qui pourrait changer la méthode : si les pupitres
-sont de meilleurs témoins que les solistes, il faudra privilégier les ensembles.
+- Les coïncidences annoncées le 23/10 (3 517 Hz avec la clarinette en Si♭, 2 091 Hz avec le
+  trombone ténor) réunissent des formants **observés**. Ce sont des hypothèses, pas des
+  correspondances établies.
+- La convergence cor–alto « Δ = 11 Hz », supposée fonder la fusion cor–cordes, reposait sur
+  une hauteur médiane côté alto. Elle est écartée. Si une affinité de timbre existe, la région
+  de caisse vers 380 Hz (méthode 12) et le pic d'enveloppe vraie du cor (388 Hz) seraient à
+  examiner ensemble. C'est une hypothèse.
 
 ## Journal
 
-- **2026-10-23** — Quatre formants retenus, aucun rejet. Avec le trombone ténor et le tuba
-  basse, l'un des trois seuls cas du corpus.
-- **2026-10-23** — Les quatre formants sont inédits : aucune source classique ne traite
-  l'alto spécifiquement.
-- **2026-10-23** — Anomalie relevée dans les données de mai 2026 : σ de 1 191 Hz pour le
-  soliste contre 25 Hz pour le pupitre. Hypothèse à tester — les ensembles révéleraient mieux
-  le corps de résonance.
+- **2026-10-23** — Quatre zones retenues dans SOL, aucune rejetée.
+- **2026-10-26** — 3 748 Hz retrouvé par VO et ZSamples, absent de SOL.
+- **2026-10-27** — Résonance de caisse vue par la méthode 12 au grave seulement (tâche C1,
+  corrigée de moitié).
+- **2026-12-02** — Fiche réécrite selon `PROTOCOLE.md` v1.2 : toutes les zones observées ; la
+  description passe par la méthode 12 et la caisse. Version antérieure : commit `14d82d7`.

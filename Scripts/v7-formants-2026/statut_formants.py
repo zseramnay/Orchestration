@@ -188,6 +188,10 @@ def _note(hz):
                           'La♯', 'Si'][n % 12], n // 12 - 1)
 
 
+FICHE_COURANTE = ['']
+SP_MARGES = {}
+
+
 def _fq(q):
     """q en notation française ; sous 0,001 on n'écrit pas de faux zéro."""
     return '< 0,001' if q < 0.001 else '= ' + ('%.2f' % q).replace('.', ',')
@@ -202,10 +206,25 @@ def bloc_markdown(nom, k, fs, C, prov, loc, V, deja):
          .format('VSL / ConTimbre / perso (Yan_Adds)' if prov.get(k) == 'VSL'
                  else 'IRCAM (FullSOL2020)'),
          '>']
+    M = SP_MARGES
+    m = SP.marge_sol(M, FICHE_COURANTE[0])
+    if m and m.get('domaine_hz'):
+        pd = m.get('part_detectee', {})
+        L.append('> **Sensibilité** (PROTOCOLE.md § 6.3) : la méthode 8 n\'explore ici que '
+                 '{}–{} Hz ({} demi-tons). Un renforcement de 1/3 d\'octave y est retenu dans '
+                 '{:.0%} des positions à 6 dB et {:.0%} à 12 dB : un formant réel peut donc '
+                 'échapper à un corpus et pas à un autre.'.format(
+                     m['domaine_hz'][0], m['domaine_hz'][1], m['domaine_demi_tons'],
+                     pd.get('6.0', 0), pd.get('12.0', 0)).replace('%', ' %'))
+        L.append('>')
+    elif m is not None:
+        L.append('> **Sensibilité** : aucune bande du spectre n\'est explorée par la méthode 8 '
+                 'sous 6 kHz dans ce corpus.')
+        L.append('>')
     if not fs:
-        L.append('> Aucun formant retenu dans ce corpus. Statut : **indéterminé** tant que '
-                 'la marge de détection (PROTOCOLE.md § 6.3) n\'est pas mesurée — un résultat '
-                 'négatif n\'est publiable comme « non détecté » qu\'avec elle.')
+        s, pourquoi = SP.statut_instrument(k, FICHE_COURANTE[0], C, M)
+        L.append('> Aucun formant retenu dans ce corpus. Statut de l\'instrument : '
+                 '**{}** — {}.'.format(s, pourquoi))
     else:
         L += ['> | Formant | Statut | Corpus au même point de grille | Test contre le hasard |',
               '> |---|---|---|---|']
@@ -283,6 +302,7 @@ def traiter(p, C, prov, loc, V, deja, ecrire=False):
     corps = f['corps']
     # remplace une bannière existante (bloc de lignes '>' juste après le titre)
     m = re.search(r'^(# [^\n]+\n\n)((?:>[^\n]*\n)+)', corps, re.M)
+    FICHE_COURANTE[0] = os.path.basename(p)[:-3]
     bloc = bloc_markdown(nom, k, fs, C, prov, loc, V, deja)
     if m:
         corps = corps[:m.start(2)] + bloc + corps[m.end(2):]
@@ -322,6 +342,7 @@ def main():
     try:
         V = SP.charger_validation(o.racine)
         SP.verifier(V, C, prov, deja)
+        SP_MARGES.update(SP.charger_marges(o.racine))
     except SP.ValidationPerimee as e:
         sys.exit(str(e))
     if o.lister:

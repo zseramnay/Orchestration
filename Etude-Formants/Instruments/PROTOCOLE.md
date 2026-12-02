@@ -1,13 +1,13 @@
 ---
 id: protocole
 titre: Protocole figé — mesure, réplication et statut des formants
-version: 1.1
+version: 1.2
 date: 2026-12-02
 commit_de_base: 9a6723e
 remplace: les critères dispersés dans 00-METHODE.md, _REPLICATION.md et _CORPUS-CROISES.md
 ---
 
-# Protocole figé — version 1.1 (2 décembre 2026)
+# Protocole figé — version 1.2 (2 décembre 2026)
 
 Ce fichier fixe **toutes** les règles qui produisent un chiffre ou un statut publié. Il fait
 foi en cas de désaccord avec un autre document. `00-METHODE.md` garde la justification des
@@ -20,9 +20,9 @@ rend **exploratoire** tout résultat obtenu sur ces données-là : il ne sera co
 données neuves (§ 7).
 
 Le § 1 à § 4 décrivent la chaîne de mesure et de confrontation, constatée dans le code.
-Le § 5 (statuts) est **implémenté depuis la v1.1** (`statut_protocole.py`). Restent à faire :
-la marge de détection (§ 6.3), la confirmation sur un corpus neuf (§ 7) et la séparation des
-trois niveaux de texte dans les fiches (§ 8).
+Le § 5 (statuts) est **implémenté depuis la v1.1** (`statut_protocole.py`), la marge de
+détection (§ 6.3) depuis la v1.2. Restent à faire : la confirmation sur un corpus neuf (§ 7)
+et la séparation des trois niveaux de texte dans les fiches (§ 8).
 
 ---
 
@@ -111,8 +111,14 @@ sur les zones actuelles : tout changement de données impose de relancer les tes
 | **Répliqué** | zone réunissant **≥ 3 corpus de provenances distinctes** (règle de provenance appliquée) |
 | **Probable** | non répliqué, et **q ≤ 0,10** dans au moins un des tests de § 6 : route A sous N2 ±6 ou sous N2 ±12, ou route B en lecture stricte |
 | **Observé** | retenu dans au moins un corpus, sans atteindre « probable ». On précise « dans un corpus » ou « dans deux corpus, non distinguable du hasard ». Ce n'est **pas** une réfutation |
-| **Non détecté** | aucun candidat retenu dans aucun corpus, **et** une marge de détection mesurée (§ 6.3) qui montre que le protocole aurait vu un formant d'amplitude donnée |
-| **Indéterminé** | aucun candidat retenu, mais marge de détection non mesurée ou insuffisante ; ou verdicts `non mesurable` |
+
+**Statut d'un instrument sans formant retenu dans SOL** (v1.2) :
+
+| Statut | Règle |
+|---|---|
+| **Observé hors SOL** | au moins un autre corpus retient des candidats, sans accord entre corpus (sinon la zone serait route A et figurerait ci-dessus) |
+| **Non détecté** | aucun candidat retenu dans aucun corpus, **et** marge de détection (§ 6.3) **≤ 6 dB** dans SOL **et** dans chaque corpus externe où l'instrument existe ; publié avec son domaine (« aucun formant ≥ m dB entre a et b Hz ») |
+| **Indéterminé** | aucun candidat retenu, et marge absente, > 6 dB ou domaine vide dans au moins un corpus |
 
 - Un formant dont l'enveloppe vraie donne **Q < 2** est publié comme **« zone de
   renforcement »**, pas comme « formant », quel que soit son statut.
@@ -145,12 +151,21 @@ par ≥ 5 notes) qui ont une valeur à ≤ 1,05 demi-ton. p = probabilité d'avo
 de familles concordantes (loi de Poisson-binomiale), avec correction de Benjamini-Hochberg
 sur **tous** les formants SOL retenus.
 
-### 6.3 Marge de détection — à construire
+### 6.3 Marge de détection — `Validation/marge_detection.py`
 
-Pour chaque instrument « sans formant », on injecte dans les spectres réels un pic synthétique
-d'amplitude et de largeur données, à plusieurs fréquences du domaine, puis on applique les § 2
-et § 3. La marge est la plus petite amplitude retenue dans ≥ 80 % des positions. Tant qu'elle
-n'est pas mesurée, le statut reste « indéterminé ».
+**Domaine exploré** : bandes de la grille où le composite a ≥ 5 notes et ≥ 10 points, avec
+leurs deux voisines, sous 6 000 Hz (conditions de `trouver_formants`). Hors de ce domaine,
+rien n'est testé et aucune conclusion n'est permise.
+
+**Injection** dans chaque spectre réel d'un renforcement gaussien en log-fréquence, largeur à
+mi-hauteur **1/3 d'octave** (sensibilité : 1/6 et 2/3), amplitude au sommet 1, 2, 3, 4, 6, 8,
+12 dB, aux positions du domaine **tous les 2 demi-tons**, garde de **4 demi-tons** autour des
+formants déjà retenus. Chaîne § 2–3 inchangée, graine 20261023. Détecté = `retenu-cr` à
+≤ 1,05 demi-ton. **Marge** = plus petite amplitude détectée dans **≥ 80 %** des positions.
+Seuil pour « non détecté » : marge ≤ **6 dB**.
+
+Chaque fiche publie sa ligne de sensibilité (domaine, part détectée à 6 et 12 dB), qui
+conditionne aussi la lecture des formants « observés ». Voir `_MARGE-DETECTION.md`.
 
 ## 7. Confirmation sur un corpus neuf
 
@@ -185,27 +200,29 @@ générée (v1.1).
 | **Répliqué (3)** | trombone ténor 830 Hz (4 corpus) · basson 1 108 Hz (3) · trombone basse 879 Hz (3) |
 | **Probable (5)** | basson 1 974 · clarinette basse 1 244 · trombone basse 1 759 · trompette 4 695 (route A, q ≤ 0,10 sous N2 ±6 seulement) · clarinette en Si♭ 1 567 (route B stricte, q = 0,098) |
 | Observé | tous les autres formants retenus |
-| Indéterminé | instruments sans formant retenu, en attendant § 6.3 |
+| Instruments sans formant dans SOL (v1.2) | petite flûte : **indéterminé** (SOL explore 4 demi-tons, ZSamples et VO aucun) · flûte basse et clarinette en Mi♭ : **observé hors SOL** · aucun « non détecté » |
 
-## Annexe B — empreintes (SHA-256, 16 premiers caractères), v1.1
+## Annexe B — empreintes (SHA-256, 16 premiers caractères), v1.2
 
 | Fichier | Empreinte | |
 |---|---|---|
 | `Scripts/v7-formants-2026/formants_lib.py` | `934a84dd061bf4a9` | gelé, inchangé depuis 1.0 |
 | `Scripts/v7-formants-2026/corpus.py` | `9ef723acdaa84da9` | gelé, inchangé depuis 1.0 |
-| `Scripts/v7-formants-2026/statut_formants.py` | `ec17d2059cb77f5a` | |
-| `Scripts/v7-formants-2026/statut_protocole.py` | `d62219beca2a8b38` | nouveau |
-| `Scripts/v7-formants-2026/exporter_csv.py` | `fa1989588476d932` | |
-| `Scripts/v7-site/construire_site.py` | `beaf10df8f5d3c3b` | |
-| `Scripts/v7-site/figures.py` | `02da4c5af21f279e` | |
+| `Scripts/v7-formants-2026/statut_formants.py` | `40a40077851e24a3` | |
+| `Scripts/v7-formants-2026/statut_protocole.py` | `4c38367592cd58a3` | nouveau |
+| `Scripts/v7-formants-2026/exporter_csv.py` | `1eeba39030526ab5` | |
+| `Scripts/v7-site/construire_site.py` | `8ad3e267bcdb8894` | |
+| `Scripts/v7-site/figures.py` | `9c1d77f7d07f548b` | |
 | `Scripts/v7-site/fig_simplifiee.py` | `fac77aa7b65d4fa6` | |
 | `Etude-Formants/Validation/permutation_5corpus.py` | `113e4e23f094d247` | |
 | `Etude-Formants/Validation/route_b_nul.py` | `659cdc3e7c6bb924` | |
+| `Etude-Formants/Validation/marge_detection.py` | `521e16ec58ddc051` | nouveau (v1.2) |
 | `Etude-Formants/Reproduction/reproduire.py` | `45f18f13f8e54117` | |
 
 **Ordre de la chaîne** : (`corpus.py` → mesures) → `Validation/permutation_5corpus.py`
 (`--decalage-max 6`, puis `12 --sortie permutation-5corpus-d12.json`) →
-`Validation/route_b_nul.py` → `statut_formants.py --tout --ecrire` → `exporter_csv.py` →
+`Validation/route_b_nul.py` → `Validation/marge_detection.py` (spectres SOL + corpus externes
+des instruments sans formant dans SOL) → `statut_formants.py --tout --ecrire` → `exporter_csv.py` →
 `figures.py` → `fig_simplifiee.py` → `construire_site.py`. Contrôle :
 `Reproduction/reproduire.py` (rapport du 02/12/2026 à 11:10 : **REPRODUIT**).
 
@@ -226,3 +243,17 @@ générée (v1.1).
   synthèse ajoutées (protocole, deux tests contre le hasard), page des convergences refaite —
   **aucun unisson formantique ne subsiste** ; seule région partagée entre formants validés :
   trombone ténor 830 Hz et trombone basse 879 Hz (un demi-ton).
+- **1.2 — 2026-12-02.** § 6.3 construit et appliqué (`marge_detection.py`). Constats : la
+  méthode n'explore qu'entre un plancher (3 à 6 × f0_min) et 6 kHz, soit 4 demi-tons pour la
+  petite flûte dans SOL et aucun dans ZSamples et VO ; sensibilité médiane 42 % à 6 dB,
+  79 % à 12 dB. Statuts d'instrument ajoutés au § 5 : « observé hors SOL », « non
+  détecté » (marge ≤ 6 dB partout), « indéterminé ». La petite flûte, présentée jusqu'ici
+  comme « résultat négatif répliqué », devient **indéterminée**. Ligne de sensibilité dans
+  chaque fiche ; colonnes `domaine_min_hz`, `domaine_max_hz`, `detection_6db`, `marge_db`
+  dans `instruments-v7.csv`.
+- **1.2 (suite) — 2026-12-02.** § 8 appliqué : les 22 fiches et `_CHAPITRE-SYNTHESE.md` sont
+  réécrits en trois niveaux (mesure, interprétation acoustique, hypothèse d'orchestration),
+  au vocabulaire du protocole. Les autres journaux `_*.md` portent l'avertissement généré par
+  `Scripts/v7-formants-2026/avertir_journaux.py`. `propager_fiches.py` lit désormais le statut
+  dans `Resultats-v7/`. Version antérieure des textes : commit `14d82d7`.
+

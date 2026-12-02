@@ -40,9 +40,11 @@ version_mesure: 2026-10-23-wav-v1
 
 # Hautbois
 
-> ## Statut des formants — protocole v1.0 (PROTOCOLE.md § 5)
+> ## Statut des formants — protocole v1.2 (PROTOCOLE.md § 5)
 >
 > Cinq corpus confrontés. Provenance de ce corpus : **IRCAM (FullSOL2020)**.
+>
+> **Sensibilité** (PROTOCOLE.md § 6.3) : la méthode 8 n'explore ici que 1759–5583 Hz (20 demi-tons). Un renforcement de 1/3 d'octave y est retenu dans 14 % des positions à 6 dB et 71 % à 12 dB : un formant réel peut donc échapper à un corpus et pas à un autre.
 >
 > | Formant | Statut | Corpus au même point de grille | Test contre le hasard |
 > |---|---|---|---|
@@ -52,140 +54,47 @@ version_mesure: 2026-10-23-wav-v1
 >
 > `etendue_residu` dans l'en-tête **n'est pas une largeur de bande** : c'est l'étendue du résidu de la méthode 8, souvent une butée de plage. Les largeurs mesurées sont dans `_LARGEURS-DE-BANDE.md`.
 
-## Reclassement en classe B — révision du 26/10/2026
+## Mesure
 
-Le hautbois était classé **A**, résonance fixe dominante, sur la foi de son ρ de **0,26** dans
-le corpus SOL. Les quatre corpus ajoutés depuis le contredisent :
+### Méthode et domaine
 
-| Corpus | ρ | n |
-|---|---|---|
-| **SOL** | **0,26** | 107 |
-| ZSamples | 0,80 | 52 |
-| Xsamples | 0,72 | 105 |
-| VN | 0,78 | 136 |
+Méthode 8, selon `PROTOCOLE.md`, sur 107 échantillons. La méthode explore **1 759–5 583 Hz**
+dans SOL (20 demi-tons), où sa sensibilité est **faible** : un renforcement de 1/3 d'octave
+n'est retenu que dans 14 % des positions à 6 dB et 71 % à 12 dB (`_MARGE-DETECTION.md`). La
+zone 1 100–1 300 Hz que la littérature attribue au hautbois est **sous** ce domaine : la
+méthode 8 ne peut ni la confirmer ni l'infirmer.
 
-**C'est l'étendue de ρ la plus forte de tout le corpus — 0,54, contre une médiane de 0,14.**
-SOL est l'exception, trois corpus sur quatre donnent un spectre franchement suiveur.
+### Formants
 
-Et aucun formant ne se réplique : SOL donne 4 183 Hz, ZSamples **aucun**, Xsamples 2 635 et
-4 974, VN 3 320. Quatre sources indépendantes, quatre réponses incompatibles, pas deux valeurs
-à moins de quatre demi-tons.
-
-C'est contre-intuitif, et il faut l'assumer : le hautbois est l'instrument auquel la
-littérature assigne un formant avec le plus d'assurance — Backus 1 300 Hz, Meyer et Giesler
-~1 100 Hz. Nos quatre corpus ne le confirment pas.
-
-**Sa description passe donc par la carte vocalique**, qui elle réplique : /a/–/œ/ au médium
-dans trois corpus, et **991 Hz à l'aigu, au Hz près dans trois corpus**, hors de l'espace
-vocalique du français. Voir `_CARTE-VOCALIQUE.md`.
-
-Réserve à ne pas oublier : ces cellules portent la marque `F1=f0`. La carte décrit **où se
-trouve sa tessiture**, non une invariance de timbre.
-
-## Méthode retenue, et pourquoi
-
-> **Méthode 8 — un formant retenu, un fragile. Résultat partiellement contre-intuitif.**
-> Voir `00-METHODE.md`.
-
-Le hautbois est l'instrument des bois dont le caractère de classe A est le mieux établi :
-**ρ = 0,26**, la valeur la plus basse du corpus. Son spectre ne suit pas la hauteur, ce qui
-est attendu d'une anche double sur tuyau conique. La mesure formantique est donc pleinement
-pertinente, et l'enveloppe vraie note par note est également exploitable, avec des ordres
-adaptatifs de 8 à 66.
-
-Mais le résultat de l'agrégation est inattendu, et il faut le signaler plutôt que le lisser :
-**les formants retenus se situent dans l'aigu, à 4 183 Hz, et non dans la zone 1 100–1 500 Hz
-annoncée par Meyer et Giesler.** C'est le point méthodologique le plus sérieux encore ouvert
-pour cette famille, et il est détaillé plus bas.
-
-## Formants
-
-| Zone | Résidu | Largeur −3 dB | Notes distinctes | Verdict |
-|---|---|---|---|---|
-| **4 183 Hz** | +6,2 dB | 3 517–5 915 Hz | 17 | **retenu** |
-| 5 583 Hz | +6,7 dB | 3 517–5 915 Hz | 20 | fragile |
-
-## Tests de rejet
-
-| Zone | k = 2–3 | k = 4–7 | k = 8–15 | k ≥ 16 | Robustesse |
+| Zone | Note | Résidu | Notes distinctes | Verdict | Statut |
 |---|---|---|---|---|---|
-| 4 183 Hz | +2,6 | +3,9 | +8,4 | +9,6 | oui |
-| 5 583 Hz | — | +10,4 | +6,8 | +6,9 | **non** |
-| 2 792 Hz | +5,7 | 0,0 | **−3,0** | — | non |
+| 4 183 Hz | Do8 | +6,2 dB | 17 | `retenu-cr` | observé |
+| 5 583 Hz | Fa8 | +6,7 dB | 20 | `fragile-cr` (test de fenêtre échoué) | — |
+| 2 792 Hz | Fa7 | — | — | rejeté (résidu de signe opposé selon le rang) | — |
 
-Le formant à 4 183 Hz est solide : résidu croissant avec le rang harmonique, positif sur
-quatre groupes, robuste au changement de fenêtre. La zone à 5 583 Hz présente des résidus
-plus forts encore mais échoue à la robustesse ; les deux se recouvrent largement
-(bande −3 dB identique), et il s'agit probablement d'une seule région de renforcement entre
-3 500 et 6 000 Hz dont la méthode ne sépare pas encore les composantes.
+Les zones de 4 183 et 5 583 Hz ont la même étendue de résidu (3 517–5 915 Hz). C'est
+vraisemblablement **une seule région de renforcement large** que la méthode ne décompose pas.
 
-Le rejet de 2 792 Hz est instructif : +5,7 dB aux rangs 2–3 mais **−3,0 dB** aux rangs 8–15.
-Un vrai formant ne change pas de signe selon le rang qui l'éclaire. C'était un effet de
-hauteur.
+Les autres corpus ne s'accordent ni avec SOL ni entre eux : Xsamples retient 2 635 et
+4 974 Hz, VN 3 320 Hz, ZSamples rien. Aucune paire n'est à moins de quatre demi-tons.
 
-## La question ouverte : la zone médiane
+### Descripteurs globaux
 
-Meyer et Giesler situent tous deux le formant principal du hautbois autour de 1 100 Hz, et
-Giesler ajoute un second vers 2 800 Hz. Backus donne ~1 300 Hz. Notre agrégation globale ne
-retrouve **aucun** de ces trois.
+| Descripteur | Valeur |
+|---|---|
+| Pente spectrale médiane | −18,9 dB/octave (σ 3,7) |
+| Harmoniques par note | 17 [6–47] |
+| Balance impair − pair | −4,9 dB |
+| Enveloppe vraie (méthode 6) | 1 453 Hz, σ 701 Hz |
+| ρ hauteur (SOL · ZSamples · Xsamples · VN) | **0,26** · 0,80 · 0,72 · 0,78 |
 
-Trois éléments à verser au dossier avant de trancher.
+### Registres
 
-**Premier élément — un artefact écarté.** Un premier essai avec redressement linéaire en
-log-fréquence produisait précisément des pics à 1 318 et 1 863 Hz, apparemment en bon accord
-avec la littérature. Ils se sont évanouis dès le passage au redressement local. Sur un
-spectre concave, un redressement linéaire fabrique une bosse médiane artificielle. **L'accord
-avec la littérature était donc, dans cet essai, un artefact.** C'est une raison de prudence
-dans les deux sens.
-
-**Deuxième élément — la zone apparaît en sous-ensemble.** L'analyse de la moitié grave de la
-tessiture fait ressortir 1 660 Hz à **+7,4 dB**, et les dynamiques douces donnent 1 759 Hz à
-+8,4 dB. Le signal existe donc, mais il ne s'impose pas dans l'agrégation globale.
-
-**Troisième élément — une différence de protocole.** Meyer et Giesler mesurent sur des plages
-restreintes, alors que l'agrégation porte ici sur toute la tessiture. Un formant marqué dans
-le grave et absent dans l'aigu se dilue dans une moyenne globale.
-
-**À faire pour trancher :** mesure par registre avec la nouvelle méthode. C'est la tâche
-prioritaire de cette famille.
-
-## Descripteurs globaux
-
-| Descripteur | Valeur | Lecture |
-|---|---|---|
-| Pente spectrale médiane | −18,9 dB/octave (σ 3,7) | raide pour une anche double |
-| Harmoniques par note | 17 [6–47] | correct, mais le plus faible des anches doubles |
-| Balance impair − pair | −4,9 dB | la plus négative des anches doubles |
-| Enveloppe vraie (méthode 6) | 1 453 Hz, σ 701 | compatible avec Backus (~1 300) |
-
-L'enveloppe vraie à 1 453 Hz est à noter : elle tombe, elle, dans la zone de la littérature.
-Avec un σ de 701 Hz, elle reste trop dispersée pour conclure, mais elle va dans le sens de
-l'existence d'une résonance médiane.
-
-## Comparaison avec la littérature
-
-| Source | Valeur annoncée | Notre mesure | Accord |
-|---|---|---|---|
-| Meyer (2009) | ~1 100 Hz, /a/ | non retrouvé globalement ; 1 660 Hz dans le grave | **à trancher** |
-| Giesler (1985) | ~1 100 et ~2 800 Hz | non retrouvés ; 2 792 Hz rejeté | **désaccord** |
-| Backus (1969) | ~1 300 Hz | enveloppe vraie 1 453 Hz | plausible |
-| Ancien pipeline `specenv` | F1 = 743 Hz | — | hauteur médiane de tessiture (rapport 1,16) |
-| Ancien Fp | 1 485 Hz | — | artefact de fenêtre, mais proche de notre enveloppe vraie |
-
-Rappel : le F1 de 742,9 Hz publié était identique à celui de la flûte, au bin près. C'est
-l'origine de la fausse « convergence quasi-parfaite Δ = 0 Hz ★ » entre les deux instruments.
-Elle est écartée. L'expérience d'orchestration la contredisait d'ailleurs : à l'unisson, le
-hautbois domine la flûte plus qu'il ne fusionne avec elle.
-
-## Registres
-
-`Data/registres.md` : grave A#3–G4 · médium G4–G5 · aigu G5–D6 · suraigu au-dessus.
-
-Mesure par registre : **non effectuée, et prioritaire** — c'est elle qui tranchera la
-question de la zone médiane.
+`Data/registres.md` : grave A#3–G4 · médium G4–G5 · aigu G5–D6 · suraigu au-dessus. Les
+formants n'ont pas été mesurés registre par registre.
 
 <!-- DEBUT-TRAVAUX-27-10 -->
-## Ce que les travaux des 27 et 28/10/2026 disent de cet instrument
+## Lignes de preuve complémentaires (générées depuis les travaux des 27–28/10/2026)
 
 ### Corroboration par le LPC, note par note
 
@@ -193,9 +102,9 @@ Rang du formant dans son propre spectre : 50 % signifie que les deux méthodes n
 
 | Formant | Statut | Rang |
 |---|---|---|
-| 4183 Hz | 1 corpus | 28,6 % |
+| 4183 Hz | observé | 28,6 % |
 
-> **Cet instrument est une anche double, et le LPC y échoue par construction** : il suppose une source filtrée par une cavité séparable, alors que l'anche et la perce sont couplées et que la résonance de l'anche fait partie de la source. Les six formants des anches doubles sont tous sous la médiane. **Ses formants restent établis par la route A — le critère le plus exigeant — mais ne peuvent pas revendiquer de corroboration LPC.**
+> **Cet instrument est une anche double, et le LPC y échoue par construction** : il suppose une source filtrée par une cavité séparable, alors que l'anche et la perce sont couplées et que la résonance de l'anche fait partie de la source. Les six formants des anches doubles sont tous sous la médiane. **Ses formants ne peuvent pas revendiquer de corroboration LPC** : leur statut repose sur la seule réplication entre corpus.
 
 ### Effet de la nuance sur la localisation
 
@@ -211,13 +120,13 @@ Part de pics **non localisables** — l'enveloppe n'y redescend pas de 3 dB des 
 
 ### La carte vocalique corrobore-t-elle les formants ?
 
-**Non.** F1 0,0 % contre 0,0 % au témoin · F2 0,0 % contre 4,0 % au témoin — soit le hasard, ou moins. Les deux méthodes ne mesurent pas la même région du spectre : F1 se situe en médiane à 15,5 demi-tons du formant établi le plus proche, parce que la méthode 8 ne mesure rien sous 3,2 à 5,7 fois f0_min.
+**Non.** F1 0,0 % contre 0,0 % au témoin · F2 0,0 % contre 4,0 % au témoin — soit le hasard, ou moins. Les deux méthodes ne mesurent pas la même région du spectre : F1 se situe en médiane à 15,5 demi-tons du formant retenu le plus proche, parce que la méthode 8 ne mesure rien sous 3,2 à 5,7 fois f0_min.
 
 Témoin : les propres formants de l'instrument transposés de ±2 à ±6 demi-tons, ce qui conserve leur nombre et leur espacement. Voir `../_COINCIDENCES-F2.md`.
 
 ### Dans la table des mélanges
 
-20 paires calculées. **Fusion moyenne : 36 %.** Voir `../_MELANGES.md`.
+20 paires calculées. **Indice acoustique de fusion moyen (méthode 12) : 36 %.** Indices calculés, sans validation par l'écoute. Voir `../_MELANGES.md`.
 
 | Couleur nouvelle avec | | Se fond avec | |
 |---|---|---|---|
@@ -227,35 +136,48 @@ Témoin : les propres formants de l'instrument transposés de ±2 à ±6 demi-to
 
 <!-- FIN-TRAVAUX-27-10 -->
 
-## Observations pour l'orchestration
+## Interprétation acoustique
 
-À compléter. Éléments acquis :
+**Classe B depuis le 26/10/2026.** ρ = 0,26 dans SOL classait le hautbois en A, mais trois
+corpus sur quatre donnent un spectre suiveur (0,72 à 0,80). L'étendue de ρ, 0,54, est la plus
+forte de l'étude. SOL est l'exception, et la typologie ne peut pas reposer sur lui seul.
 
-- La convergence flûte–hautbois de l'ancienne étude est écartée.
-- La région de renforcement 3 500–6 000 Hz, bien attestée, est une piste pour expliquer la
-  capacité de projection et le caractère « nasal et pénétrant » du hautbois : cette zone
-  correspond au maximum de sensibilité de l'oreille, ce qui lui donne un poids perceptif
-  supérieur à son poids énergétique. À quantifier par la méthode 12.
+La littérature attribue un formant au hautbois avec assurance : Meyer et Giesler vers
+1 100 Hz, Backus vers 1 300 Hz, Giesler un second vers 2 800 Hz. Nos mesures ne permettent
+**pas d'en juger** pour la zone basse, qui est hors du domaine exploré. Pour 2 800 Hz, le
+candidat de SOL est rejeté et aucun autre corpus ne retient cette région. Deux indices,
+exploratoires et non répliqués, vont dans le sens de la littérature :
 
-## Graphiques
+- l'enveloppe vraie, note par note, culmine en médiane à 1 453 Hz, mais avec σ = 701 Hz ;
+- dans la moitié grave de la tessiture et aux nuances douces, l'enveloppe composite fait
+  apparaître 1 660–1 759 Hz à +7 à +8 dB (analyse en sous-ensembles du 23/10, non soumise
+  aux tests de réplication).
 
-Aucun à ce stade. Figures prévues dans `../Versions-html-and-docx/media/` :
+Un premier essai à redressement linéaire produisait des pics à 1 318 et 1 863 Hz, en accord
+apparent avec la littérature. C'était un artefact du redressement sur un spectre concave.
+Cette leçon vaut dans les deux sens : un accord avec les sources ne valide pas une mesure.
 
-| Fichier prévu | Contenu |
-|---|---|
-| `hautbois_composite.png` | enveloppe composite globale |
-| `hautbois_registres.png` | enveloppes composites par registre — **figure clé** pour la question ouverte |
-| `hautbois_artefact.png` | comparaison redressement linéaire / local, démonstration de l'artefact |
+La carte vocalique (méthode 12) est cohérente entre corpus : /a/–/œ/ au médium dans trois
+corpus, 991 Hz à l'aigu. Ses cellules portent la marque `F1=f0`. Elle décrit où se place la
+tessiture, non un invariant de timbre (`_CARTE-VOCALIQUE.md`).
 
-La troisième figure a une valeur pédagogique propre : elle montre comment un choix de
-normalisation peut fabriquer un accord avec la littérature.
+## Hypothèse d'orchestration
+
+- La convergence flûte–hautbois de l'ancienne étude (« Δ = 0 Hz ») comparait deux médianes
+  de tessiture tombées dans le même bin. Elle est écartée.
+- La région de renforcement large de 3,5 à 6 kHz dans SOL **pourrait** contribuer au
+  caractère pénétrant du hautbois, cette bande étant celle de la plus grande sensibilité de
+  l'oreille. C'est une hypothèse : la région n'est pas répliquée, et aucune écoute ne l'a
+  testée.
+- Le rapprochement « 4 183 Hz commun avec le cor anglais » repose sur deux formants
+  observés, chacun dans SOL seul. C'est une hypothèse, pas une parenté de famille mesurée.
 
 ## Journal
 
-- **2026-10-23** — ρ = 0,26, le plus faible du corpus : classe A confirmée.
-- **2026-10-23** — Les pics médians à 1 318 et 1 863 Hz du premier essai identifiés comme
-  artefact du redressement linéaire sur spectre concave.
-- **2026-10-23** — Question ouverte consignée : la zone 1 100–1 700 Hz de Meyer et Giesler
-  n'apparaît qu'en sous-ensembles (moitié grave, dynamiques douces). Mesure par registre
-  requise avant toute publication sur ce point.
-- **2026-10-24** — Confrontation au corpus ZSamples : voir la bannière en tête et `_REPLICATION.md`.
+- **2026-10-23** — Pics à 1 318 et 1 863 Hz identifiés comme artefact du redressement
+  linéaire. Zone 1 100–1 700 Hz visible seulement en sous-ensembles.
+- **2026-10-26** — Reclassé B : ρ de 0,72 à 0,80 dans trois corpus sur quatre ; aucun formant
+  ne se réplique.
+- **2026-12-02** — Marge mesurée : sensibilité faible (14 % à 6 dB) et zone de la littérature
+  hors du domaine exploré. Fiche réécrite selon `PROTOCOLE.md` v1.2. Version antérieure :
+  commit `14d82d7`.

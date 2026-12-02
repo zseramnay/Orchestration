@@ -40,9 +40,11 @@ version_mesure: 2026-10-23-wav-v1
 
 # Trompette en Ut
 
-> ## Statut des formants — protocole v1.0 (PROTOCOLE.md § 5)
+> ## Statut des formants — protocole v1.2 (PROTOCOLE.md § 5)
 >
 > Cinq corpus confrontés. Provenance de ce corpus : **IRCAM (FullSOL2020)**.
+>
+> **Sensibilité** (PROTOCOLE.md § 6.3) : la méthode 8 n'explore ici que 1396–5583 Hz (24 demi-tons). Un renforcement de 1/3 d'octave y est retenu dans 80 % des positions à 6 dB et 80 % à 12 dB : un formant réel peut donc échapper à un corpus et pas à un autre.
 >
 > | Formant | Statut | Corpus au même point de grille | Test contre le hasard |
 > |---|---|---|---|
@@ -53,97 +55,45 @@ version_mesure: 2026-10-23-wav-v1
 >
 > `etendue_residu` dans l'en-tête **n'est pas une largeur de bande** : c'est l'étendue du résidu de la méthode 8, souvent une butée de plage. Les largeurs mesurées sont dans `_LARGEURS-DE-BANDE.md`.
 
-## Méthode retenue, et pourquoi
+## Mesure
 
-> **Méthode 8 — deux formants retenus, un fragile. Pertinence partielle.**
-> Voir `00-METHODE.md`.
+### Méthode et domaine
 
-La trompette est le cuivre le plus difficile à mesurer, et l'ancienne étude l'avait déjà
-noté sans en tirer les conséquences. Trois éléments l'expliquent.
+Méthode 8, selon `PROTOCOLE.md`, sur 96 échantillons, avec une médiane de 23 harmoniques par
+note, la plus faible des cuivres. La méthode explore **1 396–5 583 Hz** (24 demi-tons). Un
+renforcement de 1/3 d'octave y est retenu dans 80 % des positions dès 6 dB, soit une marge de
+6 dB, la meilleure des cuivres (`_MARGE-DETECTION.md`).
 
-**La dépendance à la dynamique est maximale.** C'est le résultat le plus solide concernant
-cet instrument, déjà établi dans les travaux antérieurs : le F1 variait de 523 Hz en *pp* à
-1 134 Hz en *ff*, soit plus d'une octave. Notre **dispersion de pente, σ = 5,0 dB/octave**,
-la plus forte des cuivres, confirme quantitativement ce comportement. Le spectre de la
-trompette n'est pas une propriété fixe de l'instrument mais une fonction de la force de jeu.
+### Formants
 
-**Le corpus est le plus petit des cuivres** : 96 échantillons, avec une médiane de seulement
-23 harmoniques par note — le plus faible de la famille, la tessiture étant la plus aiguë.
-
-**Les bandes à −3 dB sont très larges** (1 318–5 915 Hz pour les trois candidats), signe que
-la méthode ne parvient pas à circonscrire les pics. Les résidus sont modestes, de +2,8 à
-+4,2 dB, contre +5,4 pour le cor et +5,8 pour le tuba basse.
-
-D'où la mention « partielle » : les deux formants retenus passent les tests, mais ils
-décrivent des régions de renforcement larges plutôt que des résonances nettes.
-
-## Formants
-
-| Zone | Résidu | Largeur −3 dB | Notes distinctes | Verdict |
+| Zone | Note | Résidu | Notes distinctes | Statut |
 |---|---|---|---|---|
-| **4 695 Hz** | +4,2 dB | large | 22 | **retenu** |
-| **2 792 Hz** | +3,0 dB | large | 14 | **retenu** |
-| 2 091 Hz | +2,8 dB | large | 9 | fragile |
+| **4 695 Hz** | Ré8 | +4,2 dB | 22 | **probable** — Xsamples et VN placent un couple à **4 974 Hz**, un demi-ton plus haut ; c'est cette valeur qui porte la preuve |
+| 2 792 Hz | Fa7 | +3,0 dB | 14 | observé — SOL + VN au même point ; **zone de renforcement** (Q = 1,0, pas de pic localisé) |
+| 2 091 Hz | Do7 | +2,8 dB | 9 | `fragile-cr` |
+| 1 479 Hz | Fa♯6 | +2,1 / +1,7 dB | — | `fragile-cr` : test de rang passé, test de fenêtre échoué |
 
-## Tests de rejet
+Toutes les étendues de résidu sont très larges : les candidats décrivent des régions plutôt
+que des pics.
 
-| Zone | k = 2–3 | k = 4–7 | k = 8–15 | k ≥ 16 | Robustesse |
-|---|---|---|---|---|---|
-| 4 695 Hz | — | +4,9 | +4,6 | +4,2 | oui |
-| 2 792 Hz | +2,4 | +3,0 | +2,6 | — | oui |
-| 2 091 Hz | — | +2,2 | +2,3 | — | **non** |
-| 1 479 Hz | +1,9 | +1,4 | — | — | non |
+### Descripteurs globaux
 
-Le formant à 4 695 Hz est le plus régulier : résidu stable autour de +4,5 dB sur trois
-groupes de rang. C'est aussi la zone où l'on attendrait le « brillant » caractéristique de
-l'instrument, située au maximum de sensibilité de l'oreille.
+| Descripteur | Valeur |
+|---|---|
+| Pente spectrale médiane | −16,8 dB/octave (σ 5,0, la plus dispersée des cuivres) |
+| Harmoniques par note | 23 [9–59] |
+| Balance impair − pair | −3,1 dB |
+| Enveloppe vraie (méthode 6) | 1 034 Hz, σ 498 Hz ; aucun pic sur un harmonique |
+| ρ hauteur (SOL · ZSamples · Xsamples · VN) | 0,62 · 0,54 · 0,51 · 0,56 |
 
-## Descripteurs globaux
+### Registres
 
-| Descripteur | Valeur | Lecture |
-|---|---|---|
-| Pente spectrale médiane | −16,8 dB/octave (**σ 5,0**) | la plus dispersée des cuivres |
-| Harmoniques par note | 23 [9–59] | la plus faible des cuivres |
-| Balance impair − pair | −3,1 dB | tuyau cylindrique mais à pavillon |
-| Enveloppe vraie (méthode 6) | 1 034 Hz, σ 498 | dispersion élevée |
-| Fraction de pics sur un harmonique | **0 %** | l'ordre adaptatif fonctionne parfaitement |
-
-Le dernier chiffre mérite un mot : avec l'ordre cepstral adapté à f0, **aucun** des 96 pics
-détectés ne tombe sur un harmonique. À comparer aux 33 % de la clarinette en Sib et aux 44 %
-qu'obtenait le cepstre d'ordre fixe 80 de mai 2026 sur ce même instrument. C'est une
-validation directe de la méthode 6.
-
-## Comparaison avec la littérature
-
-| Source | Valeur annoncée | Notre mesure | Accord |
-|---|---|---|---|
-| Backus (1969) | 1 000–1 500 Hz et ~2 000 Hz | 2 091 Hz (fragile) | **partiel** |
-| Giesler (1985) | 1 200–1 500 Hz, *e-ähnlich* | 1 479 Hz **rejeté** | désaccord |
-| Meyer (2009) | ~1 000 Hz, /a/–/e/ | env. vraie 1 034 Hz | **bon** |
-| Ancien pipeline `specenv` | F1 = 786 Hz | — | hauteur médiane (rapport 1,79) |
-| Ancien Fp | 1 046 Hz | env. vraie 1 034 Hz | **convergent** |
-
-Le second formant de Backus (~2 000 Hz) correspond à notre candidat fragile à 2 091 Hz, et
-Meyer (~1 000 Hz) à notre enveloppe vraie (1 034 Hz). En revanche la zone 1 200–1 500 Hz de
-Giesler est rejetée par les tests.
-
-L'ancienne étude affirmait que « les sources divergent fortement car chaque source capture un
-registre différent » et que « Fp = 1 046 Hz est la mesure la plus représentative ». La
-première partie est probablement juste, mais la cause réelle est la **dynamique** plus que le
-registre. La seconde partie se trouve partiellement corroborée, puisque notre enveloppe vraie
-tombe à 1 034 Hz — mais, ici encore, cela ne réhabilite pas le Fp comme mesure de résonance.
-
-## Registres
-
-`Data/registres.md` : grave F#3–C3 *(coquille probable dans la source : lire F#3–C4)* ·
-médium C3–G4 · aigu G4–C5 · suraigu au-dessus.
-
-Mesure par registre : non effectuée. **L'analyse par dynamique est ici la priorité absolue**,
-plus encore que pour le cor : c'est le seul instrument de l'orchestre dont la littérature et
-nos mesures s'accordent sur une dépendance dynamique d'une octave.
+`Data/registres.md` : grave F#3–C3 (coquille probable de la source : lire F#3–C4) · médium
+C3–G4 · aigu G4–C5 · suraigu au-dessus. Les formants n'ont pas été mesurés par registre ni
+par nuance.
 
 <!-- DEBUT-TRAVAUX-27-10 -->
-## Ce que les travaux des 27 et 28/10/2026 disent de cet instrument
+## Lignes de preuve complémentaires (générées depuis les travaux des 27–28/10/2026)
 
 ### Corroboration par le LPC, note par note
 
@@ -151,8 +101,8 @@ Rang du formant dans son propre spectre : 50 % signifie que les deux méthodes n
 
 | Formant | Statut | Rang |
 |---|---|---|
-| 2792 Hz | route A | 23,1 % |
-| 4695 Hz | route A | 0,0 % |
+| 2792 Hz | observé | 23,1 % |
+| 4695 Hz | probable | 0,0 % |
 
 ### Effet de la nuance sur la localisation
 
@@ -183,7 +133,7 @@ F1 du motif d'excitation, notes **pédale + grave + médium** réunies : au-dess
 
 ### Dans la table des mélanges
 
-21 paires calculées. **Fusion moyenne : 36 %.** Voir `../_MELANGES.md`.
+21 paires calculées. **Indice acoustique de fusion moyen (méthode 12) : 36 %.** Indices calculés, sans validation par l'écoute. Voir `../_MELANGES.md`.
 
 | Couleur nouvelle avec | | Se fond avec | |
 |---|---|---|---|
@@ -193,56 +143,39 @@ F1 du motif d'excitation, notes **pédale + grave + médium** réunies : au-dess
 
 <!-- FIN-TRAVAUX-27-10 -->
 
-## Observations pour l'orchestration
+## Interprétation acoustique
 
-À compléter. Éléments acquis :
+Le spectre de la trompette dépend fortement de la nuance. Les travaux antérieurs faisaient
+varier le « F1 » de 523 Hz en *pp* à 1 134 Hz en *ff*, et la dispersion de pente
+(σ = 5,0 dB/octave) va dans le même sens. Une résonance dont la position ou le poids varient
+avec la nuance donne une bande agrégée étalée. C'est **compatible** avec les étendues larges,
+avec le Q ≈ 1 du 2 792 Hz et avec l'échec au test de fenêtre de 1 479 et 2 091 Hz. L'analyse
+par nuance est le test décisif pour cet instrument.
 
-- L'ancienne étude annonçait une convergence « excellente » trompette–hautbois à Δ = 43 Hz
-  (786 contre 743 Hz). Les deux valeurs étaient des hauteurs médianes de tessiture dans des
-  bins voisins. Cette convergence est **écartée** : les formants mesurés sont 2 792 et
-  4 695 Hz pour la trompette, 4 183 Hz pour le hautbois.
-- Le « super-cluster à 323 Hz » entre trompette, cor et alto dans le registre médium
-  reposait sur des F1 identiques au bin près, qui suivaient les fondamentales. À reprendre.
-- Une piste réelle en revanche : la zone 4 183–4 695 Hz rapproche la trompette du cor
-  (4 183 Hz), du hautbois (4 183 Hz) et du cor anglais (4 183 Hz). À examiner par la
-  méthode 12 : s'agit-il d'une région de renforcement partagée par les instruments à forte
-  projection ?
+Face à la littérature :
 
-## Graphiques
+- Meyer (~1 000 Hz) correspond au pic d'enveloppe vraie (1 034 Hz), mesure note par note,
+  pas formant validé ;
+- la région 1 200–1 500 Hz de Giesler correspond au candidat fragile de 1 479 Hz ;
+- le second formant de Backus (~2 000 Hz) correspond au candidat fragile de 2 091 Hz.
 
-Aucun à ce stade. Figures prévues dans `../Versions-html-and-docx/media/` :
+Ces correspondances sont **compatibles**, aucune n'est établie. La région aiguë
+(4 695–4 974 Hz, probable) n'est mentionnée par aucune des sources consultées.
 
-| Fichier prévu | Contenu |
-|---|---|
-| `trompette_composite.png` | enveloppe composite — montrer la largeur des bandes |
-| `trompette_dynamiques.png` | **prioritaire** : enveloppes composites par dynamique, pp / mf / ff |
-| `trompette_te_vs_cepstre80.png` | comparaison ordre adaptatif / ordre fixe 80 : 0 % contre 44 % de pics sur un harmonique |
+## Hypothèse d'orchestration
 
-La troisième figure est une bonne démonstration méthodologique de l'apport de l'ordre
-adaptatif.
-
-## Révision du 23/10/2026 — critère assoupli
-
-La zone à **1 479 Hz** passe de *rejetée* à **fragile-cr** : +2,1 dB [IC +1,4] en dessous du
-rang 5 et +1,7 dB [IC +1,3] au-dessus. Le test d'indépendance au rang est passé, la
-robustesse de fenêtre échoue.
-
-C'est la zone que **Giesler situe à 1 200–1 500 Hz**, et ce fichier la donnait en désaccord
-avec nos mesures. Ce désaccord est à nuancer : le signal existe, il est indépendant du rang,
-mais il n'est pas localisable par le test de fenêtre. Pour un instrument dont le spectre se
-déplace d'une octave entre *pp* et *ff*, c'est exactement ce que l'on attend : la résonance
-existe mais sa position dépend de la dynamique, donc la bande agrégée est étalée.
-
-**L'analyse par dynamique devient donc le test décisif pour cet instrument**, et non une
-simple amélioration. La zone à 2 091 Hz (Backus ~2 000) reste fragile pour le même motif.
+- La région de 4,7–5 kHz se situe dans la bande de plus grande sensibilité de l'oreille. Elle
+  **pourrait** contribuer à la projection de la trompette. C'est une hypothèse à tester.
+- Le rapprochement de cette région avec les 4 183 Hz du cor, du hautbois et du cor anglais
+  (tous observés) est de 2 à 3 demi-tons : c'est une région voisine, pas un point commun.
+- La convergence trompette–hautbois « Δ = 43 Hz » et le « super-cluster à 323 Hz » de
+  l'ancienne étude comparaient des médianes de tessiture. Ils sont écartés.
 
 ## Journal
 
-- **2026-10-23** — Deux formants retenus (2 792 et 4 695 Hz), bandes larges, résidus modestes.
-- **2026-10-23** — Dispersion de pente la plus forte des cuivres (σ 5,0), confirmant la
-  dépendance dynamique déjà relevée dans les travaux antérieurs.
-- **2026-10-23** — Zéro pic sur un harmonique avec l'ordre adaptatif, contre 44 % avec
-  l'ordre fixe 80 : validation de la méthode 6.
-- **2026-10-23** — Convergence trompette–hautbois de l'ancienne étude écartée.
-- **2026-10-23 (soir)** — Critère assoupli appliqué (voir `00-METHODE.md`).
-- **2026-10-24** — Confrontation au corpus ZSamples : voir la bannière en tête et `_REPLICATION.md`.
+- **2026-10-23** — Zones à 2 792 et 4 695 Hz, larges ; 1 479 Hz en `fragile-cr` avec le
+  critère assoupli. Aucun pic d'enveloppe vraie sur un harmonique (méthode 6).
+- **2026-10-27** — 2 792 Hz : Q = 1,0 sur l'enveloppe vraie, pas de pic localisé.
+- **2026-12-02** — Fiche réécrite selon `PROTOCOLE.md` v1.2 : 4 695 Hz **probable** (preuve
+  portée par le couple de 4 974 Hz), 2 792 Hz observé, zone de renforcement. Version
+  antérieure : commit `14d82d7`.

@@ -6,6 +6,12 @@ corpus: SOL2020 + Yan_Adds (22 instruments) · vérification ZSamples (16 instru
 grille: registre × dynamique, repli en registre seul si n/12 < 5
 ---
 
+
+<!-- AVERTISSEMENT-JOURNAL -->
+> **Journal antérieur au protocole v1.2 ; statuts à jour dans la fiche.**
+> Les mots « établi », « unisson », « acquis » et les comptes de formants ci-dessous datent d'avant les tests contre le hasard et la marge de détection : voir `PROTOCOLE.md`, `_PERMUTATION-5-CORPUS.md`, `_ROUTE-B-NUL.md`, `_MARGE-DETECTION.md`.
+<!-- /AVERTISSEMENT-JOURNAL -->
+
 # Carte vocalique de l'orchestre
 
 > **À lire d'abord :** `00-METHODE.md` pour la méthode, `_REPLICATION.md` pour la distinction

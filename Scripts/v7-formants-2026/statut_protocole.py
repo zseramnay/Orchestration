@@ -25,7 +25,8 @@ import statut_formants as SF
 
 SEUIL_REPLIQUE = 3
 SEUIL_Q = 0.10
-VERSION = '1.0'
+SEUIL_MARGE_DB = 6.0      # § 6.3 : « non détecté » exige une marge ≤ 6 dB partout
+VERSION = '1.2'
 
 
 class ValidationPerimee(RuntimeError):
@@ -101,6 +102,52 @@ def statut_fiche(k, f0, C, prov, V):
         s = 'observé'
     return dict(statut=s, route=route, n_corpus=len(corpus), corpus=corpus,
                 q_A=qA if zone else None, q_B=qB if (k, f0) in V['qB'] else None)
+
+
+def charger_marges(etude):
+    """{chemin relatif du fichier de spectres: résultat} pour la largeur 1/3 d'octave."""
+    p = os.path.join(etude, 'Validation', 'marge-detection.json')
+    if not os.path.exists(p):
+        return {}
+    return {k.split(' · ')[0]: v for k, v in json.load(open(p, encoding='utf-8')).items()
+            if k.endswith('0.33 oct')}
+
+
+def marge_sol(M, fiche_base):
+    return M.get('Mesures/SOL/spectres/%s.spectres.txt' % fiche_base)
+
+
+def statut_instrument(k, fiche_base, C, M):
+    """Statut d'un instrument SANS formant retenu dans SOL (PROTOCOLE.md § 5, v1.2).
+    Rend (statut, explication)."""
+    ext = {c: C[c].get(k) for c in C if c != 'SOL' and C[c].get(k)}
+    if ext:
+        return ('observé hors SOL', 'candidats retenus dans ' + ', '.join(
+            '{} ({})'.format(c, ' · '.join('%d Hz' % f for f in v)) for c, v in sorted(ext.items()))
+            + ', sans accord entre corpus')
+    m = marge_sol(M, fiche_base)
+    if not m or not m.get('domaine_hz'):
+        return 'indéterminé', 'marge de détection non mesurée ou domaine vide'
+    if m.get('marge_db') is None or m['marge_db'] > SEUIL_MARGE_DB:
+        return 'indéterminé', ('couverture insuffisante : domaine exploré {}–{} Hz ({} demi-tons), '
+                               'marge {}'.format(m['domaine_hz'][0], m['domaine_hz'][1],
+                                                 m['domaine_demi_tons'],
+                                                 'non atteinte à 12 dB' if m.get('marge_db') is None
+                                                 else '%g dB' % m['marge_db']))
+    # Chaque corpus externe où l'instrument existe doit AUSSI avoir une marge mesurée
+    # ≤ seuil : un corpus aveugle ne confirme pas une absence.
+    for c in C:
+        if c == 'SOL' or k not in C[c]:
+            continue
+        mc = next((v for f, v in M.items() if f.startswith('Mesures/%s/' % c)
+                   and SF.cle(os.path.basename(f)[:-len('.spectres.txt')]) == k), None)
+        if not mc or mc.get('marge_db') is None or mc['marge_db'] > SEUIL_MARGE_DB:
+            return 'indéterminé', ('marge ≤ {:g} dB dans SOL, mais {} {}'.format(
+                m['marge_db'], c, 'non mesuré' if not mc else
+                'n\'explore aucune bande' if not mc.get('domaine_hz') else
+                'insuffisamment sensible'))
+    return 'non détecté', 'aucun formant ≥ {:g} dB (1/3 oct) dans {}–{} Hz, dans tous les corpus'.format(
+        m['marge_db'], m['domaine_hz'][0], m['domaine_hz'][1])
 
 
 def statut_hors_sol(k, h, cs, V):

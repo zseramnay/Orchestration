@@ -8,6 +8,12 @@ donnees: Etude-Formants/Mesures/Melanges/
 corpus: SOL · 215 paires d'instruments · 12 926 cas
 ---
 
+
+<!-- AVERTISSEMENT-JOURNAL -->
+> **Journal antérieur au protocole v1.2 ; statuts à jour dans la fiche.**
+> Les mots « établi », « unisson », « acquis » et les comptes de formants ci-dessous datent d'avant les tests contre le hasard et la marge de détection : voir `PROTOCOLE.md`, `_PERMUTATION-5-CORPUS.md`, `_ROUTE-B-NUL.md`, `_MARGE-DETECTION.md`.
+<!-- /AVERTISSEMENT-JOURNAL -->
+
 # La méthode 12 sur les mélanges
 
 C'est la question d'orchestration qui a lancé la reprise : **quand deux instruments jouent

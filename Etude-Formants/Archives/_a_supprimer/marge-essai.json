@@ -1,0 +1,85 @@
+{
+ "Mesures/SOL/spectres/07-basson.spectres.txt · 0.33 oct": {
+  "fichier": "Mesures/SOL/spectres/07-basson.spectres.txt",
+  "n_notes": 126,
+  "retenus_de_base": [
+   1974,
+   554,
+   1108
+  ],
+  "largeur_oct": 0.3333333333333333,
+  "domaine_hz": [
+   440,
+   5583
+  ],
+  "domaine_demi_tons": 44,
+  "positions": [
+   {
+    "hz": 440,
+    "amplitude_min_db": null
+   },
+   {
+    "hz": 698,
+    "amplitude_min_db": null
+   },
+   {
+    "hz": 783,
+    "amplitude_min_db": 12.0
+   },
+   {
+    "hz": 879,
+    "amplitude_min_db": 12.0
+   },
+   {
+    "hz": 1396,
+    "amplitude_min_db": 6.0
+   },
+   {
+    "hz": 1567,
+    "amplitude_min_db": null
+   },
+   {
+    "hz": 2487,
+    "amplitude_min_db": 12.0
+   },
+   {
+    "hz": 2792,
+    "amplitude_min_db": 4.0
+   },
+   {
+    "hz": 3134,
+    "amplitude_min_db": 2.0
+   },
+   {
+    "hz": 3517,
+    "amplitude_min_db": 2.0
+   },
+   {
+    "hz": 3948,
+    "amplitude_min_db": 4.0
+   },
+   {
+    "hz": 4432,
+    "amplitude_min_db": 6.0
+   },
+   {
+    "hz": 4974,
+    "amplitude_min_db": 8.0
+   },
+   {
+    "hz": 5583,
+    "amplitude_min_db": 12.0
+   }
+  ],
+  "part_detectee": {
+   "1.0": 0.0,
+   "2.0": 0.14,
+   "3.0": 0.14,
+   "4.0": 0.29,
+   "6.0": 0.43,
+   "8.0": 0.5,
+   "12.0": 0.79
+  },
+  "marge_db": null
+ }
+}

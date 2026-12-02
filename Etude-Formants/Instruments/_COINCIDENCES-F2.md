@@ -10,6 +10,12 @@ script: Scripts/v7-formants-2026/coincidences_f2.py
 donnees: Etude-Formants/Mesures/Coincidences-F2/
 ---
 
+
+<!-- AVERTISSEMENT-JOURNAL -->
+> **Journal antérieur au protocole v1.2 ; statuts à jour dans la fiche.**
+> Les mots « établi », « unisson », « acquis » et les comptes de formants ci-dessous datent d'avant les tests contre le hasard et la marge de détection : voir `PROTOCOLE.md`, `_PERMUTATION-5-CORPUS.md`, `_ROUTE-B-NUL.md`, `_MARGE-DETECTION.md`.
+<!-- /AVERTISSEMENT-JOURNAL -->
+
 # Les coïncidences entre la carte vocalique et les formants établis
 
 ## La question, et pourquoi elle est bonne

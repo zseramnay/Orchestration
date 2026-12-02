@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ce que la méthode aurait vu — marge de détection</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="bandeau"><h1>Ce que la méthode aurait vu — marge de détection</h1></div>
+<p class="fil"><a href="../index.html">Sommaire</a> › Synthèses</p>
+<h1>Ce que la méthode 8 aurait vu — marge de détection</h1>
+<blockquote>
+<p><strong>À lire avec</strong> <code>PROTOCOLE.md</code> § 6.3 et § 5 (statuts d'instrument, v1.2).</p>
+</blockquote>
+<h2>La question</h2>
+<p>« Aucun formant retenu » ne vaut que si l'on sait ce que la méthode <strong>aurait</strong> retenu. Sans
+cela, une absence de détection et une absence de formant se confondent. La même question vaut
+pour les formants « observés » dans un seul corpus : un formant réel peut-il échapper à
+certains corpus ?</p>
+<h2>Méthode</h2>
+<p>On injecte dans <strong>chaque spectre réel</strong> un renforcement gaussien en log-fréquence, de largeur
+à mi-hauteur 1/3 d'octave (proche du Q ≈ 4 des pics localisés). On en fait varier l'amplitude
+au sommet (1 à 12 dB) et la position (tous les 2 demi-tons du domaine). La chaîne est ensuite
+appliquée <strong>sans modification</strong> : enveloppe composite, candidats, bootstrap par note, test de
+fenêtre, graine fixe.</p>
+<p>Le pic injecté est <strong>détecté</strong> si un candidat <code>retenu-cr</code> apparaît à ≤ 1 demi-ton de sa
+position. La <strong>marge</strong> est la plus petite amplitude détectée dans ≥ 80 % des positions.
+Autour des formants déjà retenus, une garde de 1/3 d'octave est laissée : plus près,
+<code>trouver_formants</code> fusionne les deux pics, ce qui est la limite de résolution de la méthode.
+Sensibilité testée à 1/6 et 2/3 d'octave pour les cas négatifs.</p>
+<h2>Premier constat : le domaine exploré</h2>
+<p>La méthode 8 ne cherche <strong>qu'entre un plancher et 6 000 Hz</strong>. Le plancher est le rang
+harmonique minimal du redressement local, soit 3 à 6 fois f0_min ; les 6 000 Hz sont le
+plafond de <code>trouver_formants</code>. Pour les instruments aigus, la fenêtre se réduit à presque rien :</p>
+<table>
+<thead>
+<tr>
+<th>Instrument (SOL)</th>
+<th>Domaine exploré</th>
+<th>Largeur</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Petite flûte</td>
+<td>4 432–5 583 Hz</td>
+<td><strong>4 demi-tons</strong></td>
+</tr>
+<tr>
+<td>Clarinette en Mi♭</td>
+<td>3 320–5 583 Hz</td>
+<td>9</td>
+</tr>
+<tr>
+<td>Flûte basse</td>
+<td>2 216–5 583 Hz</td>
+<td>16</td>
+</tr>
+<tr>
+<td>Flûte</td>
+<td>1 863–5 583 Hz</td>
+<td>19</td>
+</tr>
+<tr>
+<td>Violon</td>
+<td>1 479–5 583 Hz</td>
+<td>23</td>
+</tr>
+<tr>
+<td>… graves</td>
+<td>174–440 Hz → 5 583 Hz</td>
+<td>44 à 60</td>
+</tr>
+</tbody>
+</table>
+<p>Pour la petite flûte, <strong>ZSamples et VO n'explorent aucune bande</strong> sous 6 kHz.</p>
+<h2>Second constat : la sensibilité est faible</h2>
+<p>Médiane sur les 22 instruments de SOL, renforcement de 1/3 d'octave :</p>
+<table>
+<thead>
+<tr>
+<th>Amplitude</th>
+<th>2 dB</th>
+<th>4 dB</th>
+<th>6 dB</th>
+<th>8 dB</th>
+<th>12 dB</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Part des positions détectées</td>
+<td>3 %</td>
+<td>28 %</td>
+<td>42 %</td>
+<td>58 %</td>
+<td>79 %</td>
+</tr>
+</tbody>
+</table>
+<p>Les formants effectivement retenus ont des résidus de 4 à 8 dB. <strong>Un formant réel de cette
+taille échappe donc à un corpus environ une fois sur deux.</strong> Les flûtes font exception :
+88 à 100 % dès 4 dB, dans 1,7–5,6 kHz. Les anches doubles sont les moins sensibles : le
+hautbois et le cor anglais n'atteignent pas 80 % même à 12 dB.</p>
+<p>Le contrôle positif (basson) le confirme. Sa marge est de 12 dB. Dans un premier essai avec une garde de 2 demi-tons, les positions
+situées à 1/3 d'octave de ses formants retenus n'étaient jamais détectées : c'est la fusion.</p>
+<h2>Conséquences</h2>
+<ol>
+<li><strong>La petite flûte n'est pas un « résultat négatif répliqué »</strong>, contrairement à ce
+   qu'affirmaient <code>_REPLICATION.md</code> et <code>_CORPUS-CROISES.md</code> (« l'un des acquis les plus
+   sûrs »). La méthode n'y regarde que 4 demi-tons dans un corpus, et rien dans les deux
+   autres. Statut : <strong>indéterminé</strong> (couverture insuffisante).</li>
+<li><strong>Flûte basse et clarinette en Mi♭ : « observé hors SOL ».</strong> Rien n'est retenu dans SOL,
+   mais d'autres corpus retiennent des candidats qui ne concordent pas : Xsamples 1 567 et
+   4 974 Hz contre ZSamples 2 792 et 3 726 Hz pour la flûte basse ; VO 3 759 contre ZSamples
+   5 270 Hz pour la clarinette Mi♭. Pour la flûte basse, la marge SOL est bonne (4 à 6 dB
+   selon la largeur, dans 2,2–5,6 kHz) : SOL n'y voit aucun renforcement ≥ 6 dB.</li>
+<li><strong>Aucun instrument n'est « non détecté »</strong> aujourd'hui.</li>
+<li><strong>La faible réplication s'explique en partie par la sensibilité.</strong> Un formant « observé »
+   dans un seul corpus n'est pas pour autant douteux : il peut avoir échappé aux autres. Le
+   test de permutation dit si l'accord dépasse le hasard ; la marge dit qu'un <strong>désaccord</strong> ne
+   prouve pas l'absence. Chaque fiche porte désormais sa ligne de sensibilité.</li>
+<li><strong>Les formants au-dessus de 6 kHz et sous le plancher ne sont jamais testés.</strong> Toute
+   conclusion « pas de formant » est bornée à ce domaine.</li>
+</ol>
+<h2>Limites</h2>
+<ul>
+<li>Forme du pic idéalisée (gaussienne en log-fréquence, appliquée identiquement à toutes les
+  notes) : un formant réel varie avec la dynamique et le registre.</li>
+<li>La détection s'arrête à la première amplitude retenue ; la monotonie est supposée.</li>
+<li>Calculé pour SOL (22 instruments) et pour les corpus externes des trois instruments sans
+  formant dans SOL, pas pour l'ensemble des corpus externes.</li>
+</ul>
+<footer>Référence formantique de l'orchestre — Yan Maresz · page produite par <code>construire_site.py</code> depuis les fiches et <code>Resultats-v7/</code>.</footer>
+</body>
+</html>

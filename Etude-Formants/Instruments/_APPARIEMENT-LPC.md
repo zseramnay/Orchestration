@@ -8,6 +8,12 @@ donnees: Etude-Formants/Mesures/Appariement-LPC/
 corpus: SOL (seul corpus pour lequel le LPC note par note existe)
 ---
 
+
+<!-- AVERTISSEMENT-JOURNAL -->
+> **Journal antérieur au protocole v1.2 ; statuts à jour dans la fiche.**
+> Les mots « établi », « unisson », « acquis » et les comptes de formants ci-dessous datent d'avant les tests contre le hasard et la marge de détection : voir `PROTOCOLE.md`, `_PERMUTATION-5-CORPUS.md`, `_ROUTE-B-NUL.md`, `_MARGE-DETECTION.md`.
+<!-- /AVERTISSEMENT-JOURNAL -->
+
 # L'appariement note par note avec le LPC
 
 ## Ce que la corroboration valait jusqu'ici

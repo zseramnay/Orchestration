@@ -40,9 +40,11 @@ version_mesure: 2026-10-23-wav-v1
 
 # Clarinette contrebasse en Sib
 
-> ## Statut des formants — protocole v1.0 (PROTOCOLE.md § 5)
+> ## Statut des formants — protocole v1.2 (PROTOCOLE.md § 5)
 >
 > Cinq corpus confrontés. Provenance de ce corpus : **VSL / ConTimbre / perso (Yan_Adds)**.
+>
+> **Sensibilité** (PROTOCOLE.md § 6.3) : la méthode 8 n'explore ici que 587–5583 Hz (39 demi-tons). Un renforcement de 1/3 d'octave y est retenu dans 50 % des positions à 6 dB et 81 % à 12 dB : un formant réel peut donc échapper à un corpus et pas à un autre.
 >
 > | Formant | Statut | Corpus au même point de grille | Test contre le hasard |
 > |---|---|---|---|
@@ -52,97 +54,42 @@ version_mesure: 2026-10-23-wav-v1
 >
 > `etendue_residu` dans l'en-tête **n'est pas une largeur de bande** : c'est l'étendue du résidu de la méthode 8, souvent une butée de plage. Les largeurs mesurées sont dans `_LARGEURS-DE-BANDE.md`.
 
-## Méthode retenue, et pourquoi
+## Mesure
 
-> **Méthode 8 — un formant retenu faiblement, deux fragiles. Corpus insuffisant.**
-> Voir `00-METHODE.md`.
+### Méthode et domaine
 
-Cet instrument occupe une position intermédiaire intéressante : **ρ = 0,51**, la valeur la
-plus basse des clarinettes et la seule qui s'approche du domaine des anches doubles. Sa
-tessiture très grave (29 à 330 Hz) la place en grande partie sous la limite de validité des
-méthodes à ordre fixe, et elle offre **90 harmoniques par note** — le plafond de mesure,
-comme le contrebasson.
+Méthode 8, selon `PROTOCOLE.md`, sur 45 échantillons. La tessiture (29 à 330 Hz) offre
+90 harmoniques par note. La méthode explore **587–5 583 Hz** (39 demi-tons). Un renforcement
+de 1/3 d'octave y est retenu dans 50 % des positions à 6 dB et 81 % à 12 dB
+(`_MARGE-DETECTION.md`).
 
-Toutes les conditions physiques sont donc favorables. C'est le corpus qui manque :
-**45 échantillons** seulement, soit trop peu de notes distinctes pour peupler les groupes de
-rang harmonique. Les résidus mesurés sont faibles (+2,3 à +3,0 dB) et deux des trois
-candidats restent fragiles.
+### Formants
 
-Conclusion à retenir : c'est, avec la clarinette en Mib, **l'instrument dont un corpus
-élargi changerait le plus probablement les résultats**, et ici dans un sens favorable, les
-conditions de mesure étant par ailleurs excellentes.
-
-## Formants
-
-| Zone | Résidu | Largeur −3 dB | Notes distinctes | Verdict |
+| Zone | Note | Résidu | Notes distinctes | Statut |
 |---|---|---|---|---|
-| **1 759 Hz** | +2,7 dB | 879–5 583 Hz | 11 | **retenu** (faible) |
-| 1 108 Hz | +3,0 dB | 879–5 583 Hz | 10 | fragile |
-| 4 432 Hz | +2,3 dB | 783–5 915 Hz | 12 | fragile |
+| 1 759 Hz | La6 | +2,7 dB | 11 | observé — SOL + VO au même point ; q = 0,21 |
+| 1 108 Hz | Do♯6 | +3,0 dB | 10 | `fragile-cr` (résidu négatif aux rangs 8–15) |
+| 4 432 Hz | Do♯8 | +2,3 dB | 12 | `fragile-cr` (−1,6 dB au-dessus du rang médian) |
 
-## Tests de rejet
+Les résidus sont faibles et les étendues très larges (879–5 583 Hz pour deux candidats). La
+méthode ne circonscrit pas ces pics.
 
-| Zone | k = 4–7 | k = 8–15 | k ≥ 16 | Robustesse |
-|---|---|---|---|---|
-| 1 759 Hz | — (2 notes) | +5,0 | +1,5 | oui |
-| 1 108 Hz | +0,1 | **−0,5** | +1,3 | oui |
-| 4 432 Hz | — | +8,0 (1 note) | +1,6 | oui |
-| 2 635 Hz | — | +1,3 | +2,1 | non |
+### Descripteurs globaux
 
-Les trois candidats passent le test de robustesse de fenêtre mais butent sur la couverture.
-Le cas de 1 108 Hz est ambigu : son résidu est négatif aux rangs 8–15, ce qui plaide contre,
-mais les effectifs sont trop faibles pour conclure. Les bandes à −3 dB très larges
-(879–5 583 Hz pour deux d'entre eux) indiquent que la méthode ne parvient pas à circonscrire
-les pics, faute de données.
+| Descripteur | Valeur |
+|---|---|
+| Pente spectrale médiane | −11,4 dB/octave (σ 4,8), la plus plate des bois |
+| Harmoniques par note | 90 [33–90] |
+| Balance impair − pair | **+5,1 dB**, la plus marquée de l'étude |
+| Enveloppe vraie (méthode 6) | 172 Hz, σ 328 Hz |
+| ρ hauteur (SOL · ZSamples · VO) | 0,51 · 0,13 · 0,56 |
 
-## Descripteurs globaux
+### Registres
 
-| Descripteur | Valeur | Lecture |
-|---|---|---|
-| **Pente spectrale médiane** | **−11,4 dB/octave** (σ 4,8) | la plus plate de tous les bois |
-| **Harmoniques par note** | **90 [33–90]** | plafond de mesure |
-| **Balance impair − pair** | **+5,1 dB** | **la plus marquée de tout l'orchestre mesuré** |
-| Enveloppe vraie (méthode 6) | 172 Hz, σ 328 | ordres adaptatifs de 46 à 529 |
-
-Deux records, qui décrivent bien l'instrument.
-
-La **pente de −11,4 dB/octave** est la plus plate des douze bois. Avec 90 harmoniques
-mesurables par note, cela signifie un spectre dense et étalé : c'est la description
-quantitative du son « massif et enveloppant ».
-
-La **balance impair − pair de +5,1 dB** est la plus forte valeur de tout le corpus analysé.
-La signature du tuyau cylindrique fermé croît régulièrement vers le grave de la famille :
-+0,7 dB pour la Sib, +4,2 pour la Mib, +4,5 pour la basse, +5,1 pour la contrebasse. Cette
-progression est cohérente : plus l'instrument est grave, plus la part de la tessiture jouée
-dans le registre fondamental (chalumeau) est importante, et plus la suppression des
-harmoniques pairs est nette.
-
-## Comparaison avec la littérature
-
-| Source | Valeur annoncée | Notre mesure | Lecture |
-|---|---|---|---|
-| Yan_Adds (ancien) | F1 = 323 ± 95 Hz, /u/ | — | zone de la fondamentale |
-| Ancien Fp | 1 090 Hz | 1 108 Hz (fragile) | **convergent** |
-| Cepstre mai 2026 (ordre 80) | 1 658 Hz, 31 % sur un harmonique | 1 759 Hz | proche |
-| Backus, Giesler, Meyer | aucune donnée | — | instrument non étudié |
-
-Deux convergences à signaler malgré la fragilité des mesures : l'ancien Fp (1 090 Hz) tombe
-sur le candidat fragile à 1 108 Hz, et le cepstre de mai 2026 (1 658 Hz) sur le formant
-retenu à 1 759 Hz. Trois méthodes pointent donc ces deux zones, ce qui renforce l'hypothèse
-qu'elles sont réelles et que seul le corpus manque pour les établir.
-
-L'ancienne étude notait « F1 = 323 Hz identique à la clarinette basse, mais F2 = 947 Hz
-montre une résonance plus développée dans le medium ». Les deux F1 identiques étaient deux
-zones de fondamentale, mais l'intuition sur le médium n'est pas démentie par nos mesures.
-
-## Registres
-
-Non défini dans `Data/registres.md`. À établir, éventuellement par transposition du
-découpage de la clarinette basse (grave A#1–D3 · médium D#3–G#3 · aigu A3–A#4 · suraigu à
-partir de B4).
+Non définis dans `Data/registres.md`. On peut les transposer depuis la clarinette basse.
 
 <!-- DEBUT-TRAVAUX-27-10 -->
-## Ce que les travaux des 27 et 28/10/2026 disent de cet instrument
+## Lignes de preuve complémentaires (générées depuis les travaux des 27–28/10/2026)
 
 ### Corroboration par le LPC, note par note
 
@@ -150,7 +97,7 @@ Rang du formant dans son propre spectre : 50 % signifie que les deux méthodes n
 
 | Formant | Statut | Rang |
 |---|---|---|
-| 1759 Hz | route A | 81,0 % |
+| 1759 Hz | observé | 81,0 % |
 
 ### Effet de la nuance sur la localisation
 
@@ -165,7 +112,7 @@ Part de pics **non localisables** — l'enveloppe n'y redescend pas de 3 dB des 
 
 ### Dans la table des mélanges
 
-18 paires calculées. **Fusion moyenne : 28 %.** Voir `../_MELANGES.md`.
+18 paires calculées. **Indice acoustique de fusion moyen (méthode 12) : 28 %.** Indices calculés, sans validation par l'écoute. Voir `../_MELANGES.md`.
 
 | Couleur nouvelle avec | | Se fond avec | |
 |---|---|---|---|
@@ -175,56 +122,34 @@ Part de pics **non localisables** — l'enveloppe n'y redescend pas de 3 dB des 
 
 <!-- FIN-TRAVAUX-27-10 -->
 
-## Observations pour l'orchestration
+## Interprétation acoustique
 
-À compléter. Éléments acquis :
+Le formant de 1 759 Hz est vu par deux corpus au même point de grille, et le cepstre de mai
+2026 donne 1 658 Hz (1 demi-ton). Cela reste en deçà du hasard attendu à cinq corpus : il est
+« observé ». Son résidu de +2,7 dB est sous la marge de détection, ce qui suffit à expliquer
+que d'autres corpus le manquent.
 
-- Avec la dominance impaire la plus forte de l'orchestre (+5,1 dB), c'est le meilleur
-  candidat pour une doublure de **comblement** par un instrument à spectre complet. Un
-  basson ou un contrebasson doublant à l'octave supérieure viendrait remplir les partiels
-  pairs manquants. À tester par la méthode 12.
-- Les doublures annoncées antérieurement avec le contrebasson (Δ = 97 Hz) et le tuba basse
-  (Δ = 97 Hz) reposaient sur des zones de fondamentale, et sont à reprendre.
-- Instrument rare : son intérêt principal en orchestration contemporaine est textural, ce
-  que la pente très plate et le spectre dense confirment.
+Les descripteurs, eux, sont nets. La **pente la plus plate des bois** et 90 harmoniques
+mesurables par note décrivent un spectre dense et étalé. La **dominance impaire la plus forte
+de l'étude** (+5,1 dB) prolonge la progression de la famille vers le grave. C'est compatible
+avec une part croissante de la tessiture jouée au registre fondamental.
 
-## Graphiques
+Le ρ varie fortement selon le corpus (de 0,13 à 0,56), ce qui fragilise le classement
+intermédiaire B/A. Aucune source classique ne traite l'instrument.
 
-Aucun à ce stade. Figures prévues dans `../Versions-html-and-docx/media/` :
+## Hypothèse d'orchestration
 
-| Fichier prévu | Contenu |
-|---|---|
-| `clarinette_cb_composite.png` | enveloppe composite avec couverture, montrant l'insuffisance du corpus |
-| `clarinettes_balance.png` | **figure de famille** : progression +0,7 → +4,2 → +4,5 → +5,1 dB vers le grave |
-| `clarinettes_pentes.png` | figure de famille : les quatre pentes |
-
-La figure de famille sur la balance impair/pair est l'une des plus démonstratives de toute
-l'étude : elle montre une signature physique du tuyau cylindrique fermé qui se renforce
-régulièrement vers le grave, mesurée directement et sans aucun postulat.
-
-## Révision du 23/10/2026 — critère assoupli
-
-Le formant à **1 759 Hz est confirmé** : +4,2 dB [IC +3,0] en dessous du rang 36 et +1,5 dB
-[IC +0,6] au-dessus, sur 36 et 12 points. Avec 45 échantillons seulement, c'est un résultat
-solide.
-
-Cet instrument a d'ailleurs servi à corriger un défaut de l'assouplissement lui-même. Un
-premier découpage fusionné à seuil fixe (k = 2–5 / k ≥ 6) le classait **« non mesurable »**,
-parce que tous ses harmoniques de bande sont à rang élevé — conséquence de sa tessiture très
-grave — et que le groupe bas se retrouvait vide. Le découpage au rang médian a été adopté
-pour cette raison.
-
-Les zones à 1 108 et 4 432 Hz restent **fragiles**. Pour 4 432 Hz, le motif est net :
-+5,7 dB [IC +4,1] en dessous du rang 51 mais **−1,6 dB [IC −3,6]** au-dessus.
-La zone à 2 635 Hz reste **rejetée**.
+- **Doublure de comblement.** Avec la dominance impaire la plus forte de l'étude, un basson
+  ou un contrebasson doublant à l'octave supérieure **pourrait** remplir les partiels pairs
+  manquants. Hypothèse à tester par la méthode 12 puis à l'écoute.
+- Le 1 759 Hz coïncide avec la flûte contrebasse (observé) et le trombone basse (probable).
+  Ce n'est pas un unisson établi.
+- Les doublures annoncées autrefois avec le contrebasson et le tuba basse comparaient des
+  zones de fondamentale. Elles sont à reprendre.
 
 ## Journal
 
-- **2026-10-23** — Un formant retenu faiblement (1 759 Hz), deux fragiles. Corpus de 45
-  échantillons insuffisant, alors que les conditions physiques sont excellentes
-  (90 harmoniques par note, tessiture entièrement grave).
-- **2026-10-23** — ρ = 0,51, position intermédiaire entre les clarinettes et les anches
-  doubles : à vérifier sur un corpus élargi.
-- **2026-10-23** — Balance impair/pair de +5,1 dB, record du corpus. Progression régulière
-  de la famille vers le grave établie.
-- **2026-10-23 (soir)** — Critère assoupli appliqué (voir `00-METHODE.md`).
+- **2026-10-23** — 1 759 Hz retenu malgré 45 échantillons. Le découpage au rang médian a été
+  adopté à cause de cet instrument (le découpage fixe le rendait « non mesurable »).
+- **2026-12-02** — Fiche réécrite selon `PROTOCOLE.md` v1.2 : 1 759 Hz observé (accord SOL + VO
+  non distinguable du hasard). Version antérieure : commit `14d82d7`.

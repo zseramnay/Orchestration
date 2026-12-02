@@ -38,9 +38,11 @@ version_mesure: 2026-10-23-wav-v1
 
 # Flûte contrebasse
 
-> ## Statut des formants — protocole v1.0 (PROTOCOLE.md § 5)
+> ## Statut des formants — protocole v1.2 (PROTOCOLE.md § 5)
 >
 > Cinq corpus confrontés. Provenance de ce corpus : **VSL / ConTimbre / perso (Yan_Adds)**.
+>
+> **Sensibilité** (PROTOCOLE.md § 6.3) : la méthode 8 n'explore ici que 1660–5583 Hz (21 demi-tons). Un renforcement de 1/3 d'octave y est retenu dans 100 % des positions à 6 dB et 100 % à 12 dB : un formant réel peut donc échapper à un corpus et pas à un autre.
 >
 > | Formant | Statut | Corpus au même point de grille | Test contre le hasard |
 > |---|---|---|---|
@@ -50,67 +52,42 @@ version_mesure: 2026-10-23-wav-v1
 >
 > `etendue_residu` dans l'en-tête **n'est pas une largeur de bande** : c'est l'étendue du résidu de la méthode 8, souvent une butée de plage. Les largeurs mesurées sont dans `_LARGEURS-DE-BANDE.md`.
 
-## Un candidat fragile — corpus insuffisant
+## Mesure
 
-> **Méthode 8 appliquée — un candidat fragile, aucun retenu.** Voir `00-METHODE.md`.
+### Méthode et domaine
 
-Classe B, ρ = 0,76 : c'est la valeur la plus basse des quatre flûtes, ce qui est logique,
-sa tessiture grave la rapprochant du domaine où la séparation source/filtre redevient
-possible. Avec **39 harmoniques par note** en médiane, chaque note échantillonne densément
-la réponse du tuyau.
+Méthode 8, selon `PROTOCOLE.md`, sur 38 échantillons. La méthode explore **1 660–5 583 Hz**
+dans SOL (21 demi-tons). Un renforcement de 1/3 d'octave y est retenu dans 88 % des positions
+à 4 dB et dans toutes à 6 dB (`_MARGE-DETECTION.md`).
 
-Mais le corpus ne compte que **38 échantillons**, et c'est ce qui bloque. Le candidat à
-1 759 Hz passe le test de robustesse de fenêtre et présente des résidus positifs cohérents,
-mais il n'atteint 5 notes distinctes que dans un seul groupe de rang. Le verdict « fragile »
-traduit un manque de données, non une contradiction.
+### Formants
 
-Il faut donc lire ce fichier comme provisoire. C'est l'instrument du corpus des bois dont
-le résultat changerait le plus probablement avec un corpus élargi.
+| Zone | Note | Résidu | Notes distinctes | Verdict | Statut |
+|---|---|---|---|---|---|
+| 1 759 Hz | La6 | +2,3 dB | 5 | `retenu-cr` | observé |
+| 2 792 Hz | Fa7 | +1,3 dB | — | rejeté | — |
 
-## Candidats
+Le formant de 1 759 Hz est **faible**, avec un résidu de +2,3 dB, sous la marge de détection
+de l'instrument. Les autres corpus ne le retrouvent pas : ZSamples retient 2 487 Hz et VO
+1 915 Hz, à 6 et 1,5 demi-tons. Sa faiblesse suffit à expliquer qu'il leur échappe : à
++2 dB, la méthode détecte rarement un renforcement. Cela n'en prouve pas l'existence.
 
-| Zone | Résidu | k = 4–7 | k = 8–15 | k ≥ 16 | Robustesse | Verdict |
-|---|---|---|---|---|---|---|
-| **1 759 Hz** | +2,3 dB | +2,2 (3 notes) | +3,2 (5 notes) | +1,0 (1 note) | oui | fragile |
-| 2 792 Hz | +1,3 dB | +0,7 | 0,0 | +2,7 | non | rejeté |
+### Descripteurs globaux
 
-## Descripteurs valides
+| Descripteur | Valeur |
+|---|---|
+| Pente spectrale médiane | −11,5 dB/octave (σ 2,4), la plus plate des flûtes |
+| Harmoniques par note | 39 [14–90] |
+| Balance impair − pair | −0,9 dB |
+| Enveloppe vraie (méthode 6) | 382 Hz, σ 262 Hz |
+| ρ hauteur (SOL · ZSamples · VO) | 0,76 · 0,82 · 0,77 |
 
-| Descripteur | Valeur | Lecture |
-|---|---|---|
-| **Pente spectrale médiane** | **−11,5 dB/octave** (σ 2,4) | la plus plate des quatre flûtes |
-| Harmoniques par note | 39 [14–90] | spectre très riche |
-| **Balance impair − pair** | **−0,9 dB** | quasi équilibrée, cas unique chez les flûtes |
-| Enveloppe vraie | 382 Hz, σ 262 | σ la plus faible des flûtes |
+### Registres
 
-Deux chiffres méritent attention.
-
-La **pente de −11,5 dB/octave** complète la progression régulière de la famille : −21,2 pour
-le piccolo, −18,3 pour la flûte, −12,5 pour la basse, −11,5 pour la contrebasse. Plus
-l'instrument descend, plus son spectre s'aplatit. C'est le descripteur de famille, et il
-remplace avantageusement les « formants » F1 antérieurs, qui ne faisaient que suivre les
-tessitures respectives.
-
-La **balance impair − pair de −0,9 dB** est singulière : toutes les autres flûtes sont
-nettement négatives (−7,0 à −4,0 dB). Le spectre de la flûte contrebasse est donc à peu près
-équilibré entre partiels pairs et impairs. À vérifier sur un corpus plus large avant d'en
-tirer quoi que ce soit, mais si le fait se confirme, il distinguerait acoustiquement cet
-instrument du reste de sa famille.
-
-## Comparaison avec la littérature
-
-| Source | Valeur annoncée | Notre mesure | Lecture |
-|---|---|---|---|
-| Yan_Adds (ancien) | F1 = 334 ± 95 Hz, /u/ | — | zone de la fondamentale |
-| Ancien Fp | 1 092 Hz | — | artefact de fenêtre |
-| Sources classiques | aucune donnée | — | instrument non étudié |
-
-## Registres
-
-Non défini dans `Data/registres.md`. À établir.
+Non définis dans `Data/registres.md`.
 
 <!-- DEBUT-TRAVAUX-27-10 -->
-## Ce que les travaux des 27 et 28/10/2026 disent de cet instrument
+## Lignes de preuve complémentaires (générées depuis les travaux des 27–28/10/2026)
 
 ### Corroboration par le LPC, note par note
 
@@ -118,7 +95,7 @@ Rang du formant dans son propre spectre : 50 % signifie que les deux méthodes n
 
 | Formant | Statut | Rang |
 |---|---|---|
-| 1759 Hz | 1 corpus | 85,0 % |
+| 1759 Hz | observé | 85,0 % |
 
 ### Effet de la nuance sur la localisation
 
@@ -132,13 +109,13 @@ Part de pics **non localisables** — l'enveloppe n'y redescend pas de 3 dB des 
 
 ### La carte vocalique corrobore-t-elle les formants ?
 
-**Non.** F2 0,0 % contre 6,7 % au témoin — soit le hasard, ou moins. Les deux méthodes ne mesurent pas la même région du spectre : F1 se situe en médiane à 15,5 demi-tons du formant établi le plus proche, parce que la méthode 8 ne mesure rien sous 3,2 à 5,7 fois f0_min.
+**Non.** F2 0,0 % contre 6,7 % au témoin — soit le hasard, ou moins. Les deux méthodes ne mesurent pas la même région du spectre : F1 se situe en médiane à 15,5 demi-tons du formant retenu le plus proche, parce que la méthode 8 ne mesure rien sous 3,2 à 5,7 fois f0_min.
 
 Témoin : les propres formants de l'instrument transposés de ±2 à ±6 demi-tons, ce qui conserve leur nombre et leur espacement. Voir `../_COINCIDENCES-F2.md`.
 
 ### Dans la table des mélanges
 
-19 paires calculées. **Fusion moyenne : 18 %.** Voir `../_MELANGES.md`.
+19 paires calculées. **Indice acoustique de fusion moyen (méthode 12) : 18 %.** Indices calculés, sans validation par l'écoute. Voir `../_MELANGES.md`.
 
 | Couleur nouvelle avec | | Se fond avec | |
 |---|---|---|---|
@@ -148,42 +125,37 @@ Témoin : les propres formants de l'instrument transposés de ±2 à ±6 demi-to
 
 <!-- FIN-TRAVAUX-27-10 -->
 
-## Observations pour l'orchestration
+## Interprétation acoustique
 
-À compléter. L'ancienne étude proposait des doublures avec la contrebasse (Δ = 162 Hz) et le
-tuba basse (Δ = 108 Hz) sur la base de « zones graves /u/ partagées ». Ces écarts portaient
-sur des zones de fondamentale, et ces doublures sont donc à remesurer intégralement.
+Le spectre est suiveur (classe B), mais c'est la flûte dont le ρ est le plus bas. C'est
+compatible avec une tessiture grave, où chaque note échantillonne plus densément la réponse
+du tuyau (39 harmoniques par note).
 
-Instrument rare, principalement employé pour ses qualités texturales en musique
-contemporaine : la pente très plate et la balance équilibrée sont cohérentes avec cet usage,
-puisqu'elles décrivent un son dense plutôt que focalisé.
+Deux descripteurs distinguent l'instrument :
 
-## Graphiques
+- **La pente** prolonge une progression régulière de la famille : −21,2 (piccolo), −18,3
+  (flûte), −12,5 (basse), −11,5 dB/octave (contrebasse). Plus l'instrument est grave, plus
+  son spectre est plat.
+- **La balance impair − pair de −0,9 dB** est quasi équilibrée, alors que les trois autres
+  flûtes vont de −7,0 à −4,0 dB. C'est une observation sur un seul corpus de 38 notes, à
+  vérifier avant toute interprétation.
 
-Aucun à ce stade. Figures prévues dans `../Versions-html-and-docx/media/` :
+Aucune source classique ne traite l'instrument.
 
-| Fichier prévu | Contenu |
-|---|---|
-| `flute_cb_composite.png` | enveloppe composite avec couverture par bande |
-| `flutes_pentes.png` | figure de famille partagée — les quatre pentes |
-| `flutes_balance.png` | balance impair/pair des quatre flûtes, mettant en évidence le cas de la contrebasse |
+## Hypothèse d'orchestration
 
-## Révision du 23/10/2026 — critère assoupli
-
-La zone à **1 759 Hz** passe de *fragile* à **retenu-cr**, et c'est le gain le plus net de
-l'assouplissement : **38 échantillons suffisent**. Le bootstrap donne +2,4 dB [IC +1,6] en
-dessous du rang 10 et +1,7 dB [IC +1,0] au-dessus, sur 25 et 12 points. Les deux bornes
-basses d'intervalle de confiance sont positives.
-
-Les résidus restent modestes, autour de +2 dB, et le formant doit être lu comme tel : réel
-mais faible. La pertinence formantique passe de « non pertinente » à « partielle ».
-
-Le second candidat, à 2 792 Hz, reste **rejeté** : +0,2 dB [IC +0,0] sous le rang 17. Le
-critère assoupli ne le sauve pas, ce qui est le comportement attendu.
+- Les doublures avec la contrebasse et le tuba basse proposées par l'ancienne étude
+  reposaient sur des zones de fondamentale. Elles sont à remesurer.
+- La pente plate et la balance équilibrée **sont compatibles avec** un son dense plutôt que
+  focalisé, ce qui correspond à l'usage textural de l'instrument. C'est une hypothèse, pas
+  une mesure perceptive.
+- Le 1 759 Hz coïncide avec des formants observés de la clarinette contrebasse et du
+  trombone basse (probable). C'est une coïncidence entre formants dont au moins un est
+  indistinguable du hasard, donc une hypothèse et non un unisson.
 
 ## Journal
 
-- **2026-10-23** — Un seul candidat, fragile, à 1 759 Hz. Résultat le plus provisoire de la
-  famille : 38 échantillons seulement.
-- **2026-10-23** — Balance impair/pair atypique (−0,9 dB) relevée comme piste, à confirmer.
-- **2026-10-23 (soir)** — Critère assoupli appliqué (voir `00-METHODE.md`).
+- **2026-10-23** — Candidat à 1 759 Hz, fragile faute de notes ; passe en `retenu-cr` avec
+  le critère assoupli.
+- **2026-12-02** — Fiche réécrite selon `PROTOCOLE.md` v1.2 : 1 759 Hz « observé » (SOL seul,
+  résidu sous la marge de détection). Version antérieure : commit `14d82d7`.

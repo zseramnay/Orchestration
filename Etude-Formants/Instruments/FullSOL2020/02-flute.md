@@ -35,9 +35,11 @@ version_mesure: 2026-10-23-wav-v1
 
 # Flûte
 
-> ## Statut des formants — protocole v1.0 (PROTOCOLE.md § 5)
+> ## Statut des formants — protocole v1.2 (PROTOCOLE.md § 5)
 >
 > Cinq corpus confrontés. Provenance de ce corpus : **IRCAM (FullSOL2020)**.
+>
+> **Sensibilité** (PROTOCOLE.md § 6.3) : la méthode 8 n'explore ici que 1863–5583 Hz (19 demi-tons). Un renforcement de 1/3 d'octave y est retenu dans 100 % des positions à 6 dB et 100 % à 12 dB : un formant réel peut donc échapper à un corpus et pas à un autre.
 >
 > | Formant | Statut | Corpus au même point de grille | Test contre le hasard |
 > |---|---|---|---|
@@ -48,92 +50,51 @@ version_mesure: 2026-10-23-wav-v1
 >
 > `etendue_residu` dans l'en-tête **n'est pas une largeur de bande** : c'est l'étendue du résidu de la méthode 8, souvent une butée de plage. Les largeurs mesurées sont dans `_LARGEURS-DE-BANDE.md`.
 
-## Méthode retenue, et pourquoi
+## Mesure
 
-> **Méthode 8 — un formant retenu, un fragile. Pertinence partielle.**
-> Voir `00-METHODE.md`.
+### Méthode et domaine
 
-La flûte est un cas intermédiaire, et c'est ce qui la rend instructive. Elle appartient
-clairement à la classe B : ρ = **0,91**, son spectre suit la hauteur presque autant que
-celui du piccolo. Meyer et Giesler l'affirment d'ailleurs sans détour — « pas de formants
-fixes ».
+Méthode 8 (enveloppe composite des harmoniques de 118 notes, redressement local), selon
+`PROTOCOLE.md`. La méthode n'explore ici que **1 863–5 583 Hz** (19 demi-tons). Dans cette
+bande, la sensibilité est la meilleure de l'étude : un renforcement de 1/3 d'octave est retenu
+dès 4 dB dans toutes les positions testées (`_MARGE-DETECTION.md`). Sous 1 863 Hz, rien
+n'est mesuré.
 
-Mais sa tessiture descend à 247 Hz, et elle offre une médiane de **14 harmoniques par
-note**, deux fois plus que le piccolo. L'agrégation sur 118 notes dispose donc d'assez de
-points pour détecter des résonances étroites, là où le piccolo n'en avait pas. D'où la
-mention « partielle » : l'instrument n'a pas de formant au sens d'une résonance de corps,
-mais l'agrégation révèle des zones de renforcement réelles et reproductibles.
+### Formants
 
-Important : ces zones ne sont **pas** celles de l'ancienne étude. Le F1 publié à 742,9 Hz
-coïncide à 2 % près avec le milieu géométrique de la tessiture (761 Hz). C'était la hauteur
-médiane, non un formant. Et c'est la raison de la fausse convergence « flûte–hautbois
-Δ = 0 Hz », les deux instruments ayant par coïncidence leur médiane de tessiture dans le
-même bin de FFT.
+Deux candidats sont retenus (`retenu-cr`) dans SOL :
 
-## Formants
-
-| Zone | Résidu | Largeur −3 dB | Notes distinctes | Verdict |
-|---|---|---|---|---|
-| **3 320 Hz** | +5,0 dB | 1 759–4 974 Hz | 12 | **retenu** |
-| 2 216 Hz | +7,4 dB | 1 863–3 517 Hz | 7 | fragile |
-
-## Tests de rejet
-
-| Zone | k = 2–3 | k = 4–7 | k = 8–15 | k ≥ 16 | Robustesse |
+| Zone | Note | Résidu | Notes distinctes | Étendue du résidu | Statut |
 |---|---|---|---|---|---|
-| 3 320 Hz | +8,9 | +5,0 | +3,4 | — | oui |
-| 2 216 Hz | +8,2 | +5,4 | +4,2 (4 notes) | — | oui |
+| 2 216 Hz | Do♯7 | +7,4 dB | 7 | 1 863–3 517 Hz | observé |
+| 3 320 Hz | Sol♯7 | +5,0 dB | 12 | 1 759–4 974 Hz | observé |
 
-Le pic à 2 216 Hz n'est classé fragile que pour une raison de couverture : son groupe
-k = 8–15 n'est alimenté que par 4 notes distinctes, sous le seuil de 5. Il passe le test de
-robustesse et présente le résidu le plus fort de l'instrument (+7,4 dB). **Il doit être
-considéré comme probable, non comme infirmé** — c'est un manque de notes graves, non une
-contradiction. Il correspond au ~1 700 Hz de Backus, seule valeur de la littérature qui
-visait une zone haute pour la flûte.
+Aucun des deux n'est retrouvé ailleurs : ZSamples et VO ne retiennent **aucun** formant pour
+la flûte (Xsamples et VN n'en ont pas). Ils restent donc « observés dans un seul corpus ».
 
-## Descripteurs globaux
+Ce sont des structures **très larges**. Les étendues de résidu donnent Q ≈ 1,3 et ≈ 1,0, et
+la première zone est entièrement contenue dans la seconde. L'enveloppe vraie n'y fournit aucun
+Q mesurable. Le terme juste est donc **zones de renforcement spectral** et non résonances.
+Deux maxima locaux sont détectés, mais rien n'établit deux mécanismes physiques distincts.
 
-| Descripteur | Valeur | Lecture |
-|---|---|---|
-| Pente spectrale médiane | −18,3 dB/octave (σ 2,5) | décroissance raide, typique du tuyau ouvert |
-| Harmoniques par note | 14 [4–44] | suffisant pour l'agrégation |
-| Balance impair − pair | −4,2 dB | tuyau ouvert |
-| Enveloppe vraie (méthode 6) | 867 Hz, σ **600** | σ énorme : confirme le comportement suiveur |
+### Descripteurs globaux
 
-L'écart-type de 600 Hz sur l'enveloppe vraie est à lire comme un résultat positif : il
-quantifie l'absence de formant fixe. À comparer au basson, σ = 87 Hz.
+| Descripteur | Valeur |
+|---|---|
+| Pente spectrale médiane | −18,3 dB/octave (σ 2,5) |
+| Harmoniques par note | 14 [4–44] |
+| Balance impair − pair | −4,2 dB |
+| Enveloppe vraie (méthode 6) | 867 Hz, σ 600 Hz |
+| ρ hauteur (SOL · ZSamples · VO) | 0,91 · 0,88 · 0,91 |
 
-## Comparaison avec la littérature
+### Registres
 
-| Source | Valeur annoncée | Notre mesure | Lecture |
-|---|---|---|---|
-| Meyer (2009) | « PAS DE FORMANTS FIXES », o/u variable | ρ = 0,91 | **confirmé quantitativement** |
-| Giesler (1985) | « pas de formants fixes » | ρ = 0,91 | **confirmé** |
-| Backus (1969) | ~1 700 Hz | 2 216 Hz (fragile) | proche |
-| Ancien pipeline `specenv` | F1 = 743 Hz | — | hauteur médiane de tessiture |
-| Ancien Fp | 1 535 Hz | — | artefact de fenêtre |
-
-Le document antérieur attribuait à la flûte deux voyelles, /å/ par le F1 et /e/ par le Fp,
-alors que son propre tableau des sources indiquait « pas de formants fixes » pour Meyer et
-Giesler. Cette contradiction interne est levée : les sources avaient raison.
-
-## Registres
-
-`Data/registres.md` : grave B3–A4 · médium A4–A5 · aigu A5–A6 · suraigu au-dessus.
-
-Mesure par registre : **non encore effectuée** avec la nouvelle méthode. Elle est ici
-particulièrement souhaitable, le comportement de la flûte changeant beaucoup avec le
-registre et le souffle.
-
-Note sur l'ancienne analyse par registre : elle donnait F1 = 560 Hz pour le suraigu
-(A#6–D7, soit 1 865–2 349 Hz), c'est-à-dire **sous la fondamentale**. Ce pic à −25,8 dB
-était du souffle, alors que le pic à 1 507 Hz atteignait −15,3 dB. Les tableaux par registre
-classaient donc les pics par fréquence croissante, et non par proéminence comme la
-méthodologie l'annonçait — ce que confirme la lecture de `find_formant_peaks` dans
-`Scripts/extract_formants_all_techniques_v3_stats.py`, documenté « triés par fréquence ».
+`Data/registres.md` : grave B3–A4 · médium A4–A5 · aigu A5–A6 · suraigu au-dessus. Les
+formants n'ont pas été mesurés registre par registre. Les effets de nuance et de registre sur
+la localisation figurent dans le bloc ci-dessous.
 
 <!-- DEBUT-TRAVAUX-27-10 -->
-## Ce que les travaux des 27 et 28/10/2026 disent de cet instrument
+## Lignes de preuve complémentaires (générées depuis les travaux des 27–28/10/2026)
 
 ### Corroboration par le LPC, note par note
 
@@ -141,8 +102,8 @@ Rang du formant dans son propre spectre : 50 % signifie que les deux méthodes n
 
 | Formant | Statut | Rang |
 |---|---|---|
-| 2216 Hz | 1 corpus | 26,1 % |
-| 3320 Hz | 1 corpus | 82,6 % |
+| 2216 Hz | observé | 26,1 % |
+| 3320 Hz | observé | 82,6 % |
 
 ### Effet de la nuance sur la localisation
 
@@ -158,13 +119,13 @@ Part de pics **non localisables** — l'enveloppe n'y redescend pas de 3 dB des 
 
 ### La carte vocalique corrobore-t-elle les formants ?
 
-**Non.** F2 0,0 % contre 9,3 % au témoin — soit le hasard, ou moins. Les deux méthodes ne mesurent pas la même région du spectre : F1 se situe en médiane à 15,5 demi-tons du formant établi le plus proche, parce que la méthode 8 ne mesure rien sous 3,2 à 5,7 fois f0_min.
+**Non.** F2 0,0 % contre 9,3 % au témoin — soit le hasard, ou moins. Les deux méthodes ne mesurent pas la même région du spectre : F1 se situe en médiane à 15,5 demi-tons du formant retenu le plus proche, parce que la méthode 8 ne mesure rien sous 3,2 à 5,7 fois f0_min.
 
 Témoin : les propres formants de l'instrument transposés de ±2 à ±6 demi-tons, ce qui conserve leur nombre et leur espacement. Voir `../_COINCIDENCES-F2.md`.
 
 ### Dans la table des mélanges
 
-19 paires calculées. **Fusion moyenne : 13 %.** Voir `../_MELANGES.md`.
+19 paires calculées. **Indice acoustique de fusion moyen (méthode 12) : 13 %.** Indices calculés, sans validation par l'écoute. Voir `../_MELANGES.md`.
 
 | Couleur nouvelle avec | | Se fond avec | |
 |---|---|---|---|
@@ -174,53 +135,47 @@ Témoin : les propres formants de l'instrument transposés de ±2 à ±6 demi-to
 
 <!-- FIN-TRAVAUX-27-10 -->
 
-## Observations pour l'orchestration
+## Interprétation acoustique
 
-Trois doublures classiques que l'ancienne matrice ne pouvait pas voir, et pourquoi.
+Le spectre de la flûte **suit la hauteur** : ρ ≈ 0,9 dans trois corpus, et un pic d'enveloppe
+vraie qui se déplace de σ = 600 Hz sur la tessiture (contre 87 Hz au basson). C'est
+compatible avec Meyer (2009) et Giesler (1985), qui ne lui attribuent pas de formant fixe.
+Les deux zones de SOL peuvent refléter une propriété de cet enregistrement aussi bien que de
+l'instrument : le protocole ne permet pas de trancher tant qu'aucun autre corpus ne les
+retrouve.
 
-**Flûte–clarinette à l'octave, flûte au-dessus.** La fondamentale de la flûte tombe sur
-l'harmonique 2 de la clarinette — justement le partiel pair affaibli par le tuyau
-cylindrique fermé. La flûte **comble le spectre lacunaire** de la clarinette. C'est une
-complémentarité parfaite, invisible dans une comparaison F1 contre F1. La balance
-impair − pair mesurée ici, −4,2 dB pour la flûte contre +0,7 dB pour la clarinette en Sib,
-donne la base quantitative de ce raisonnement.
+Backus (1969) situe une région vers 1 700 Hz. La zone de 2 216 Hz en est à **+4,6 demi-tons**,
+bien au-delà de la tolérance d'un demi-ton du protocole. Elle ne peut donc pas être présentée
+comme sa confirmation.
 
-**Flûte–clarinette à l'unisson.** Deux instruments à pic suiveur jouant la même note ont,
-par construction, le même « F1 ». La convergence est triviale dans le cas réel et absente
-de l'ancienne matrice, qui comparait des médianes globales.
+L'ancien « F1 » de 743 Hz était la hauteur médiane de la tessiture (761 Hz, rapport 0,98), et
+la convergence « flûte–hautbois Δ = 0 Hz » une coïncidence de deux médianes dans le même bin.
+Ce diagnostic reste valable.
 
-**Flûte deux octaves au-dessus du basson** (doublure préférée de Mozart). Pour un basson
-entre D3 et D4, la flûte joue entre 587 et 1 175 Hz : sa fondamentale tombe exactement
-entre les deux premiers formants mesurés du basson (554 et 1 108 Hz) et sur l'harmonique 4
-de celui-ci. C'est une convergence de type **fondamentale suiveuse × formant fixe**,
-probablement la plus élégante de l'orchestre, et aucune matrice F1 × F1 ne peut la détecter.
-À valider par la méthode 12.
+## Hypothèse d'orchestration
 
-## Graphiques
+Hypothèses testables, non validées par l'écoute :
 
-Aucun à ce stade. Figures prévues dans `../Versions-html-and-docx/media/` :
+- **Flûte au-dessus de la clarinette, à l'octave.** La fondamentale de la flûte tombe sur
+  l'harmonique 2 de la clarinette, partiel affaibli par le tuyau cylindrique fermé (balance
+  impair − pair : −4,2 dB pour la flûte, +0,7 dB pour la clarinette en Si♭). La flûte
+  **pourrait** combler ce creux du spectre de la clarinette.
+- **Flûte deux octaves au-dessus du basson.** Pour un basson entre Ré3 et Do♯4, la
+  fondamentale de la flûte (587–1 109 Hz) se place entre 554 Hz (observé) et 1 108 Hz
+  (répliqué) du basson, sur son harmonique 4. Au-dessus de Do♯4 au basson, elle dépasse
+  1 108 Hz. L'hypothèse ne vaut donc que pour le bas de cette tessiture.
+- **Flûte et clarinette à l'unisson.** Deux spectres suiveurs à la même note ont par
+  construction des maxima voisins. Ce rapprochement est trivial et ne relève pas d'une
+  convergence formantique.
 
-| Fichier prévu | Contenu |
-|---|---|
-| `flute_composite.png` | enveloppe composite avec les deux zones et leur couverture |
-| `flute_te_sigma.png` | dispersion du pic d'enveloppe vraie contre f0 — illustration du comportement suiveur |
-| `flute_clarinette_peigne.png` | superposition des peignes harmoniques flûte/clarinette à l'octave |
-
-## Révision du 23/10/2026 — critère assoupli
-
-La zone à **2 216 Hz** passe de *fragile* à **retenu-cr**. Elle était fragile pour une raison
-de couverture seulement, ce que le fichier signalait déjà. Le bootstrap par note le confirme :
-+7,4 dB [IC +6,3] en dessous du rang 6 et +5,4 dB [IC +4,0] au-dessus, sur 46 et 21 points.
-
-C'est la zone que Backus situait vers 1 700 Hz, seule valeur de la littérature visant une
-région haute pour la flûte. Elle est donc désormais établie, et c'est le formant le plus fort
-de l'instrument (+7,4 dB).
+Les indices de la méthode 12 (bloc ci-dessus) sont des **indices acoustiques de fusion**, pas
+des mesures perceptives.
 
 ## Journal
 
-- **2026-10-23** — Démonstration que le F1 = 743 Hz publié était la médiane de tessiture
-  (rapport F1 / milieu géométrique = 0,98), et que la convergence flûte–hautbois Δ = 0 Hz
-  était une coïncidence de deux médianes dans le même bin.
-- **2026-10-23** — Zones de renforcement mesurées à 2 216 et 3 320 Hz, aucune ne
-  correspondant aux valeurs antérieures.
-- **2026-10-23 (soir)** — Critère assoupli appliqué (voir `00-METHODE.md`).
+- **2026-10-23** — Le F1 = 743 Hz publié était la médiane de tessiture ; la convergence
+  flûte–hautbois était une coïncidence de bin. Zones mesurées à 2 216 et 3 320 Hz.
+- **2026-10-23 (soir)** — Critère assoupli : 2 216 Hz passe en `retenu-cr`.
+- **2026-12-02** — Fiche réécrite selon `PROTOCOLE.md` v1.2. Les deux zones sont
+  « observées » (SOL seul ; ZSamples et VO n'en retiennent aucune). Le rapprochement avec
+  Backus est retiré (+4,6 demi-tons). Version antérieure : commit `14d82d7`.

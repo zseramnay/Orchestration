@@ -4,6 +4,12 @@ titre: Réplication entre corpus indépendants — SOL2020 / Yan_Adds contre ZSa
 date: 2026-10-24
 ---
 
+
+<!-- AVERTISSEMENT-JOURNAL -->
+> **Journal antérieur au protocole v1.2 ; statuts à jour dans la fiche.**
+> Les mots « établi », « unisson », « acquis » et les comptes de formants ci-dessous datent d'avant les tests contre le hasard et la marge de détection : voir `PROTOCOLE.md`, `_PERMUTATION-5-CORPUS.md`, `_ROUTE-B-NUL.md`, `_MARGE-DETECTION.md`.
+<!-- /AVERTISSEMENT-JOURNAL -->
+
 # Réplication entre deux corpus indépendants
 
 Ce fichier est le plus important du dossier. Il dit **ce qui est établi et ce qui ne l'est

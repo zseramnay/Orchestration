@@ -39,9 +39,11 @@ version_mesure: 2026-10-23-wav-v1
 
 # Contrebasson
 
-> ## Statut des formants — protocole v1.0 (PROTOCOLE.md § 5)
+> ## Statut des formants — protocole v1.2 (PROTOCOLE.md § 5)
 >
 > Cinq corpus confrontés. Provenance de ce corpus : **VSL / ConTimbre / perso (Yan_Adds)**.
+>
+> **Sensibilité** (PROTOCOLE.md § 6.3) : la méthode 8 n'explore ici que 207–5583 Hz (57 demi-tons). Un renforcement de 1/3 d'octave y est retenu dans 38 % des positions à 6 dB et 88 % à 12 dB : un formant réel peut donc échapper à un corpus et pas à un autre.
 >
 > | Formant | Statut | Corpus au même point de grille | Test contre le hasard |
 > |---|---|---|---|
@@ -53,113 +55,52 @@ version_mesure: 2026-10-23-wav-v1
 >
 > `etendue_residu` dans l'en-tête **n'est pas une largeur de bande** : c'est l'étendue du résidu de la méthode 8, souvent une butée de plage. Les largeurs mesurées sont dans `_LARGEURS-DE-BANDE.md`.
 
-## Un comportement qui réplique, des valeurs qui ne répliquent pas
+## Mesure
 
-Observation du 26/10/2026, et elle est singulière.
+### Méthode et domaine
 
-Le contrebasson est **l'instrument dont le ρ est le plus stable de tout le corpus après le tuba
-contrebasse** : 0,42 dans SOL, 0,31 dans ZSamples, 0,43 dans Xsamples, 0,42 dans VN. Étendue
-de 0,12. Quatre corpus indépendants s'accordent pour en faire un instrument de **classe A**, à
-résonance fixe dominante.
+Méthode 8, selon `PROTOCOLE.md`, sur 110 échantillons `non-vibrato`. La base n'en contient
+aucun `ordinario`. Avec un f0 de 29 à 233 Hz, chaque note offre jusqu'à 90 harmoniques dans
+la plage analysée (minimum 47). La méthode explore **207–5 583 Hz** (57 demi-tons). Un
+renforcement de 1/3 d'octave y est retenu dans 38 % des positions à 6 dB et 88 % à 12 dB
+(`_MARGE-DETECTION.md`).
 
-Et pourtant **aucune de ses trois valeurs ne se réplique** : SOL donne 329 · 698 · 1 174 Hz,
-ZSamples 783 · 1 863, Xsamples 739 · 987 · 1 660. Seule la zone 698–739 Hz est commune à SOL et
-Xsamples, à un demi-ton, sans couple strict.
+### Formants
 
-> Son *comportement* réplique, ses *fréquences* non. L'accord parfait que VN semblait apporter
-> — 329 · 698 · 1 174 Hz, identiques à SOL — était un **doublon VSL** : mêmes fichiers,
-> corrélation 1,00000. Voir `_CORPUS-CROISES.md`.
-
-Deux lectures possibles, et nous ne pouvons pas trancher : ou bien ces instruments ont
-réellement des résonances fortes mais situées différemment d'un exemplaire à l'autre — ce qui
-serait cohérent avec la variabilité des perces de contrebasson — ou bien la méthode trouve des
-pics stables mais mal localisés sur un spectre à 90 harmoniques.
-
-Un corpus **ni VSL ni ZSamples** trancherait. C'est, avec le tuba contrebasse, la demande la
-plus utile si un enregistrement se présente.
-
-## Méthode retenue, et pourquoi
-
-> **Méthode 8 — trois formants retenus. Le cas le plus favorable de tout le corpus.**
-> Voir `00-METHODE.md`.
-
-Le contrebasson est l'instrument idéal pour l'enveloppe composite, et pour une raison
-arithmétique simple : avec un f0 de 29 à 233 Hz, chaque note offre **90 harmoniques** dans
-la plage analysée — le plafond de la mesure, atteint pour la médiane comme pour le maximum,
-avec un minimum de 47. La réponse du tuyau est donc échantillonnée de façon dense et
-continue par chaque note individuelle, et l'agrégation des 110 notes la confirme.
-
-C'est aussi le seul instrument du corpus dont toute la tessiture tombe **sous** la limite de
-validité du lissage Orchidea (276 Hz) — à l'exact opposé du piccolo. Les anciennes mesures
-le concernant étaient donc, en principe, les moins mauvaises du corpus.
-
-Réserve à signaler : la base ne contient **aucun échantillon `ordinario`**. L'analyse porte
-sur la technique `non-vibrato`, seule disponible. Cela n'invalide pas la mesure formantique,
-le vibrato n'affectant pas les résonances de corps, mais il faut le mentionner.
-
-## Formants
-
-| Zone | Résidu | Largeur −3 dB | Notes distinctes | Verdict |
-|---|---|---|---|---|
-| **329 Hz** | +4,6 dB | 277–370 Hz | 8 | **retenu** |
-| **698 Hz** | +5,9 dB | 587–783 Hz | 22 | **retenu** |
-| **1 174 Hz** | +4,2 dB | 1 046–1 479 Hz | 30 | **retenu** |
-
-## Tests de rejet
-
-| Zone | k = 2–3 | k = 4–7 | k = 8–15 | k ≥ 16 | Robustesse |
+| Zone | Note | Résidu | Notes distinctes | Étendue du résidu | Statut |
 |---|---|---|---|---|---|
-| 329 Hz | +2,9 | +5,4 | +7,3 | — | oui |
-| 698 Hz | — | **+12,9** | +10,0 | +8,2 | oui |
-| 1 174 Hz | — | +6,6 | +5,1 | +4,5 | oui |
-| 4 432 Hz | — | — | — | +2,0 | non |
+| 329 Hz | Mi4 | +4,6 dB | 8 | 277–370 Hz | observé |
+| 698 Hz | Fa5 | +5,9 dB | 22 | 587–783 Hz | observé |
+| 1 174 Hz | Ré6 | +4,2 dB | 30 | 1 046–1 479 Hz | observé |
 
-Le formant à **698 Hz est le plus robuste de tout le corpus des bois** : résidu supérieur à
-+8 dB sur trois groupes de rang consécutifs, atteignant +12,9 dB aux rangs 4–7, avec une
-bande à −3 dB étroite (587–783 Hz, soit un peu plus de 4 demi-tons). C'est le cas d'école
-d'une résonance fixe bien définie.
+Les trois formants passent les deux tests de rejet dans SOL. Le 698 Hz est le plus marqué
+des bois : plus de +8 dB sur trois groupes de rang consécutifs, et +12,9 dB aux rangs 4–7.
 
-Le rejet de 4 432 Hz est net : un seul groupe de rang alimenté, et par les harmoniques très
-élevés uniquement.
+Réplication : **aucune**. VN donne exactement les mêmes valeurs, mais VN et la source SOL de
+l'instrument (Yan_Adds) sont **les mêmes enregistrements VSL** (corrélation 1,00000). La paire
+est écartée. ZSamples retient 783 et 1 863 Hz, Xsamples 739, 987 et 1 660 Hz. Seule la région
+698–739 Hz est partagée par SOL et Xsamples, à un demi-ton, sans couple strict.
 
-## Descripteurs globaux
+### Descripteurs globaux
 
-| Descripteur | Valeur | Lecture |
-|---|---|---|
-| Pente spectrale médiane | −14,0 dB/octave (σ 2,2) | régulière |
-| **Harmoniques par note** | **90 [47–90]** | plafond de mesure — cas optimal |
-| Balance impair − pair | −1,8 dB | tuyau conique, équilibre proche |
-| Enveloppe vraie (méthode 6) | 301 Hz, σ 101 | ordres adaptatifs de 66 à 529 |
+| Descripteur | Valeur |
+|---|---|
+| Pente spectrale médiane | −14,0 dB/octave (σ 2,2) |
+| Harmoniques par note | 90 [47–90] |
+| Balance impair − pair | −1,8 dB |
+| Enveloppe vraie (méthode 6) | 301 Hz, σ 101 Hz |
+| ρ hauteur (SOL · ZSamples · Xsamples · VN) | 0,42 · 0,31 · 0,43 · 0,42 |
 
-## Comparaison avec la littérature
+### Registres
 
-| Source | Valeur annoncée | Notre mesure | Accord |
-|---|---|---|---|
-| Yan_Adds (ancien) | F1 = 226 ± 98 Hz, /u/ | 329 Hz | proche, mais rapport F1/tessiture = 2,59 |
-| Ancien Fp | 1 279 Hz | 1 174 Hz | **convergent** |
-| Backus, Giesler, Meyer | aucune donnée | — | instrument non étudié |
-
-Deux remarques.
-
-L'ancien F1 de 226 Hz présentait un rapport de 2,59 à la médiane de tessiture, le plus élevé
-du corpus : c'était donc bien le signe d'une résonance réelle et non d'un effet de hauteur.
-Il était simplement un peu bas, et la mesure actuelle le place à 329 Hz.
-
-L'ancienne étude annonçait un « unisson formantique parfait Δ = 0 Hz » entre contrebasson,
-tuba basse et tuba contrebasse, tous à 226 Hz. Les trois valeurs tombaient dans le même bin
-de FFT (bin 21). Avec le contrebasson maintenant mesuré à 329 Hz, cette coïncidence est à
-reprendre — il faudra mesurer les deux tubas par la même méthode avant de conclure.
-
-## Registres
-
-Non défini dans `Data/registres.md`. À établir.
+Non définis dans `Data/registres.md`.
 
 <!-- DEBUT-TRAVAUX-27-10 -->
-## Ce que les travaux des 27 et 28/10/2026 disent de cet instrument
+## Lignes de preuve complémentaires (générées depuis les travaux des 27–28/10/2026)
 
 ### Dans la table des mélanges
 
-17 paires calculées. **Fusion moyenne : 17 %.** Voir `../_MELANGES.md`.
+17 paires calculées. **Indice acoustique de fusion moyen (méthode 12) : 17 %.** Indices calculés, sans validation par l'écoute. Voir `../_MELANGES.md`.
 
 | Couleur nouvelle avec | | Se fond avec | |
 |---|---|---|---|
@@ -169,36 +110,38 @@ Non défini dans `Data/registres.md`. À établir.
 
 <!-- FIN-TRAVAUX-27-10 -->
 
-## Observations pour l'orchestration
+## Interprétation acoustique
 
-À compléter. Éléments acquis :
+**Le comportement se réplique, les fréquences non.** Dans quatre corpus, ρ reste entre 0,31
+et 0,43 : le spectre suit peu la hauteur, ce qui est compatible avec une résonance fixe
+dominante (classe A). Mais aucune des trois valeurs de SOL n'est retrouvée par un corpus
+indépendant. Deux lectures restent ouvertes, et le protocole ne permet pas de trancher :
 
-- **Le formant à 1 174 Hz est commun au basson (1 108 Hz) et au contrebasson.** L'écart est
-  d'un peu plus d'un demi-ton, et les deux passent les deux tests de rejet indépendamment.
-  C'est la parenté de famille la mieux établie de cette reprise, et elle fonde
-  acoustiquement l'homogénéité du pupitre des bassons.
-- Les trois formants mesurés (329, 698, 1 174 Hz) sont approximativement dans un rapport
-  1 : 2 : 3,5. À examiner : s'agit-il de modes d'un même résonateur ?
-- Les doublures annoncées antérieurement avec les tubas et la contrebasse reposaient sur des
-  valeurs dans un même bin et sont toutes à reprendre.
+1. des résonances fortes mais placées différemment d'un instrument à l'autre, ce que la
+   variabilité des perces de contrebasson rendrait plausible ;
+2. des pics stables dans chaque corpus mais mal localisés par la méthode, sur un spectre de
+   90 harmoniques dont la sensibilité de détection reste moyenne.
 
-## Graphiques
+Un enregistrement ni VSL ni ZSamples serait l'expérience la plus utile pour cet instrument.
 
-Aucun à ce stade. Figures prévues dans `../Versions-html-and-docx/media/` :
+Aucune source classique ne traite le contrebasson. Le LPC ne peut pas corroborer une anche
+double.
 
-| Fichier prévu | Contenu |
-|---|---|
-| `contrebasson_composite.png` | enveloppe composite — le cas le plus net, bonne figure pédagogique d'introduction |
-| `contrebasson_rangs.png` | résidu par groupe de rang pour les trois formants |
-| `bassons_communs.png` | superposition basson / contrebasson montrant la zone commune 1 108–1 174 Hz |
+## Hypothèse d'orchestration
 
-La première figure est la meilleure candidate pour illustrer la méthode dans un cours : avec
-90 harmoniques par note et trois formants nets, c'est le cas où la méthode se voit le mieux.
+- **Basson et contrebasson.** Le 1 174 Hz du contrebasson (observé) est à un demi-ton du
+  1 108 Hz répliqué du basson. Ce rapprochement **suggère** une parenté de pupitre. C'est une
+  hypothèse, pas une convergence établie.
+- Les trois valeurs de SOL sont approximativement dans un rapport 1 : 2 : 3,5. Ce n'est
+  qu'une remarque, sans valeur de preuve tant que les valeurs ne sont pas répliquées.
+- L'« unisson formantique parfait » de l'ancienne étude entre le contrebasson et les deux
+  tubas à 226 Hz réunissait trois valeurs tombées dans le même bin de FFT. Il est écarté.
 
 ## Journal
 
-- **2026-10-23** — Trois formants retenus (329, 698, 1 174 Hz). Formant à 698 Hz le plus
-  robuste du corpus des bois.
-- **2026-10-23** — Zone 1 174 Hz commune avec le basson : parenté de famille mesurée.
-- **2026-10-23** — L'« unisson parfait » antérieur avec les tubas à 226 Hz est à reprendre,
-  les trois valeurs tombant dans le même bin de FFT.
+- **2026-10-23** — Trois formants retenus dans SOL (329, 698, 1 174 Hz).
+- **2026-10-25** — L'accord parfait avec VN se révèle être un doublon VSL : paire écartée.
+- **2026-10-26** — Comportement répliqué (ρ stable), fréquences non répliquées.
+- **2026-12-02** — Fiche réécrite selon `PROTOCOLE.md` v1.2 : trois formants observés ; la
+  « parenté de famille la mieux établie » avec le basson devient une hypothèse. Version
+  antérieure : commit `14d82d7`.

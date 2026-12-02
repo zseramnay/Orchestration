@@ -14,142 +14,84 @@
 <figure><img src="../figures/vocalique-petite-flute.png" alt="Carte vocalique : chaque cellule est un registre à une dynamique, placée dans le plan (F1, F2) en Bark contre les voyell" loading="lazy"><figcaption>Carte vocalique : chaque cellule est un registre à une dynamique, placée dans le plan (F1, F2) en Bark contre les voyelles du français (Calliope, voix d&#x27;homme). Marqueur creux : cellule non assignable. Le nom de la voyelle dépend de la référence : en voix de femme, 41 % des cellules en changent et 11 instruments sur 20 changent de voyelle dominante. Le plancher de l&#x27;espace, lui, ne bouge pas. Corpus : SOL, ZSamples, VO.</figcaption></figure>
 <h1>Petite flûte</h1>
 <blockquote>
-<h2>Statut des formants — protocole v1.0 (PROTOCOLE.md § 5)</h2>
+<h2>Statut des formants — protocole v1.2 (PROTOCOLE.md § 5)</h2>
 <p>Cinq corpus confrontés. Provenance de ce corpus : <strong>VSL / ConTimbre / perso (Yan_Adds)</strong>.</p>
-<p>Aucun formant retenu dans ce corpus. Statut : <strong>indéterminé</strong> tant que la marge de détection (PROTOCOLE.md § 6.3) n'est pas mesurée — un résultat négatif n'est publiable comme « non détecté » qu'avec elle.</p>
+<p><strong>Sensibilité</strong> (PROTOCOLE.md § 6.3) : la méthode 8 n'explore ici que 4432–5583 Hz (4 demi-tons). Un renforcement de 1/3 d'octave y est retenu dans 33 % des positions à 6 dB et 33 % à 12 dB : un formant réel peut donc échapper à un corpus et pas à un autre.</p>
+<p>Aucun formant retenu dans ce corpus. Statut de l'instrument : <strong>indéterminé</strong> — couverture insuffisante : domaine exploré 4432–5583 Hz (4 demi-tons), marge non atteinte à 12 dB.</p>
 <p><strong>répliqué</strong> : ≥ 3 corpus de provenances distinctes · <strong>probable</strong> : q ≤ 0,10 dans un test contre le hasard · <strong>observé</strong> : vu, mais non distinguable du hasard (ce n'est pas une réfutation). Voir <code>PROTOCOLE.md</code>, <code>_PERMUTATION-5-CORPUS.md</code>, <code>_ROUTE-B-NUL.md</code>.</p>
 <p><code>etendue_residu</code> dans l'en-tête <strong>n'est pas une largeur de bande</strong> : c'est l'étendue du résidu de la méthode 8, souvent une butée de plage. Les largeurs mesurées sont dans <code>_LARGEURS-DE-BANDE.md</code>.</p>
 </blockquote>
-<h2>La notion de formant n'a pas de sens pour cet instrument</h2>
-<blockquote>
-<p><strong>Méthode 8 appliquée — aucun formant retenu. Seuls les descripteurs de classe B
-sont valides.</strong> Voir <code>00-METHODE.md</code>.</p>
-</blockquote>
-<p>Ce n'est pas un échec de mesure, c'est un résultat. Quatre raisons concordantes.</p>
-<p><strong>1. Toute la tessiture est hors du domaine de validité des méthodes à ordre fixe.</strong>
-Le f0 va de 587 à 4 186 Hz. Le lissage Orchidea à l'ordre 160 n'est valide qu'en dessous
-de 276 Hz. La petite flûte est donc le seul instrument de l'orchestre dont <strong>aucune</strong> note
-ne tombe dans le domaine de validité des <code>specenv</code>. C'est la cause directe de l'anomalie
-constatée dans l'ancienne étude, où le piccolo ne convergeait avec rien : son « F1 » de
-1 109 Hz était simplement la hauteur médiane de sa tessiture.</p>
-<p><strong>2. Le spectre suit intégralement la hauteur.</strong> ρ = <strong>0,96</strong>, la valeur la plus élevée de
-tout le corpus des bois. Le pic de l'enveloppe vraie est une fonction de la note jouée,
-pas une propriété de l'instrument. Son écart-type, σ = 1 157 Hz, le dit assez.</p>
-<p><strong>3. Une note isolée ne porte presque aucune information d'enveloppe.</strong> Médiane de
-<strong>7 harmoniques par note</strong>, et <strong>2 seulement</strong> dans l'extrême aigu. Au-dessus de 3 500 Hz,
-l'ordre cepstral adaptatif descend à 3 : l'enveloppe se réduit à une pente. Aucune méthode,
-LPC, cepstre ou centroïde, ne peut extraire un formant de deux points de mesure.</p>
-<p><strong>4. La zone d'énergie est une coupure, non une résonance.</strong> L'agrégation fait bien
-apparaître un maximum large entre 2 800 et 4 700 Hz, cohérent avec Backus (~3 400 Hz) et
-en franche contradiction avec l'ancien pipeline (1 109 Hz). Mais ce maximum est trop large
-pour survivre au redressement local, et le seul candidat détecté est rejeté. Il s'agit de
-la coupure de rayonnement du tuyau, pas d'un formant.</p>
-<h2>Candidat rejeté</h2>
+<h2>Mesure</h2>
+<h3>Méthode et domaine</h3>
+<p>Méthode 8, selon <code>PROTOCOLE.md</code>. C'est l'instrument pour lequel la méthode voit le moins. Elle
+n'explore que <strong>4 432–5 583 Hz</strong> dans SOL (4 demi-tons), et <strong>aucune bande</strong> dans ZSamples ni
+dans VO. En dessous, chaque note porte trop peu d'harmoniques : 7 en médiane, 2 dans
+l'extrême aigu. Le redressement local exige trois harmoniques d'une même note dans sa
+fenêtre. Au-dessus de 6 kHz, la recherche de candidats s'arrête.</p>
+<p>Même dans sa fenêtre étroite, la sensibilité est faible. Un renforcement de 1/3 d'octave n'est
+retenu que dans 1 position sur 3, à 6 dB comme à 12 dB (<code>_MARGE-DETECTION.md</code>).</p>
+<h3>Candidat</h3>
 <table>
 <thead>
 <tr>
 <th>Zone</th>
+<th>Note</th>
 <th>Résidu</th>
-<th>k = 2–3</th>
-<th>k = 4–7</th>
-<th>k = 8–15</th>
-<th>Robustesse</th>
+<th>Test de rang</th>
+<th>Test de fenêtre</th>
 <th>Verdict</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>4 432 Hz</td>
+<td>Do♯8</td>
 <td>+6,6 dB</td>
-<td>+7,2</td>
-<td>+6,9</td>
-<td>—</td>
-<td><strong>non</strong></td>
-<td><strong>rejeté</strong></td>
+<td>passé (+6,1 et +7,1 dB, bornes basses &gt; 0)</td>
+<td><strong>échoue</strong></td>
+<td><code>fragile-cr</code></td>
 </tr>
 </tbody>
 </table>
-<p>Le test d'indépendance au rang est pourtant passé sur deux groupes. C'est la robustesse de
-fenêtre qui échoue : à ±1/2 octave, plus aucun pic n'est détecté. Le signal est donc
-réellement présent mais large, confirmant une coupure plutôt qu'une résonance.</p>
-<h2>Descripteurs valides</h2>
+<p>Le test de rang est positif des deux côtés du rang médian. C'est la robustesse de fenêtre qui
+échoue : à ±1/2 octave, le pic disparaît. Le signal est présent, mais large.</p>
+<h3>Descripteurs globaux</h3>
 <table>
 <thead>
 <tr>
 <th>Descripteur</th>
 <th>Valeur</th>
-<th>Lecture</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>Pente spectrale médiane</strong></td>
-<td><strong>−21,2 dB/octave</strong> (σ 2,5)</td>
-<td>la plus raide de tous les bois</td>
+<td>Pente spectrale médiane</td>
+<td>−21,2 dB/octave (σ 2,5), la plus raide des bois</td>
 </tr>
 <tr>
 <td>Harmoniques par note</td>
 <td>7 [2–18]</td>
-<td>spectre très pauvre</td>
 </tr>
 <tr>
 <td>Balance impair − pair</td>
 <td>−7,0 dB</td>
-<td>tuyau ouvert, harmoniques pairs dominants</td>
 </tr>
 <tr>
-<td>Zone d'énergie dominante</td>
-<td>2 800–4 700 Hz</td>
-<td>indicative, non validée comme formant</td>
+<td>Enveloppe vraie (méthode 6)</td>
+<td>1 685 Hz, σ 1 157 Hz</td>
+</tr>
+<tr>
+<td>ρ hauteur (SOL · ZSamples · VO)</td>
+<td>0,96 · 0,96 · 0,87</td>
 </tr>
 </tbody>
 </table>
-<p>La pente de −21,2 dB/octave est le descripteur juste pour cet instrument : elle quantifie
-le fait que l'énergie est concentrée sur la fondamentale et les deux ou trois premiers
-harmoniques, ce qui explique à la fois la pureté du son et sa capacité à percer l'orchestre
-sans masquer les timbres voisins.</p>
-<h2>Comparaison avec la littérature</h2>
-<table>
-<thead>
-<tr>
-<th>Source</th>
-<th>Valeur annoncée</th>
-<th>Notre mesure</th>
-<th>Lecture</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Backus (1969)</td>
-<td>~3 400 Hz</td>
-<td>zone 2 800–4 700 Hz</td>
-<td><strong>cohérent</strong></td>
-</tr>
-<tr>
-<td>Ancien pipeline <code>specenv</code></td>
-<td>F1 = 1 109 Hz</td>
-<td>—</td>
-<td>artefact de tessiture</td>
-</tr>
-<tr>
-<td>Ancien Fp</td>
-<td>1 320 Hz</td>
-<td>—</td>
-<td>artefact de fenêtre</td>
-</tr>
-</tbody>
-</table>
-<p>À noter : le document antérieur annonçait une plage analysée de 100–3 000 Hz, incompatible
-avec un instrument dont les fondamentales montent à 4 186 Hz. Une partie du registre aigu
-était hors champ. La plage actuelle va à 11 015 Hz.</p>
-<p>Autre incohérence relevée dans l'ancien document : le texte affirmait « Fp non calculé dans
-le corpus actuel » tout en affichant « Fp = 1 320 Hz ».</p>
-<h2>Registres</h2>
-<p>Non défini dans <code>Data/registres.md</code>. À établir.</p>
+<h3>Registres</h3>
+<p>Non définis dans <code>Data/registres.md</code>.</p>
 <!-- DEBUT-TRAVAUX-27-10 -->
-<h2>Ce que les travaux des 27 et 28/10/2026 disent de cet instrument</h2>
+<h2>Lignes de preuve complémentaires (générées depuis les travaux des 27–28/10/2026)</h2>
 <h3>Dans la table des mélanges</h3>
-<p>12 paires calculées. <strong>Fusion moyenne : 4 %.</strong> Voir <code>../_MELANGES.md</code>.</p>
+<p>12 paires calculées. <strong>Indice acoustique de fusion moyen (méthode 12) : 4 %.</strong> Indices calculés, sans validation par l'écoute. Voir <code>../_MELANGES.md</code>.</p>
 <table>
 <thead>
 <tr>
@@ -182,71 +124,42 @@ le corpus actuel » tout en affichant « Fp = 1 320 Hz ».</p>
 </table>
 <!-- FIN-TRAVAUX-27-10 -->
 
-<h2>Observations pour l'orchestration</h2>
-<p>Le répertoire regorge de doublures de piccolo à l'octave, qui ajoutent de la brillance.
-L'ancienne matrice F1 ne pouvait pas les voir, et il faut comprendre pourquoi : elle ne
-modélisait que la <strong>fusion par proximité de résonances</strong>, alors que le piccolo opère par un
-mécanisme différent.</p>
-<p>Hypothèse à valider par la méthode 12 : la fondamentale du piccolo coïncide avec
-l'harmonique 2 de l'instrument doublé. La fusion est assurée par la coïncidence harmonique,
-et l'effet est un <strong>déplacement du centroïde du mélange vers l'aigu</strong> — c'est exactement ce
-qu'on nomme brillance. C'est un mécanisme d'<strong>extension spectrale</strong>, non de convergence.
-La pente très raide mesurée ici le rend d'ailleurs plausible : le piccolo apporte peu
-d'énergie en dehors de ses premiers partiels, donc il colore sans encombrer.</p>
-<p>Cette distinction entre fusion et renforcement/brillance correspond à celle de Koechlin
-entre homogénéité et éclat.</p>
-<h2>Graphiques</h2>
-<p>Aucun à ce stade. Figures prévues dans <code>../Versions-html-and-docx/media/</code> :</p>
-<table>
-<thead>
-<tr>
-<th>Fichier prévu</th>
-<th>Contenu</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>piccolo_composite.png</code></td>
-<td>enveloppe composite, montrant le maximum large 2,8–4,7 kHz</td>
-</tr>
-<tr>
-<td><code>piccolo_te_ordres.png</code></td>
-<td>ordre cepstral adaptatif en fonction de f0 — démonstration de la limite</td>
-</tr>
-<tr>
-<td><code>piccolo_nharm.png</code></td>
-<td>nombre d'harmoniques disponibles par note sur la tessiture</td>
-</tr>
-</tbody>
-</table>
-<p>La deuxième figure est pédagogiquement la plus utile : elle montre d'un coup d'œil pourquoi
-la question formantique est mal posée pour cet instrument.</p>
-<h2>Révision du 23/10/2026 — critère assoupli</h2>
-<p>Avec le critère assoupli (voir <code>00-METHODE.md</code>), la zone à <strong>4 432 Hz</strong> passe de <em>rejetée</em> à
-<strong>fragile-cr</strong>. Le test d'indépendance au rang est franchement positif des deux côtés du rang
-médian : +6,1 dB [IC +4,6] en dessous du rang 5, +7,1 dB [IC +6,4] au-dessus, sur 38 et
-21 points. C'est le test de robustesse de fenêtre qui échoue toujours.</p>
-<p>La lecture devient donc plus précise qu'un simple rejet : <strong>il existe bien, autour de
-4,4 kHz, une région de renforcement indépendante de la hauteur</strong>, mais elle est trop large
-pour être une résonance étroite. Cela confirme l'interprétation en coupure de rayonnement et
-rejoint Backus (~3 400 Hz). La pertinence formantique passe de « non pertinente » à
-« partielle » : l'instrument n'a pas de formant au sens strict, mais la région existe et est
-mesurable.</p>
+<h2>Interprétation acoustique</h2>
+<p><strong>Statut de l'instrument : indéterminé.</strong> L'absence de formant retenu ne peut pas être lue
+comme une absence de formant. Dans deux corpus sur trois, la méthode ne regarde nulle part.
+Dans le troisième, elle couvre 4 demi-tons avec une sensibilité d'une position sur trois.
+Jusqu'au 02/12/2026, ce résultat était présenté comme « négatif répliqué, l'un des acquis les
+plus sûrs ». Il ne l'est pas.</p>
+<p>Ce qui est mesuré est compatible avec un spectre qui suit entièrement la hauteur : ρ = 0,96
+dans deux corpus, σ = 1 157 Hz sur le pic d'enveloppe vraie. Le renforcement large vers
+4,4 kHz est <strong>compatible</strong> avec une coupure de rayonnement, mais son mécanisme n'est pas
+identifié. La coupure de Benade n'est pas mesurable sur cet instrument (<code>_COUPURE-BENADE.md</code> :
+le coude suit la note). Backus (1969) situe une région vers 3 400 Hz. Elle tombe sous le
+domaine exploré par la méthode et ne peut donc être ni confirmée ni infirmée ici.</p>
+<p>Le descripteur qui tient est la <strong>pente spectrale</strong> : −21,2 dB/octave, avec l'énergie
+concentrée sur la fondamentale et les deux ou trois premiers harmoniques.</p>
+<h2>Hypothèse d'orchestration</h2>
+<ul>
+<li><strong>Doublure à l'octave supérieure, par extension spectrale.</strong> La fondamentale du piccolo
+  coïncide avec l'harmonique 2 de l'instrument doublé. L'effet attendu est un déplacement
+  du centre de gravité spectral vers l'aigu, autrement dit de la brillance, plutôt qu'une
+  convergence de formants. La pente raide rend plausible qu'il colore sans encombrer. C'est
+  une hypothèse à tester à l'écoute ; elle rejoint la distinction de Koechlin entre
+  homogénéité et éclat.</li>
+<li>Les indices acoustiques de fusion de la méthode 12 (tâche C9) sont de 0 % à l'unisson
+  avec la flûte et de 67 % de juxtaposition à l'octave. Ce sont des indices calculés, non des
+  mesures perceptives.</li>
+</ul>
 <h2>Journal</h2>
 <ul>
-<li><strong>2026-10-23</strong> — Point de départ de la reprise : c'est l'absence de convergence du piccolo
-  dans les matrices F1 de l'étude antérieure, acoustiquement absurde au vu du répertoire,
-  qui a déclenché la remise en cause de toute la chaîne de mesure.</li>
-<li><strong>2026-10-23</strong> — Conclusion assumée : pas de formant. Le descripteur à développer est la
-  fréquence de coupure de Benade.</li>
-<li><strong>2026-10-28</strong> — <strong>Cette promesse est retirée (tâche C10).</strong> La coupure n'est pas mesurable
-  sur la petite flûte : <strong>sept harmoniques par note</strong>, et une note la plus grave déjà à 587 Hz,
-  ce qui ne laisse que <strong>quatre notes sur cent onze</strong> sous 600 Hz. Le coude trouvé suit la note
-  (pente 0,79 et 1,08) au lieu de rester fixe : c'est un rang harmonique, pas une coupure. Ce
-  qu'on peut publier à la place : la pente spectrale, et le fait qu'elle <strong>ne fusionne avec
-  presque rien</strong> — 0 % de fusion à l'unisson avec la flûte, 67 % de juxtaposition à l'octave
-  (tâche C9). Voir <code>../_COUPURE-BENADE.md</code>.</li>
-<li><strong>2026-10-23 (soir)</strong> — Critère assoupli appliqué (voir <code>00-METHODE.md</code>).</li>
+<li><strong>2026-10-23</strong> — L'absence de convergence du piccolo dans les anciennes matrices F1 a
+  déclenché la reprise de toute la chaîne : son « F1 » de 1 109 Hz était la hauteur médiane
+  de la tessiture.</li>
+<li><strong>2026-10-23 (soir)</strong> — Critère assoupli : 4 432 Hz passe de rejeté à <code>fragile-cr</code>.</li>
+<li><strong>2026-10-28</strong> — La coupure de Benade n'est pas mesurable (tâche C10).</li>
+<li><strong>2026-12-02</strong> — Marge de détection mesurée (<code>_MARGE-DETECTION.md</code>). Le « résultat négatif
+  répliqué » devient <strong>indéterminé</strong>. Fiche réécrite selon <code>PROTOCOLE.md</code> v1.2. Version
+  antérieure : commit <code>14d82d7</code>.</li>
 </ul>
 <footer>Référence formantique de l'orchestre — Yan Maresz · page produite par <code>construire_site.py</code> depuis les fiches et <code>Resultats-v7/</code>.</footer>
 </body>
