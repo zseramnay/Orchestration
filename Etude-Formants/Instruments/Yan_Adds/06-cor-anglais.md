@@ -18,8 +18,8 @@ pertinence_formant: pertinente
 rho_hauteur: 0.22
 
 formants:
-  - { hz: 2216, statut: "indéterminé", residu_db: 4.36, etendue_residu: [1863, 2635], verdict: retenu, notes: 11 }
-  - { hz: 4183, statut: "1 corpus", residu_db: 3.54, etendue_residu: [3517, 5915], verdict: retenu, notes: 20 }
+  - { hz: 2216, route: "indéterminé", statut: "observé", residu_db: 4.36, etendue_residu: [1863, 2635], verdict: retenu-cr, notes: 11 }
+  - { hz: 4183, route: "1 corpus", statut: "observé", residu_db: 3.54, etendue_residu: [3517, 5915], verdict: retenu-cr, notes: 20 }
 
 question_ouverte: "zone 1100-1200 Hz : +10 dB sur la moitié grave et les dynamiques douces, absente de l'agrégation globale"
 
@@ -36,14 +36,16 @@ version_mesure: 2026-10-23-wav-v1
 
 # Cor anglais
 
-> ## Statut des formants — révision du 26/10/2026
+> ## Statut des formants — protocole v1.0 (PROTOCOLE.md § 5)
 >
-> Confrontation des **cinq corpus**. Provenance de ce corpus : **VSL / ConTimbre / perso (Yan_Adds)**.
+> Cinq corpus confrontés. Provenance de ce corpus : **VSL / ConTimbre / perso (Yan_Adds)**.
 >
-> | Formant | Statut |
-> |---|---|
-> | **2216 Hz** | **indéterminé** — concordance à un demi-ton avec VN mais aucun couple au même point de grille. Environ une concordance sur quatre à ce seuil est fortuite. |
-> | **4183 Hz** | présent dans le seul corpus SOL |
+> | Formant | Statut | Corpus au même point de grille | Test contre le hasard |
+> |---|---|---|---|
+> | **2216 Hz** (Do♯7) | **observé** | SOL seul | route B : q = 0,92 |
+> | **4183 Hz** (Do8) | **observé** | SOL seul | route B : q = 1,00 |
+>
+> **répliqué** : ≥ 3 corpus de provenances distinctes · **probable** : q ≤ 0,10 dans un test contre le hasard · **observé** : vu, mais non distinguable du hasard (ce n'est pas une réfutation). Voir `PROTOCOLE.md`, `_PERMUTATION-5-CORPUS.md`, `_ROUTE-B-NUL.md`.
 >
 > `etendue_residu` dans l'en-tête **n'est pas une largeur de bande** : c'est l'étendue du résidu de la méthode 8, souvent une butée de plage. Les largeurs mesurées sont dans `_LARGEURS-DE-BANDE.md`.
 

@@ -20,10 +20,10 @@ rho_hauteur: 0.40              # Spearman(pic enveloppe vraie, f0) — proche de
 
 # --- formants validés (méthode 8, attaque exclue) ---
 formants:
-  - { hz: 554, statut: "1 corpus",  residu_db: 7.49, etendue_residu: [523, 659],   verdict: retenu, notes: 7 }
-  - { hz: 1108, statut: "route A", residu_db: 4.65, etendue_residu: [987, 1396],  verdict: retenu, notes: 18 }
-  - { hz: 1974, statut: "route A", residu_db: 7.60, etendue_residu: [1759, 2216], verdict: retenu, notes: 26 }
-  - { hz: 3320, residu_db: 2.48, etendue_residu: [415, 5915],  verdict: fragile, notes: 34 }
+  - { hz: 554, route: "1 corpus", statut: "observé",  residu_db: 7.49, etendue_residu: [523, 659],   verdict: retenu-cr, notes: 7 }
+  - { hz: 1108, route: "route A", statut: "répliqué", residu_db: 4.65, etendue_residu: [987, 1396],  verdict: retenu-cr, notes: 18 }
+  - { hz: 1974, route: "route A", statut: "probable", residu_db: 7.60, etendue_residu: [1759, 2216], verdict: retenu-cr, notes: 26 }
+  - { hz: 3320, residu_db: 2.48, etendue_residu: [415, 5915],  verdict: fragile-cr, notes: 34 }
 
 # --- descripteurs globaux ---
 pente_db_octave: -14.7
@@ -39,15 +39,19 @@ version_mesure: 2026-10-23-wav-v1
 
 # Basson
 
-> ## Statut des formants — révision du 26/10/2026
+> ## Statut des formants — protocole v1.0 (PROTOCOLE.md § 5)
 >
-> Confrontation des **cinq corpus**. Provenance de ce corpus : **IRCAM (FullSOL2020)**.
+> Cinq corpus confrontés. Provenance de ce corpus : **IRCAM (FullSOL2020)**.
 >
-> | Formant | Statut |
-> |---|---|
-> | **554 Hz** | présent dans le seul corpus SOL |
-> | **1108 Hz** | **route A** — SOL + Xsamples + ZSamples au même point de grille, 1108 Hz · zone vue par SOL, Xsamples, ZSamples · pic localisé, Q = 4.0 |
-> | **1974 Hz** | **route A** — SOL + ZSamples au même point de grille, 1974 Hz · zone vue par SOL, Xsamples, ZSamples · pic localisé, Q = 7.8 |
+> | Formant | Statut | Corpus au même point de grille | Test contre le hasard |
+> |---|---|---|---|
+> | **554 Hz** (Do♯5) | **observé** | SOL seul | route B : q = 0,74 |
+> | **1108 Hz** (Do♯6) | **répliqué** · pic localisé (Q = 4,0) | SOL + Xsamples + ZSamples | route A : q < 0,001 · route B : q = 0,99 |
+> | **1974 Hz** (Si6) | **probable** · pic localisé (Q = 7,8) | SOL + ZSamples | route A : q < 0,001 · route B : q = 1,00 |
+>
+> Zones vues par d'autres corpus, absentes de SOL : 494 Hz (Si4) — Xsamples + ZSamples, **observé**.
+>
+> **répliqué** : ≥ 3 corpus de provenances distinctes · **probable** : q ≤ 0,10 dans un test contre le hasard · **observé** : vu, mais non distinguable du hasard (ce n'est pas une réfutation). Voir `PROTOCOLE.md`, `_PERMUTATION-5-CORPUS.md`, `_ROUTE-B-NUL.md`.
 >
 > `etendue_residu` dans l'en-tête **n'est pas une largeur de bande** : c'est l'étendue du résidu de la méthode 8, souvent une butée de plage. Les largeurs mesurées sont dans `_LARGEURS-DE-BANDE.md`.
 

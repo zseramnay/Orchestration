@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Route B contre le hasard</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="bandeau"><h1>Route B contre le hasard</h1></div>
+<p class="fil"><a href="../index.html">Sommaire</a> › Synthèses</p>
+<h1>La route B dépasse-t-elle le hasard ?</h1>
+<blockquote>
+<p><strong>À lire avec</strong> <code>_PERMUTATION-5-CORPUS.md</code> (même question pour la route A),
+<code>_REPLICATION.md</code> (définition des deux routes) et <code>_APPARIEMENT-LPC.md</code> (tâche C4).</p>
+</blockquote>
+<h2>La question</h2>
+<p>Selon la route B, un formant SOL est corroboré quand <strong>au moins deux familles de méthodes</strong>,
+sans étape commune avec la méthode 8, placent une valeur à ≤ 1 demi-ton. Chaque famille
+propose plusieurs valeurs par instrument, et la route B retient la meilleure. Il faut donc
+savoir à quelle fréquence le hasard suffit à « tomber juste ».</p>
+<h2>Les familles, telles qu'elles existent dans le dépôt</h2>
+<table>
+<thead>
+<tr>
+<th>Famille</th>
+<th>Valeurs par instrument</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LPC26</td>
+<td>médianes lpc_F1, lpc_F2 (parfois F3)</td>
+<td><code>Analyses_formants-mai26/*.txt</code></td>
+</tr>
+<tr>
+<td>CEP26</td>
+<td>médianes du premier pic cepstral aux ordres 40, 80 et 160</td>
+<td>idem</td>
+</tr>
+<tr>
+<td>M12</td>
+<td>F1 et F2 de chaque cellule « assignable » de la carte vocalique (jusqu'à 12)</td>
+<td><code>Mesures/SOL/carte-vocalique-SOL-2026-10-27.json</code></td>
+</tr>
+<tr>
+<td>LIT</td>
+<td>Backus, Giesler, Meyer… (lignes « Pipeline » exclues)</td>
+<td><code>Analyses_formants-mai26/*.txt</code></td>
+</tr>
+<tr>
+<td>C4</td>
+<td>test note à note : rang de fc parmi ses fréquences témoins</td>
+<td><code>Mesures/Appariement-LPC/</code></td>
+</tr>
+</tbody>
+</table>
+<p>Une ambiguïté de la règle se pose ici. <strong>LPC26 et CEP26 viennent de la même chaîne</strong> (mai 2026,
+mêmes fichiers, même segment), et c'est la chaîne abandonnée en octobre. La lecture large les
+compte comme deux familles, ce que faisait <code>_REPLICATION.md</code>. La lecture stricte n'en fait
+qu'une. Les deux lectures sont calculées.</p>
+<h2>Le modèle nul</h2>
+<p>On reprend la logique de la tâche C4. Pour chaque instrument et chaque famille, on calcule la
+<strong>couverture</strong> <em>h</em> : la part des points de la grille au demi-ton, dans le domaine de
+l'instrument (bandes de la méthode 8 vues par ≥ 5 notes), qui ont une valeur de la famille à
+≤ 1,05 demi-ton. <em>h</em> est la probabilité de concordance pour un emplacement pris au hasard.</p>
+<p>Sous le nul, les familles sont supposées indépendantes. La p-valeur est alors la probabilité
+d'obtenir au moins autant de familles concordantes qu'observé (loi de Poisson-binomiale). Les
+49 formants SOL retenus sont <strong>tous</strong> testés, et la correction de Benjamini-Hochberg porte sur
+les 49, pas seulement sur ceux qui ont passé la route B. Sinon, on corrigerait après avoir
+sélectionné les candidats.</p>
+<p>Couverture moyenne, donc chance de concordance par famille : LPC26 <strong>8 %</strong>, CEP26 <strong>8 %</strong>,
+M12 <strong>15 %</strong>, LIT <strong>1 %</strong>.</p>
+<h2>Résultat</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Observé</th>
+<th>Attendu au hasard</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Route B, lecture large</td>
+<td>5 formants</td>
+<td>1,1</td>
+</tr>
+<tr>
+<td>Route B, lecture stricte</td>
+<td>3 formants</td>
+<td>0,8</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Comme ensemble, la route B dépasse le hasard. Aucun formant ne le dépasse individuellement</strong>
+une fois les 49 tests pris en compte.</p>
+<table>
+<thead>
+<tr>
+<th>Formant</th>
+<th>Statut A</th>
+<th>Familles concordantes</th>
+<th>p</th>
+<th>q (49 tests)</th>
+<th>C4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Clarinette en Si♭ <strong>1 567 Hz</strong></td>
+<td>1 corpus</td>
+<td>CEP26 1 636 · LIT 1 500 · M12 1 498</td>
+<td>0,004</td>
+<td>0,10 (strict 0,10)</td>
+<td>29ᵉ centile</td>
+</tr>
+<tr>
+<td>Tuba contrebasse 370 Hz</td>
+<td>indéterminé</td>
+<td>LPC26 384 · CEP26 366</td>
+<td>0,004</td>
+<td>0,10 (strict 0,92)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Contrebasse 1 396 Hz</td>
+<td>indéterminé</td>
+<td>LPC26 1 364 · CEP26 1 389</td>
+<td>0,020</td>
+<td>0,33 (strict 0,92)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Violoncelle 1 108 Hz</td>
+<td>route A</td>
+<td>CEP26 1 109 · M12 1 112</td>
+<td>0,033</td>
+<td>0,41 (strict 0,61)</td>
+<td>68ᵉ</td>
+</tr>
+<tr>
+<td>Basson 554 Hz</td>
+<td>1 corpus</td>
+<td>CEP26 538 · M12 554</td>
+<td>0,052</td>
+<td>0,51 (strict 0,74)</td>
+<td>0ᵉ — anche double</td>
+</tr>
+</tbody>
+</table>
+<p>Deux de ces cinq formants (tuba contrebasse 370, contrebasse 1 396) <strong>ne passent la route B
+qu'en comptant LPC et cepstre de mai26 comme deux familles</strong>. En lecture stricte, ils n'ont
+plus qu'une famille.</p>
+<h2>Ce que deviennent les formants présentés comme route B dans <code>_REPLICATION.md</code></h2>
+<table>
+<thead>
+<tr>
+<th>Formant</th>
+<th>Corroboration annoncée</th>
+<th>Avec les données actuelles</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Violon 2 348 Hz</td>
+<td>cep-80 · LPC · M12 2 136 · littérature</td>
+<td><strong>une seule famille</strong> (CEP26 à 2 326). LPC 2 179 est à 1,3 demi-ton ; la cellule M12 « aigu fort » est désormais HORS ESPACE (carte refaite le 27/10, tâche C3) ; aucune valeur de littérature n'est chiffrée dans le fichier</td>
+</tr>
+<tr>
+<td>Alto 2 091 Hz</td>
+<td>cep-160 · M12 2 161</td>
+<td><strong>une seule famille</strong> (CEP26). La carte du 27/10 ne donne plus de F2 au-dessus de 1 801 Hz pour l'alto</td>
+</tr>
+<tr>
+<td>Violoncelle 1 108 Hz</td>
+<td>cep-160 · M12 1 079</td>
+<td><strong>tient</strong> (CEP26 1 109, M12 1 112), q = 0,41</td>
+</tr>
+<tr>
+<td>Basson 554 Hz</td>
+<td>cep-80 · M12 · littérature</td>
+<td>CEP26 et M12 tiennent. Littérature (470–500 Hz) à 1,7 demi-ton et plus. q = 0,51, LPC note à note nul (anche double)</td>
+</tr>
+<tr>
+<td>Cor anglais 2 216 Hz</td>
+<td>LPC F2 2 312</td>
+<td>une seule famille, ce qui était déjà dit</td>
+</tr>
+<tr>
+<td>Clarinette en Si♭ 3 517 Hz</td>
+<td>LPC F3 3 625</td>
+<td><strong>aucune valeur LPC F3 dans le fichier mai26 actuel</strong> (seulement F1 1 126 et F2 2 748). Source de la valeur à retrouver. C4 : 74ᵉ centile</td>
+</tr>
+</tbody>
+</table>
+<p>La route B des 24–27/10 a été évaluée sur une carte vocalique qui a changé depuis, et avec des
+appariements faits à la main. Refaite mécaniquement, elle en garde deux sur six.</p>
+<h2>Pourquoi la route B est faible par construction</h2>
+<ul>
+<li><strong>Chaque famille est une courte liste de médianes globales.</strong> Trois ou quatre valeurs sur un
+  domaine de 31 à 76 demi-tons couvrent 8 à 15 % de ce domaine. Exiger deux familles sur
+  quatre laisse 2 à 5 % de chance par formant, et sur 49 formants, environ un succès attendu
+  par hasard.</li>
+<li><strong>La méthode 12 ne dépasse pas 2 209 Hz</strong> dans ses cellules assignables (limite de l'espace vocalique). Les
+  formants aigus ne peuvent donc jamais obtenir deux familles. La route B les exclut sans les
+  avoir testés.</li>
+<li><strong>Le seul test note à note (C4) est mal armé pour un verdict par formant.</strong> Avec 13 à 52
+  témoins, sa p-valeur ne descend pas sous 0,02–0,07. Il ne couvre que SOL, et il est nul pour
+  les anches doubles.</li>
+<li><strong>Les médianes favorisent les régions énergétiques</strong>, là où se trouvent aussi les formants.
+  Une couverture uniforme sur le domaine sous-estime donc le hasard : les p ci-dessus sont
+  plutôt <strong>optimistes</strong>.</li>
+</ul>
+<h2>Conséquences</h2>
+<ol>
+<li><strong>La route B ne peut pas établir un formant à elle seule</strong> dans son état actuel. Elle peut
+   départager un cas limite de la route A, mais pas remplacer la réplication entre corpus.</li>
+<li><strong>Les deux routes réunies.</strong> Seuls les trois formants route A à ≥ 3 corpus résistent aux
+   tests : trombone ténor 830 Hz, basson 1 108 Hz, trombone basse 879 Hz. Viennent ensuite,
+   comme <strong>probables</strong> : basson 1 974, clarinette basse 1 244 et trombone basse 1 759 (route A,
+   selon le modèle nul), puis clarinette en Si♭ 1 567 Hz (route B, q = 0,10, trois familles
+   dont la littérature). Le violoncelle 1 108 Hz est un cas à part : il a deux lignes de preuve
+   indépendantes (route A, 2 corpus ; route B, 2 familles), aucune concluante seule. Il mérite
+   une combinaison formelle des deux.</li>
+<li><strong>Pour que la route B devienne un vrai test</strong>, il faudrait des valeurs note à note pour
+   chaque famille et les corpus externes, comme C4 l'a fait pour le LPC sur SOL. Il faudrait
+   aussi un modèle nul apparié au contenu spectral de la note (la leçon de C4).</li>
+<li><strong>Le cas des anches doubles est sans issue.</strong> La route B leur est refusée (LPC), et seul le
+   basson 1 108 Hz y tient par la route A. Le hautbois, le cor anglais et le contrebasson
+   n'ont aucun formant qui résiste.</li>
+</ol>
+<h2>Limites</h2>
+<ul>
+<li>Indépendance des familles supposée sous le nul. Or M12 et les médianes de mai26 portent sur
+  les mêmes échantillons SOL : la corrélation possible rend les p <strong>optimistes</strong>.</li>
+<li>Tolérance de 1,05 demi-ton, reprise de la règle, et non choisie ici.</li>
+<li>La couverture est calculée sur le domaine de la méthode 8 : une valeur de famille hors de ce
+  domaine ne compte pas.</li>
+</ul>
+<footer>Référence formantique de l'orchestre — Yan Maresz · page produite par <code>construire_site.py</code> depuis les fiches et <code>Resultats-v7/</code>.</footer>
+</body>
+</html>

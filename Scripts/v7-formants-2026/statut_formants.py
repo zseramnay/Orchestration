@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """Met les fiches d'instrument à jour avec le statut de chaque formant.
 
+Depuis le 02/12/2026 : statut selon PROTOCOLE.md § 5 (répliqué / probable / observé,
+via statut_protocole.py), TOUJOURS recalculé ; la route (route A / indéterminé /
+1 corpus) est écrite à part dans le champ `route`. Exige les fichiers de Validation/.
+
 Ce que fait ce script, pour chaque formant retenu d'une fiche :
 
 1. **Calcule sa route** en confrontant les cinq corpus.
@@ -177,35 +181,73 @@ def statut(k, f0, C, prov):
                            'quatre à ce seuil est fortuite.'.format(', '.join(autres)))
 
 
-def bloc_markdown(nom, k, fs, C, prov, loc):
-    L = ['> ## Statut des formants — révision du 26/10/2026',
+def _note(hz):
+    m = 69 + 12 * math.log2(hz / 440.0)
+    n = int(round(m))
+    return '{}{}'.format(['Do', 'Do♯', 'Ré', 'Ré♯', 'Mi', 'Fa', 'Fa♯', 'Sol', 'Sol♯', 'La',
+                          'La♯', 'Si'][n % 12], n // 12 - 1)
+
+
+def _fq(q):
+    """q en notation française ; sous 0,001 on n'écrit pas de faux zéro."""
+    return '< 0,001' if q < 0.001 else '= ' + ('%.2f' % q).replace('.', ',')
+
+
+def bloc_markdown(nom, k, fs, C, prov, loc, V, deja):
+    """Bannière de statut, générée selon PROTOCOLE.md § 5. Rien n'y est rédigé à la main."""
+    import statut_protocole as SP
+    L = ['> ## Statut des formants — protocole v{} (PROTOCOLE.md § 5)'.format(SP.VERSION),
          '>',
-         '> Confrontation des **cinq corpus**. Provenance de ce corpus : **{}**.'
+         '> Cinq corpus confrontés. Provenance de ce corpus : **{}**.'
          .format('VSL / ConTimbre / perso (Yan_Adds)' if prov.get(k) == 'VSL'
                  else 'IRCAM (FullSOL2020)'),
          '>']
     if not fs:
-        L.append('> Aucun formant retenu. Si le résultat négatif est répliqué, '
-                 'c\'est un acquis — voir `_CORPUS-CROISES.md`.')
-        return '\n'.join(L) + '\n'
-    L += ['> | Formant | Statut |', '> |---|---|']
-    for f0 in fs:
-        r, txt = statut(k, f0, C, prov)
-        q = loc.get((k, f0))
-        if q is not None and q < Q_NON_LOCALISE:
-            txt += (' · ⚠ **aucun pic localisé** : Q = {:.1f} sur l\'enveloppe vraie, '
-                    'c\'est une région d\'énergie et non une résonance'.format(q))
-        elif q is not None:
-            txt += ' · pic localisé, Q = {:.1f}'.format(q)
-        L.append('> | **{} Hz** | {} |'.format(f0, txt))
+        L.append('> Aucun formant retenu dans ce corpus. Statut : **indéterminé** tant que '
+                 'la marge de détection (PROTOCOLE.md § 6.3) n\'est pas mesurée — un résultat '
+                 'négatif n\'est publiable comme « non détecté » qu\'avec elle.')
+    else:
+        L += ['> | Formant | Statut | Corpus au même point de grille | Test contre le hasard |',
+              '> |---|---|---|---|']
+        for f0 in fs:
+            s = SP.statut_fiche(k, f0, C, prov, V)
+            tests = []
+            if s['q_A'] is not None:
+                tests.append('route A : q ' + _fq(s['q_A']))
+            if s['q_B'] is not None:
+                tests.append('route B : q ' + _fq(s['q_B']))
+            q = loc.get((k, f0))
+            nature = ''
+            if q is not None and q < Q_NON_LOCALISE:
+                nature = ' · **zone de renforcement** (Q = {}, pas de pic localisé)'.format(
+                    ('%.1f' % q).replace('.', ','))
+            elif q is not None:
+                nature = ' · pic localisé (Q = {})'.format(('%.1f' % q).replace('.', ','))
+            L.append('> | **{} Hz** ({}) | **{}**{} | {} | {} |'.format(
+                f0, _note(f0), s['statut'], nature,
+                ' + '.join(s['corpus']) if s['n_corpus'] > 1 else 'SOL seul',
+                ' · '.join(tests) or '—'))
+    hors = [(h, cs) for h, cs in centres_etablis(k, C, prov)
+            if not any(abs(12 * math.log2(round(h) / x)) <= 1.05 for x in deja.get(k, []))]
+    if hors:
+        L.append('>')
+        L.append('> Zones vues par d\'autres corpus, absentes de SOL : ' + ' · '.join(
+            '{} Hz ({}) — {}, **{}**'.format(round(h), _note(h), ' + '.join(sorted(cs)),
+                                             SP.statut_hors_sol(k, h, cs, V))
+            for h, cs in hors) + '.')
     L += ['>',
+          '> **répliqué** : ≥ 3 corpus de provenances distinctes · **probable** : q ≤ 0,10 '
+          'dans un test contre le hasard · **observé** : vu, mais non distinguable du hasard '
+          '(ce n\'est pas une réfutation). Voir `PROTOCOLE.md`, `_PERMUTATION-5-CORPUS.md`, '
+          '`_ROUTE-B-NUL.md`.',
+          '>',
           '> `etendue_residu` dans l\'en-tête **n\'est pas une largeur de bande** : c\'est '
           'l\'étendue du résidu de la méthode 8, souvent une butée de plage. Les largeurs '
           'mesurées sont dans `_LARGEURS-DE-BANDE.md`.']
     return '\n'.join(L) + '\n'
 
 
-def traiter(p, C, prov, loc, ecrire=False):
+def traiter(p, C, prov, loc, V, deja, ecrire=False):
     f = lire_fiche(p)
     if not f:
         return None
@@ -222,16 +264,26 @@ def traiter(p, C, prov, loc, ecrire=False):
         y = re.sub(r'^(source_echantillons:.*)$',
                    r'\1\nprovenance: ' + ('VSL' if prov.get(k) == 'VSL' else 'IRCAM'),
                    y, count=1, flags=re.M)
-    # statut par formant, dans l'en-tête
+    # Verdicts : seule la classe compte (PROTOCOLE.md § 3) — uniformisés en -cr.
+    y = re.sub(r'(verdict:\s*)(retenu|fragile)(?=[\s,}])', r'\1\2-cr', y)
+    # Statut (PROTOCOLE.md § 5) et route, TOUJOURS recalculés. Avant le 02/12/2026 le
+    # statut n'était écrit que s'il manquait : une valeur posée n'était plus jamais revue.
+    import statut_protocole as SP
+    statuts = []
     for f0 in fs:
-        r, _ = statut(k, f0, C, prov)
-        y = re.sub(r'(\{\s*hz:\s*%d,)(?![^}]*statut:)' % f0,
-                   r'\1 statut: "%s",' % r, y, count=1)
+        s = SP.statut_fiche(k, f0, C, prov, V)
+        statuts.append(s['statut'])
+        for champ_, val in (('statut', s['statut']), ('route', s['route'])):
+            motif = r'(\{\s*hz:\s*%d,[^}]*?)%s:\s*"[^"]*"' % (f0, champ_)
+            if re.search(motif, y):
+                y = re.sub(motif, r'\g<1>%s: "%s"' % (champ_, val), y, count=1)
+            else:
+                y = re.sub(r'(\{\s*hz:\s*%d,)' % f0, r'\1 %s: "%s",' % (champ_, val), y, count=1)
 
     corps = f['corps']
     # remplace une bannière existante (bloc de lignes '>' juste après le titre)
     m = re.search(r'^(# [^\n]+\n\n)((?:>[^\n]*\n)+)', corps, re.M)
-    bloc = bloc_markdown(nom, k, fs, C, prov, loc)
+    bloc = bloc_markdown(nom, k, fs, C, prov, loc, V, deja)
     if m:
         corps = corps[:m.start(2)] + bloc + corps[m.end(2):]
         remplace = True
@@ -245,7 +297,7 @@ def traiter(p, C, prov, loc, ecrire=False):
         open(p, 'w').write('---\n' + y + '\n---\n' + corps)
     return dict(fiche=os.path.basename(p), nom=nom, provenance=prov.get(k),
                 formants=fs, banniere_remplacee=remplace,
-                statuts=[statut(k, f0, C, prov)[0] for f0 in fs])
+                statuts=statuts)
 
 
 def main():
@@ -260,6 +312,18 @@ def main():
     C, prov = charger_corpus(o.racine)
     loc = charger_localisation(o.racine)
     fiches = sorted(glob.glob(os.path.join(o.racine, 'Instruments', '*', '[0-9][0-9]-*.md')))
+    deja = {}
+    for p in fiches:
+        f = lire_fiche(p)
+        nm = re.search(r'^nom:\s*(.+)$', f['yaml'], re.M) if f else None
+        if nm:
+            deja[cle(nm.group(1))] = formants_de_yaml(f['yaml'], verdicts=('',))
+    import statut_protocole as SP
+    try:
+        V = SP.charger_validation(o.racine)
+        SP.verifier(V, C, prov, deja)
+    except SP.ValidationPerimee as e:
+        sys.exit(str(e))
     if o.lister:
         for p in fiches:
             print(os.path.basename(p)[:-3])
@@ -272,7 +336,7 @@ def main():
         b = os.path.basename(p)[:-3]
         if garde and b not in garde:
             continue
-        r = traiter(p, C, prov, loc, o.ecrire)
+        r = traiter(p, C, prov, loc, V, deja, o.ecrire)
         if not r:
             continue
         n += 1

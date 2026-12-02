@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le protocole figé</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="bandeau"><h1>Le protocole figé</h1></div>
+<p class="fil"><a href="../index.html">Sommaire</a> › Synthèses</p>
+<h1>Protocole figé — version 1.1 (2 décembre 2026)</h1>
+<p>Ce fichier fixe <strong>toutes</strong> les règles qui produisent un chiffre ou un statut publié. Il fait
+foi en cas de désaccord avec un autre document. <code>00-METHODE.md</code> garde la justification des
+choix ; ce fichier ne dit que <strong>ce qui est appliqué</strong>.</p>
+<p><strong>Règle de gel.</strong> Aucun paramètre ci-dessous ne change sans une nouvelle version de ce
+fichier. Chaque version porte une date, la liste des changements, la raison, et une nouvelle
+exécution de <code>Reproduction/reproduire.py</code>. Un paramètre modifié après avoir vu des données
+rend <strong>exploratoire</strong> tout résultat obtenu sur ces données-là : il ne sera confirmé que sur des
+données neuves (§ 7).</p>
+<p>Le § 1 à § 4 décrivent la chaîne de mesure et de confrontation, constatée dans le code.
+Le § 5 (statuts) est <strong>implémenté depuis la v1.1</strong> (<code>statut_protocole.py</code>). Restent à faire :
+la marge de détection (§ 6.3), la confirmation sur un corpus neuf (§ 7) et la séparation des
+trois niveaux de texte dans les fiches (§ 8).</p>
+<hr />
+<h2>1. Corpus</h2>
+<table>
+<thead>
+<tr>
+<th>Corpus</th>
+<th>Provenance</th>
+<th>Rôle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SOL</td>
+<td>FullSOL2020 (IRCAM) pour 12 instruments ; <strong>Yan_Adds-Divers (VSL et autres)</strong> pour 10</td>
+<td>corpus de découverte ; porte les fiches</td>
+</tr>
+<tr>
+<td>ZSamples</td>
+<td>propre</td>
+<td>réplication</td>
+</tr>
+<tr>
+<td>Xsamples</td>
+<td>propre</td>
+<td>réplication</td>
+</tr>
+<tr>
+<td>VO</td>
+<td>propre ; vents accordés au-dessus de La 440, <strong>recalés</strong> (§ 2)</td>
+<td>réplication</td>
+</tr>
+<tr>
+<td>VN</td>
+<td><strong>VSL</strong></td>
+<td>réplication</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Règle de provenance.</strong> Le couple (SOL, VN) <strong>ne compte pas</strong> pour un instrument dont la
+  fiche vient de <code>Yan_Adds-Divers</code> : ce sont les mêmes enregistrements (vérifié au sample près).</li>
+<li><strong>Contrôle d'identité avant tout nouveau corpus</strong> : empreinte par durée exacte en
+  échantillons, confrontée à toutes les banques déjà versées.</li>
+<li><strong>Configurations exclues</strong> de la réplication : cordes à vide (<code>corde</code>), sourdines (<code>+</code>),
+  piombo, vibrato.</li>
+<li>Les spectres de chaque corpus sont conservés dans <code>Mesures/&lt;corpus&gt;/</code> (SOL :
+  <code>Mesures/SOL/spectres/</code>). Les descripteurs de corpus doivent l'être dans
+  <code>Reproduction/descripteurs/</code>.</li>
+</ul>
+<h2>2. Mesure (méthode 8) — <code>formants_lib.py</code></h2>
+<table>
+<thead>
+<tr>
+<th>Étape</th>
+<th>Paramètre</th>
+<th>Valeur</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lecture</td>
+<td>fréquence d'échantillonnage exigée</td>
+<td>44 100 Hz (sinon fichier écarté)</td>
+</tr>
+<tr>
+<td>Segment</td>
+<td>onset</td>
+<td>premier point où la RMS sur 10 ms dépasse 20 % de son maximum</td>
+</tr>
+<tr>
+<td></td>
+<td>début · durée · minimum</td>
+<td>onset + 200 ms · 1 500 ms · 250 ms (sinon fichier entier)</td>
+</tr>
+<tr>
+<td>Spectre</td>
+<td>FFT · pas · fenêtre</td>
+<td>4 096 · 2 048 · Hann ; moyenne d'amplitude normalisée, 1 024 bins (10,77 Hz)</td>
+</tr>
+<tr>
+<td>Accord</td>
+<td>recalage</td>
+<td>activé <strong>par corpus</strong> (<code>corriger_accord</code> dans le descripteur), à décider au contrôle <code>corpus.py --valider</code> : obligatoire dès que l'écart médian dépasse <strong>3 cents</strong> (0,2 %). Appliqué ensuite par échantillon (rapport f0 réel / nommé par somme harmonique, accepté entre 0,9 et 1,1) ; formants remis dans le référentiel réel par le rapport médian. Activé aujourd'hui pour VO seul</td>
+</tr>
+<tr>
+<td>Harmoniques</td>
+<td>recherche</td>
+<td>maximum à ±2 bins de k·f0 (±3 au-delà du rang 20), k ≤ 90, f &lt; 11 000 Hz ; f0 lu dans le nom de fichier</td>
+</tr>
+<tr>
+<td>Redressement</td>
+<td>résidu local</td>
+<td>amplitude − médiane des harmoniques de la même note à <strong>±3/4 d'octave</strong> (<code>HALFWIN</code> = 0,75) ; harmonique retenu si sa fenêtre en contient ≥ 3</td>
+</tr>
+<tr>
+<td>Enveloppe composite</td>
+<td>grille</td>
+<td>1/12 d'octave de 80 à 10 000 Hz ; médiane par bande si ≥ 5 points</td>
+</tr>
+<tr>
+<td>Candidats</td>
+<td>maxima locaux</td>
+<td>lissage ±2 bandes ; résidu ≥ <strong>1,0 dB</strong> ; ≥ 5 notes et ≥ 10 points ; &lt; 6 000 Hz ; fusion à moins de 1/3 d'octave ; 4 au plus</td>
+</tr>
+</tbody>
+</table>
+<h2>3. Verdict d'un candidat dans un corpus</h2>
+<p>Deux tests, tous deux exigés pour « retenu » :</p>
+<ol>
+<li><strong>Indépendance au rang harmonique.</strong> Les harmoniques à ±1/6 d'octave du candidat sont
+   coupés au rang médian. Chaque groupe est soumis à un bootstrap <strong>par note</strong> (2 000 tirages,
+   graine 20261023) : il passe si la médiane est ≥ 1,0 dB <strong>et</strong> la borne basse à 90 % est &gt; 0.
+   Un groupe n'est testable qu'avec ≥ 3 notes et ≥ 5 points.</li>
+<li><strong>Robustesse de fenêtre.</strong> Le pic se retrouve à moins de 1/3 d'octave avec <code>HALFWIN</code>
+   ± 0,25.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Verdict</th>
+<th>Condition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>retenu-cr</code></td>
+<td>deux groupes passent <strong>et</strong> test 2 passe</td>
+</tr>
+<tr>
+<td><code>fragile-cr</code></td>
+<td>un seul des deux tests passe</td>
+</tr>
+<tr>
+<td><code>rejeté</code></td>
+<td>aucun ne passe</td>
+</tr>
+<tr>
+<td><code>non mesurable</code></td>
+<td>moins de deux groupes testables</td>
+</tr>
+</tbody>
+</table>
+<p>Le libellé « retenu » sans suffixe (critère strict du 23/10) n'est plus calculable, car son
+code est perdu. <strong>Seule la classe compte</strong> (retenu / fragile / rejeté), et les fiches seront
+uniformisées en <code>-cr</code> en phase 2.</p>
+<h2>4. Confrontation entre corpus — <code>statut_formants.py</code></h2>
+<ul>
+<li>Les valeurs comparées sont les formants <strong>retenus</strong> de chaque corpus.</li>
+<li><strong>Couple strict</strong> : deux corpus de provenances distinctes à <strong>&lt; 0,5 demi-ton</strong>, soit le
+  même point de grille. Les couples sont cherchés sans regroupement préalable, puis les
+  centres à moins d'un demi-ton sont fusionnés en une zone.</li>
+<li><strong>Rattachement</strong> d'une valeur de fiche à une zone : ≤ 1,05 demi-ton.</li>
+<li>Clés d'instrument : <code>cle()</code> ; « en Mib » reste distinct de « en Sib » (correction du
+  02/12/2026).</li>
+</ul>
+<hr />
+<h2>5. Statuts publiés — implémenté (v1.1)</h2>
+<p>Un formant reçoit <strong>un seul</strong> statut, calculé et jamais rédigé à la main. Le mot <strong>« établi »
+est retiré</strong> du vocabulaire publié.</p>
+<p>Implémentation : <code>statut_protocole.py</code> calcule le statut ; <code>statut_formants.py</code> l'écrit dans
+l'en-tête de chaque fiche (champ <code>statut</code>) avec la route à part (champ <code>route</code>), <strong>à chaque
+exécution</strong> ; <code>exporter_csv.py</code> le reporte dans <code>Resultats-v7/</code> (colonnes <code>statut</code>, <code>route</code>,
+<code>n_replique</code>, <code>n_probable</code>, <code>n_observe</code>, <code>statut_instrument</code>) ; le site et les figures le
+lisent de là. Le calcul <strong>refuse de tourner</strong> si les fichiers de <code>Validation/</code> ne portent plus
+sur les zones actuelles : tout changement de données impose de relancer les tests de § 6.</p>
+<table>
+<thead>
+<tr>
+<th>Statut</th>
+<th>Règle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Répliqué</strong></td>
+<td>zone réunissant <strong>≥ 3 corpus de provenances distinctes</strong> (règle de provenance appliquée)</td>
+</tr>
+<tr>
+<td><strong>Probable</strong></td>
+<td>non répliqué, et <strong>q ≤ 0,10</strong> dans au moins un des tests de § 6 : route A sous N2 ±6 ou sous N2 ±12, ou route B en lecture stricte</td>
+</tr>
+<tr>
+<td><strong>Observé</strong></td>
+<td>retenu dans au moins un corpus, sans atteindre « probable ». On précise « dans un corpus » ou « dans deux corpus, non distinguable du hasard ». Ce n'est <strong>pas</strong> une réfutation</td>
+</tr>
+<tr>
+<td><strong>Non détecté</strong></td>
+<td>aucun candidat retenu dans aucun corpus, <strong>et</strong> une marge de détection mesurée (§ 6.3) qui montre que le protocole aurait vu un formant d'amplitude donnée</td>
+</tr>
+<tr>
+<td><strong>Indéterminé</strong></td>
+<td>aucun candidat retenu, mais marge de détection non mesurée ou insuffisante ; ou verdicts <code>non mesurable</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Un formant dont l'enveloppe vraie donne <strong>Q &lt; 2</strong> est publié comme <strong>« zone de
+  renforcement »</strong>, pas comme « formant », quel que soit son statut.</li>
+<li><strong>Route B, lecture stricte.</strong> Les analyses LPC et cepstre de mai 2026 forment <strong>une seule
+  famille</strong> (même chaîne, mêmes fichiers). La route B <strong>corrobore</strong> un formant ; elle ne
+  suffit jamais seule à le rendre « répliqué ».</li>
+<li><strong>Anches doubles</strong> : pas de corroboration LPC (tâche C4).</li>
+</ul>
+<h2>6. Tests contre le hasard</h2>
+<h3>6.1 Route A — <code>Validation/permutation_5corpus.py</code></h3>
+<p>SOL fixe. Modèle nul N2 : la liste de formants de chaque instrument, dans chaque corpus
+externe, est transposée d'un nombre entier de demi-tons tiré dans ±{2…6}. Sensibilité : ±{2…12}.
+20 000 tirages, graine 20261202. p par formant :</p>
+<ul>
+<li><strong>valeur portée par une fiche</strong> : position fixée d'avance par SOL ; test local sur la
+  règle de <code>statut()</code> ;</li>
+<li><strong>zone hors SOL</strong> : position choisie après coup ; on mesure la probabilité qu'une zone
+  aussi soutenue apparaisse n'importe où pour cet instrument.</li>
+</ul>
+<p>Correction de Benjamini-Hochberg sur l'ensemble des zones route A.</p>
+<h3>6.2 Route B — <code>Validation/route_b_nul.py</code></h3>
+<p>Familles : MAI26 (LPC + cepstre), M12 (cellules « assignables » de la carte vocalique),
+LIT (littérature primaire, lignes « Pipeline » exclues). Le test note à note C4 est rapporté
+à part. La couverture d'une famille est la part des points de grille du domaine (bandes vues
+par ≥ 5 notes) qui ont une valeur à ≤ 1,05 demi-ton. p = probabilité d'avoir au moins autant
+de familles concordantes (loi de Poisson-binomiale), avec correction de Benjamini-Hochberg
+sur <strong>tous</strong> les formants SOL retenus.</p>
+<h3>6.3 Marge de détection — à construire</h3>
+<p>Pour chaque instrument « sans formant », on injecte dans les spectres réels un pic synthétique
+d'amplitude et de largeur données, à plusieurs fréquences du domaine, puis on applique les § 2
+et § 3. La marge est la plus petite amplitude retenue dans ≥ 80 % des positions. Tant qu'elle
+n'est pas mesurée, le statut reste « indéterminé ».</p>
+<h2>7. Confirmation sur un corpus neuf</h2>
+<p>Les seuils du § 5 ont été fixés <strong>après</strong> avoir vu les cinq corpus. Ils ne seront confirmés
+que sur un sixième, selon cette procédure :</p>
+<ol>
+<li><strong>Avant toute mesure</strong>, les prédictions sont enregistrées dans un fichier daté : les
+   formants « répliqués » et « probables » de chaque instrument présent dans le nouveau corpus.</li>
+<li>Contrôle d'identité (§ 1), descripteur conservé, contrôle d'accord (§ 2).</li>
+<li>Mesure avec le présent protocole, <strong>sans modifier un seul paramètre</strong>.</li>
+<li>Bilan : part des prédictions retrouvées à &lt; 0,5 demi-ton, confrontée au taux attendu sous
+   N2 pour ce corpus.</li>
+<li>Le résultat est publié tel quel, y compris s'il est négatif.</li>
+</ol>
+<h2>8. Rédaction</h2>
+<p>Chaque fiche sépare trois niveaux, dans cet ordre et sous trois titres : <strong>Mesure</strong> (statuts
+et chiffres, générés), <strong>Interprétation acoustique</strong> (« compatible avec », « suggère »), et
+<strong>Hypothèse d'orchestration</strong> (« hypothèse testable » tant qu'aucune écoute contrôlée ne l'a
+validée). Les pourcentages de la méthode 12 s'écrivent <strong>« indice acoustique de fusion »</strong>.
+Toute fréquence publiée s'accompagne de sa note tempérée, car la résolution est d'un demi-ton.</p>
+<hr />
+<h2>Annexe A — état à l'application du § 5</h2>
+<p>Calculé le 02/12/2026 avant l'implémentation, puis <strong>retrouvé à l'identique</strong> par la chaîne
+générée (v1.1).</p>
+<table>
+<thead>
+<tr>
+<th>Statut</th>
+<th>Formants</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Répliqué (3)</strong></td>
+<td>trombone ténor 830 Hz (4 corpus) · basson 1 108 Hz (3) · trombone basse 879 Hz (3)</td>
+</tr>
+<tr>
+<td><strong>Probable (5)</strong></td>
+<td>basson 1 974 · clarinette basse 1 244 · trombone basse 1 759 · trompette 4 695 (route A, q ≤ 0,10 sous N2 ±6 seulement) · clarinette en Si♭ 1 567 (route B stricte, q = 0,098)</td>
+</tr>
+<tr>
+<td>Observé</td>
+<td>tous les autres formants retenus</td>
+</tr>
+<tr>
+<td>Indéterminé</td>
+<td>instruments sans formant retenu, en attendant § 6.3</td>
+</tr>
+</tbody>
+</table>
+<h2>Annexe B — empreintes (SHA-256, 16 premiers caractères), v1.1</h2>
+<table>
+<thead>
+<tr>
+<th>Fichier</th>
+<th>Empreinte</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Scripts/v7-formants-2026/formants_lib.py</code></td>
+<td><code>934a84dd061bf4a9</code></td>
+<td>gelé, inchangé depuis 1.0</td>
+</tr>
+<tr>
+<td><code>Scripts/v7-formants-2026/corpus.py</code></td>
+<td><code>9ef723acdaa84da9</code></td>
+<td>gelé, inchangé depuis 1.0</td>
+</tr>
+<tr>
+<td><code>Scripts/v7-formants-2026/statut_formants.py</code></td>
+<td><code>ec17d2059cb77f5a</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Scripts/v7-formants-2026/statut_protocole.py</code></td>
+<td><code>d62219beca2a8b38</code></td>
+<td>nouveau</td>
+</tr>
+<tr>
+<td><code>Scripts/v7-formants-2026/exporter_csv.py</code></td>
+<td><code>fa1989588476d932</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Scripts/v7-site/construire_site.py</code></td>
+<td><code>beaf10df8f5d3c3b</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Scripts/v7-site/figures.py</code></td>
+<td><code>02da4c5af21f279e</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Scripts/v7-site/fig_simplifiee.py</code></td>
+<td><code>fac77aa7b65d4fa6</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Etude-Formants/Validation/permutation_5corpus.py</code></td>
+<td><code>113e4e23f094d247</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Etude-Formants/Validation/route_b_nul.py</code></td>
+<td><code>659cdc3e7c6bb924</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Etude-Formants/Reproduction/reproduire.py</code></td>
+<td><code>45f18f13f8e54117</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Ordre de la chaîne</strong> : (<code>corpus.py</code> → mesures) → <code>Validation/permutation_5corpus.py</code>
+(<code>--decalage-max 6</code>, puis <code>12 --sortie permutation-5corpus-d12.json</code>) →
+<code>Validation/route_b_nul.py</code> → <code>statut_formants.py --tout --ecrire</code> → <code>exporter_csv.py</code> →
+<code>figures.py</code> → <code>fig_simplifiee.py</code> → <code>construire_site.py</code>. Contrôle :
+<code>Reproduction/reproduire.py</code> (rapport du 02/12/2026 à 11:10 : <strong>REPRODUIT</strong>).</p>
+<h2>Journal</h2>
+<ul>
+<li><strong>1.0 — 2026-12-02.</strong> Première version. Rassemble les règles en vigueur (§ 1–4, constatées
+  dans le code) et les décisions du jour : statuts gradués, seuil « répliqué » à ≥ 3 corpus,
+  « probable » à q ≤ 0,10, route B en lecture stricte et réduite à la corroboration, retrait
+  du mot « établi ». Fondé sur <code>Reproduction/PHASE-0.md</code>, <code>_PERMUTATION-5-CORPUS.md</code> et
+  <code>_ROUTE-B-NUL.md</code>.</li>
+<li><strong>1.1 — 2026-12-02.</strong> § 5 implémenté et appliqué : 3 répliqués, 5 probables, 48 observés,
+  3 instruments indéterminés, conforme à l'annexe A. En chemin, trois défauts corrigés :
+  (1) le statut d'un formant n'était écrit que s'il manquait, donc jamais révisé — il est
+  désormais toujours recalculé ; (2) le lecteur d'en-tête du CSV et du site prenait les dièses
+  pour des commentaires (<code>A#1–D#5</code> → <code>A</code>) : 11 tessitures tronquées sur 22 ; (3) les zones hors
+  SOL étaient calculées par une copie de la règle dans <code>exporter_csv.py</code>, remplacée par la
+  règle elle-même. Verdicts uniformisés en <code>-cr</code>. Site : statuts gradués, trois pages de
+  synthèse ajoutées (protocole, deux tests contre le hasard), page des convergences refaite —
+  <strong>aucun unisson formantique ne subsiste</strong> ; seule région partagée entre formants validés :
+  trombone ténor 830 Hz et trombone basse 879 Hz (un demi-ton).</li>
+</ul>
+<footer>Référence formantique de l'orchestre — Yan Maresz · page produite par <code>construire_site.py</code> depuis les fiches et <code>Resultats-v7/</code>.</footer>
+</body>
+</html>

@@ -41,7 +41,10 @@ FAMILLES = [('bois', 'Les bois', range(1, 13)),
 
 SYNTHESES = [
     ('convergences', 'Synthèse — le chapitre', None),
-    ('formants-etablis', 'Les formants établis', '_CORPUS-CROISES.md'),
+    ('protocole', 'Le protocole figé', 'PROTOCOLE.md'),
+    ('test-hasard-route-a', 'Route A contre le hasard — cinq corpus', '_PERMUTATION-5-CORPUS.md'),
+    ('test-hasard-route-b', 'Route B contre le hasard', '_ROUTE-B-NUL.md'),
+    ('formants-etablis', 'Réplication entre cinq corpus (journal)', '_CORPUS-CROISES.md'),
     ('replication', 'Le critère de réplication', '_REPLICATION.md'),
     ('carte-simplifiee', 'Carte vocalique simplifiée — pour l\'enseignement',
      '_CARTE-SIMPLIFIEE.md'),
@@ -159,10 +162,10 @@ table.sommaire th { background:#1a237e; color:#fff; padding:8px 10px; text-align
 table.sommaire td { padding:7px 10px; border-bottom:1px solid #e0e0e0; font-size:.92em; }
 table.sommaire tr:hover td { background:#f0f3ff; }
 .pastille { display:inline-block; padding:1px 8px; border-radius:10px; font-size:.82em; font-weight:600; }
-.route-a   { background:#1b5e20; color:#fff; }
+.replique  { background:#1b5e20; color:#fff; }
+.probable  { background:#81c784; color:#123; }
+.observe   { background:#eceff1; color:#555; }
 .indet     { background:#f9a825; color:#222; }
-.uncorpus  { background:#eceff1; color:#555; }
-.aucun     { background:#b71c1c; color:#fff; }
 .cartes { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; }
 .carte { background:#fff; border:1px solid #ddd; border-left:5px solid #2e7d32; border-radius:6px; padding:16px 18px; }
 .carte h3 { margin:0 0 6px; }
@@ -191,7 +194,9 @@ def lire_fiche(p):
 
 
 def champ(y, nom, defaut=''):
-    m = re.search(r'^%s:\s*(.+?)\s*(?:#.*)?$' % re.escape(nom), y, re.M)
+    # Un commentaire YAML est « espace + # ». Sans l'espace exigée, les dièses étaient
+    # pris pour des commentaires : « A#1–D#5 » devenait « A » (corrigé le 02/12/2026).
+    m = re.search(r'^%s:\s*(.+?)\s*(?:\s#.*)?$' % re.escape(nom), y, re.M)
     return m.group(1).strip() if m else defaut
 
 
@@ -252,19 +257,27 @@ def construire(racine, sortie, css_v6=''):
         liens[n] = (dossier + '/' + base, champ(y, 'nom'), ident)
 
         fs = FORM.get(ident, [])
-        ra = [f for f in fs if f['statut'] == 'route A']
+        # Statuts : PROTOCOLE.md § 5. Seuls « répliqué » et « probable » sont détaillés
+        # en tête ; les formants « observés » restent dans la bannière de la fiche.
+        ra = [f for f in fs if f['statut'] in ('répliqué', 'probable')]
+        n_rep = sum(1 for f in fs if f['statut'] == 'répliqué')
+        n_pro = sum(1 for f in fs if f['statut'] == 'probable')
+        n_obs = sum(1 for f in fs if f['statut'] == 'observé')
+        resume = ('indéterminé' if not (n_rep or n_pro or n_obs) else
+                  f'{n_rep} répliqué · {n_pro} probable · {n_obs} observé')
         entete = ['<table class="sommaire"><tr><th>Classe</th><th>Provenance</th>'
-                  '<th>Échantillons</th><th>Tessiture</th><th>Formants établis</th></tr>'
+                  '<th>Échantillons</th><th>Tessiture</th><th>Formants</th></tr>'
                   f'<tr><td>{html.escape(champ(y, "classe"))}</td>'
                   f'<td>{html.escape(champ(y, "provenance"))}</td>'
                   f'<td>{html.escape(champ(y, "n_echantillons"))}</td>'
                   f'<td>{html.escape(champ(y, "tessiture_mesuree"))}</td>'
-                  f'<td>{len(ra)}</td></tr></table>']
+                  f'<td>{resume}</td></tr></table>']
         if ra:
             entete.append('<table class="sommaire"><tr><th>Formant</th><th>Note</th>'
-                          '<th>Corpus</th><th>Localisation</th></tr>')
+                          '<th>Statut</th><th>Corpus</th><th>Localisation</th></tr>')
             for f in ra:
                 entete.append(f'<tr><td><b>{f["hz"]} Hz</b></td><td>{f["note"]}</td>'
+                              f'<td>{f["statut"]}</td>'
                               f'<td>{html.escape(f["corpus"])}</td>'
                               f'<td>{html.escape(f["localisation"])}</td></tr>')
             entete.append('</table>')
@@ -280,8 +293,9 @@ def construire(racine, sortie, css_v6=''):
         if fg.get('fichier'):
             entete.append(figure(fg['fichier'],
                 'Enveloppe composite : le résidu local médian, une courbe par corpus '
-                '(%s). Un formant retenu est un maximum que deux corpus de provenances '
-                'distinctes placent au même point de grille.' % ', '.join(fg['corpus'])))
+                '(%s). Trait plein foncé : formant répliqué (≥ 3 corpus au même point de '
+                'grille) ; plein clair : probable ; tireté : observé, non distinguable du '
+                'hasard. Voir le protocole.' % ', '.join(fg['corpus'])))
         fg = m.get('vocalique', {})
         if fg.get('fichier'):
             entete.append(figure(fg['fichier'],
@@ -305,8 +319,12 @@ def construire(racine, sortie, css_v6=''):
                  champ(y, 'nom_en'), fil))
 
     # ---------- sommaire ----------
-    c = ['<p>Vingt-deux instruments, cinq corpus indépendants. '
-         'La pastille dit par quelle route chaque formant est établi.</p>']
+    c = ['<p>Vingt-deux instruments, cinq corpus. Statuts selon le '
+         '<a href="syntheses/protocole.html">protocole figé</a> : <b>répliqué</b> — même point '
+         'de grille dans au moins trois corpus de provenances distinctes ; <b>probable</b> — '
+         'dépasse le hasard dans un des tests ; <b>observé</b> — vu, mais non distinguable du '
+         'hasard ; <b>indéterminé</b> — aucun formant retenu, marge de détection non '
+         'encore mesurée.</p>']
     for d, libelle, rg in FAMILLES:
         c.append(f'<h2>{libelle}</h2><table class="sommaire">'
                  '<tr><th>Instrument</th><th>Classe</th><th>Provenance</th>'
@@ -317,11 +335,11 @@ def construire(racine, sortie, css_v6=''):
             lien, nom, ident = liens[n]
             i = INST.get(ident, {})
             fs = FORM.get(ident, [])
-            p = (pastille(sum(1 for f in fs if f['statut'] == 'route A'), 'route-a', 'route A')
-                 + ' ' + pastille(i.get('n_indetermine', 0), 'indet', 'indéterminé')
-                 + ' ' + pastille(i.get('n_un_corpus', 0), 'uncorpus', '1 corpus'))
+            p = (pastille(sum(1 for f in fs if f['statut'] == 'répliqué'), 'replique', 'répliqué')
+                 + ' ' + pastille(sum(1 for f in fs if f['statut'] == 'probable'), 'probable', 'probable')
+                 + ' ' + pastille(sum(1 for f in fs if f['statut'] == 'observé'), 'observe', 'observé'))
             if not p.strip():
-                p = '<span class="pastille aucun">aucun formant</span>'
+                p = '<span class="pastille indet">indéterminé</span>'
             rhos = [i.get(k, '') for k in ('rho_SOL', 'rho_ZSamples', 'rho_Xsamples',
                                            'rho_VO', 'rho_VN')]
             rhos = ' · '.join(x for x in rhos if x)
@@ -379,29 +397,18 @@ def construire(racine, sortie, css_v6=''):
     return liens
 
 
-def page_convergences(FORM, INST):
-    """Le chapitre : les convergences, construites depuis le CSV.
-
-    Deux tableaux, et la distinction compte. **Au même point de grille**, c'est
-    un unisson formantique. **À un demi-ton**, c'est une région partagée : la
-    résolution de la méthode étant d'un demi-ton, confondre les deux reviendrait
-    à refaire l'erreur des « convergences à Δ = 11 Hz » de l'ancienne étude.
-
-    Les régions sont obtenues en regroupant les zones établies — écart entre
-    valeurs consécutives ≤ 1,05 demi-ton ET étendue totale ≤ 2 demi-tons, pour
-    qu'une chaîne ne s'étende pas indéfiniment. Sans ce regroupement, un
-    appariement deux à deux produit des lignes transitives : 2 216–2 225,
-    2 225–2 348 et 2 216–2 348 décrivent une seule région.
-    """
+def zones(FORM, statuts):
+    """Unissons (même point de grille, ≥ 2 instruments) et régions (chaîne d'écarts
+    ≤ 1,05 demi-ton, étendue ≤ 2) parmi les formants des statuts donnés.
+    Même regroupement que figures.zones_convergence : page et figure ne peuvent
+    pas se contredire."""
     par_hz = {}
-    for fs in FORM.values():
+    for fs in (FORM.values() if isinstance(FORM, dict) else [FORM]):
         for f in fs:
-            if f['statut'] == 'route A':
-                par_hz.setdefault(int(f['hz']), set()).add(f['instrument'])
+            if f['statut'] in statuts:
+                par_hz.setdefault(int(float(f['hz'])), set()).add(f['instrument'])
     hzs = sorted(par_hz)
-
     exact = [(h, sorted(par_hz[h])) for h in hzs if len(par_hz[h]) > 1]
-
     groupes = []
     for h in hzs:
         if groupes and (12 * math.log2(h / groupes[-1][-1]) <= 1.05
@@ -414,35 +421,64 @@ def page_convergences(FORM, INST):
         ins = set()
         for h in g:
             ins |= par_hz[h]
-        if len(ins) > 1 and not (len(g) == 1):
+        if len(ins) > 1 and len(g) > 1:
             regions.append((g[0], g[-1], sorted(ins)))
+    return exact, regions
 
+
+def page_convergences(FORM, INST):
+    """Le chapitre : les convergences, construites depuis le CSV, selon le protocole.
+
+    Deux niveaux, et la distinction compte depuis le 02/12/2026 (PROTOCOLE.md § 5) :
+    une convergence ne se présente comme un **unisson formantique** que si ses
+    membres sont répliqués ou probables. Les coïncidences entre formants seulement
+    « observés » sont données à part, comme telles : chacune est non distinguable
+    du hasard (`_PERMUTATION-5-CORPUS.md`).
+    """
     note_de = {}
     for fs in FORM.values():
         for f in fs:
-            note_de[int(f['hz'])] = f['note']
+            note_de[int(float(f['hz']))] = f['note']
+    ex_v, reg_v = zones(FORM, ('répliqué', 'probable'))
+    ex_o, reg_o = zones(FORM, ('répliqué', 'probable', 'observé'))
 
-    c = ['<p>Chaque membre de ces zones est validé <b>indépendamment</b>, par un couple de '
-         'corpus de provenances distinctes au même point de grille. À ne pas confondre avec '
-         'les « convergences » de l\'ancienne étude, qui comparaient des médianes de '
-         'tessiture tombant dans des bins de FFT voisins.</p>']
-    c.append('<h2>Au même point de grille</h2>'
-             '<p>Les seules à présenter comme des <b>unissons formantiques</b>.</p>'
-             '<table class="sommaire"><tr><th>Zone</th><th>Note</th><th>Instruments</th></tr>')
-    for h, ins in exact:
-        c.append(f'<tr><td><b>{h} Hz</b></td><td>{note_de.get(h, "")}</td>'
-                 f'<td>{html.escape(" · ".join(ins))}</td></tr>')
-    c.append('</table>')
-    c.append('<h2>Régions partagées, à un demi-ton près</h2>'
-             '<p>Réelles, mais à présenter comme des <b>régions</b> et non comme des '
-             'unissons : la résolution de la méthode est d\'un demi-ton.</p>'
-             '<table class="sommaire"><tr><th>Région</th><th>Étendue</th>'
-             '<th>Instruments</th></tr>')
-    for a, b, ins in regions:
-        et = '0' if a == b else '{:.1f} demi-ton'.format(12 * math.log2(b / a))
-        c.append(f'<tr><td>{a}–{b} Hz</td><td>{et}</td>'
-                 f'<td>{html.escape(" · ".join(ins))}</td></tr>')
-    c.append('</table>')
+    def table(lignes, entete):
+        c = ['<table class="sommaire"><tr>' + ''.join(f'<th>{x}</th>' for x in entete) + '</tr>']
+        for l in lignes:
+            c.append('<tr>' + ''.join(f'<td>{x}</td>' for x in l) + '</tr>')
+        return ''.join(c) + '</table>'
+
+    c = ['<p>Tableaux produits depuis <code>Resultats-v7/</code> selon le '
+         '<a href="protocole.html">protocole figé</a>. Une convergence n\'est un '
+         '<b>unisson formantique</b> que si chacun de ses membres est <b>répliqué</b> ou '
+         '<b>probable</b>.</p>',
+         '<h2>Unissons formantiques (membres répliqués ou probables)</h2>']
+    if ex_v:
+        c.append(table([(f'<b>{h} Hz</b>', note_de.get(h, ''), html.escape(' · '.join(i)))
+                        for h, i in ex_v], ('Zone', 'Note', 'Instruments')))
+    else:
+        c.append('<p><b>Aucun.</b> Aucune paire d\'instruments ne partage un point de grille '
+                 'entre formants répliqués ou probables. Les unissons annoncés avant le '
+                 '02/12/2026 (1 108, 1 244, 2 216 Hz) réunissaient chacun au moins un formant '
+                 'qui ne se distingue pas du hasard : voir '
+                 '<a href="test-hasard-route-a.html">la route A contre le hasard</a>.</p>')
+    if reg_v:
+        c.append('<h2>Régions partagées, à un demi-ton près (répliqués ou probables)</h2>')
+        c.append(table([(f'{a}–{b} Hz', '{:.1f} demi-ton'.format(12 * math.log2(b / a)),
+                         html.escape(' · '.join(i))) for a, b, i in reg_v],
+                       ('Région', 'Étendue', 'Instruments')))
+    c.append('<h2>Coïncidences entre formants observés</h2>'
+             '<p>À titre documentaire. Au moins un membre de chacune ne dépasse pas le hasard '
+             'du test de réplication : ce sont des <b>hypothèses à tester</b>, pas des '
+             'unissons.</p>')
+    autres = [(h, i) for h, i in ex_o if (h, i) not in ex_v]
+    c.append(table([(f'{h} Hz', note_de.get(h, ''), html.escape(' · '.join(i)))
+                    for h, i in autres], ('Point de grille', 'Note', 'Instruments')))
+    autres_r = [r for r in reg_o if r not in reg_v]
+    if autres_r:
+        c.append(table([(f'{a}–{b} Hz', '{:.1f} demi-ton'.format(12 * math.log2(b / a)),
+                         html.escape(' · '.join(i))) for a, b, i in autres_r],
+                       ('Région', 'Étendue', 'Instruments')))
     return ''.join(c)
 
 

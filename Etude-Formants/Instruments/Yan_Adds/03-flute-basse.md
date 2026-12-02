@@ -36,11 +36,15 @@ version_mesure: 2026-10-23-wav-v1
 
 # Flûte basse
 
-> ## Statut des formants — révision du 26/10/2026
+> ## Statut des formants — protocole v1.0 (PROTOCOLE.md § 5)
 >
-> Confrontation des **cinq corpus**. Provenance de ce corpus : **VSL / ConTimbre / perso (Yan_Adds)**.
+> Cinq corpus confrontés. Provenance de ce corpus : **VSL / ConTimbre / perso (Yan_Adds)**.
 >
-> Aucun formant retenu. Si le résultat négatif est répliqué, c'est un acquis — voir `_CORPUS-CROISES.md`.
+> Aucun formant retenu dans ce corpus. Statut : **indéterminé** tant que la marge de détection (PROTOCOLE.md § 6.3) n'est pas mesurée — un résultat négatif n'est publiable comme « non détecté » qu'avec elle.
+>
+> **répliqué** : ≥ 3 corpus de provenances distinctes · **probable** : q ≤ 0,10 dans un test contre le hasard · **observé** : vu, mais non distinguable du hasard (ce n'est pas une réfutation). Voir `PROTOCOLE.md`, `_PERMUTATION-5-CORPUS.md`, `_ROUTE-B-NUL.md`.
+>
+> `etendue_residu` dans l'en-tête **n'est pas une largeur de bande** : c'est l'étendue du résidu de la méthode 8, souvent une butée de plage. Les largeurs mesurées sont dans `_LARGEURS-DE-BANDE.md`.
 
 ## Aucun formant retenu — corpus insuffisant et classe B
 

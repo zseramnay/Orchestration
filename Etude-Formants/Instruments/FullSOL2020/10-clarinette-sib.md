@@ -18,9 +18,9 @@ pertinence_formant: partielle
 rho_hauteur: 0.77
 
 formants:
-  - { hz: 1567, statut: "1 corpus", residu_db: 6.67, etendue_residu: [1108, 1759], verdict: retenu,  notes: 8 }
-  - { hz: 3517, statut: "route A", residu_db: 4.92, etendue_residu: [2792, 5915], verdict: retenu,  notes: 22 }
-  - { hz: 4974, residu_db: 4.03, etendue_residu: [2635, 5915], verdict: fragile, notes: 26 }
+  - { hz: 1567, route: "1 corpus", statut: "probable", residu_db: 6.67, etendue_residu: [1108, 1759], verdict: retenu-cr,  notes: 8 }
+  - { hz: 3517, route: "route A", statut: "observé", residu_db: 4.92, etendue_residu: [2792, 5915], verdict: retenu-cr,  notes: 22 }
+  - { hz: 4974, residu_db: 4.03, etendue_residu: [2635, 5915], verdict: fragile-cr, notes: 26 }
 
 candidats_rejetes:
   - { hz: 1108, residu_db: 3.84, verdict: rejete, raison: "+15,4 dB aux rangs 2-3 mais +4,3 dB seulement aux rangs 4-7 ; échec de robustesse" }
@@ -38,14 +38,16 @@ version_mesure: 2026-10-23-wav-v1
 
 # Clarinette en Sib
 
-> ## Statut des formants — révision du 26/10/2026
+> ## Statut des formants — protocole v1.0 (PROTOCOLE.md § 5)
 >
-> Confrontation des **cinq corpus**. Provenance de ce corpus : **IRCAM (FullSOL2020)**.
+> Cinq corpus confrontés. Provenance de ce corpus : **IRCAM (FullSOL2020)**.
 >
-> | Formant | Statut |
-> |---|---|
-> | **1567 Hz** | présent dans le seul corpus SOL |
-> | **3517 Hz** | **route A** — SOL + ZSamples au même point de grille, 3517 Hz · zone vue par SOL, Xsamples, ZSamples |
+> | Formant | Statut | Corpus au même point de grille | Test contre le hasard |
+> |---|---|---|---|
+> | **1567 Hz** (Sol6) | **probable** | SOL seul | route B : q = 0,10 |
+> | **3517 Hz** (La7) | **observé** | SOL + ZSamples | route A : q = 0,21 · route B : q = 1,00 |
+>
+> **répliqué** : ≥ 3 corpus de provenances distinctes · **probable** : q ≤ 0,10 dans un test contre le hasard · **observé** : vu, mais non distinguable du hasard (ce n'est pas une réfutation). Voir `PROTOCOLE.md`, `_PERMUTATION-5-CORPUS.md`, `_ROUTE-B-NUL.md`.
 >
 > `etendue_residu` dans l'en-tête **n'est pas une largeur de bande** : c'est l'étendue du résidu de la méthode 8, souvent une butée de plage. Les largeurs mesurées sont dans `_LARGEURS-DE-BANDE.md`.
 

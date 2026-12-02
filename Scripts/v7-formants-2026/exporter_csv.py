@@ -63,7 +63,9 @@ def cle(s):
 
 
 def champ(y, nom, defaut=''):
-    m = re.search(r'^%s:\s*(.+?)\s*(?:#.*)?$' % re.escape(nom), y, re.M)
+    # Un commentaire YAML est « espace + # ». Sans l'espace exigée, les dièses étaient
+    # pris pour des commentaires : « A#1–D#5 » devenait « A » (corrigé le 02/12/2026).
+    m = re.search(r'^%s:\s*(.+?)\s*(?:\s#.*)?$' % re.escape(nom), y, re.M)
     return m.group(1).strip() if m else defaut
 
 
@@ -83,6 +85,7 @@ def formants_yaml(y):
             verdict=champ_inline(ln, 'verdict'),
             statut=(re.search(r'statut:\s*"([^"]*)"', ln) or [None, ''])[1]
             if re.search(r'statut:\s*"', ln) else '',
+            route=(re.search(r'route:\s*"([^"]*)"', ln) or [None, ''])[1],
             notes=champ_inline(ln, 'notes')))
     return out
 
@@ -159,9 +162,9 @@ def main():
         rho = RHO.get(k, [{}])[0]
         loc = {int(r['formant_hz']): r for r in LOC.get(k, []) if r.get('formant_hz')}
 
-        par_route = {}
+        par_statut = {}
         for f in retenus:
-            par_route[f['statut']] = par_route.get(f['statut'], 0) + 1
+            par_statut[f['statut']] = par_statut.get(f['statut'], 0) + 1
 
         lignes_i.append(dict(
             id=champ(y, 'id'), instrument=nom, nom_en=champ(y, 'nom_en'),
@@ -177,9 +180,10 @@ def main():
             rho_VO=rho.get('rho_VO', ''), rho_VN=rho.get('rho_VN', ''),
             rho_etendue=rho.get('etendue', ''),
             n_formants_retenus=len(retenus),
-            n_route_A=par_route.get('route A', 0),
-            n_indetermine=par_route.get('indéterminé', 0),
-            n_un_corpus=par_route.get('1 corpus', 0),
+            n_replique=par_statut.get('répliqué', 0),
+            n_probable=par_statut.get('probable', 0),
+            n_observe=par_statut.get('observé', 0),
+            statut_instrument=('indéterminé' if not retenus else ''),
             pente_db_octave=champ(y, 'pente_db_octave'), pente_sd=champ(y, 'pente_sd'),
             harmoniques_par_note=champ(y, 'harmoniques_par_note'),
             balance_impair_pair_db=champ(y, 'balance_impair_pair_db'),
@@ -195,7 +199,9 @@ def main():
                 instrument=nom, id=champ(y, 'id'), famille=champ(y, 'famille'),
                 ordre=champ(y, 'ordre'), provenance=champ(y, 'provenance'),
                 rang=rang, hz=f['hz'], note=note_tempérée(f['hz']),
-                verdict=f['verdict'], statut=f['statut'] or '',
+                verdict=f['verdict'],
+                statut=f['statut'] if f['verdict'].startswith('retenu') else '',
+                route=f['route'] if f['verdict'].startswith('retenu') else '',
                 corpus=' '.join(vus), n_corpus=len(vus),
                 residu_db=f['residu'], n_notes=f['notes'],
                 largeur_lpc_hz=l.get('lpc_v7', ''), largeur_env_hz=l.get('env_v7', ''),
@@ -203,35 +209,24 @@ def main():
                 localisation=('non localisé' if q and float(q) < 2 else
                               ('localisé' if q else ''))))
 
-    # ---- zones établies dont aucune fiche ne porte la valeur ------------
-    # Appariement SANS regroupement préalable : un regroupement séquentiel
-    # chaîne depuis le premier élément d'une zone et peut séparer deux valeurs
-    # qui s'apparient. C'est ce qui avait fait manquer trois formants le 25/10,
-    # dont celui de l'alto.
-    prov = {cle(l['instrument']): l['provenance'] for l in lignes_i}
+    # ---- zones route A qu'aucune fiche ne porte --------------------------
+    # Calculées par statut_formants.centres_etablis — la règle même du statut, et
+    # non une copie (il y en avait une ici jusqu'au 02/12/2026). Statut selon
+    # PROTOCOLE.md § 5, par statut_protocole.
+    import statut_formants as SF
+    import statut_protocole as SP
+    C_sf, prov_sf = SF.charger_corpus(o.racine)
     deja = {}
     for l in lignes_f:
-        deja.setdefault(cle(l['instrument']), []).append(l['hz'])
+        deja.setdefault(cle(l['instrument']), []).append(int(l['hz']))
+    try:
+        V = SP.charger_validation(o.racine)
+        SP.verifier(V, C_sf, prov_sf, deja)
+    except SP.ValidationPerimee as e:
+        raise SystemExit(str(e))
     info_de = {cle(l['instrument']): l for l in lignes_i}
-    TOUS = dict(CORPUS)
-    TOUS['SOL'] = {k: [h for h in deja.get(k, [])] for k in deja}
     for k, info in info_de.items():
-        pts = [(f, c) for c, d in TOUS.items() for f in d.get(k, [])]
-        etab = []
-        for (a, ca), (b, cb) in itertools.combinations(pts, 2):
-            if ca == cb or abs(12 * math.log2(a / b)) >= 0.5:
-                continue
-            if {ca, cb} == {'SOL', 'VN'} and prov.get(k) == 'VSL':
-                continue
-            etab.append((math.sqrt(a * b), ca, cb))
-        etab.sort()
-        fus = []
-        for h, ca, cb in etab:
-            if fus and abs(12 * math.log2(h / fus[-1][0])) < 1.0:
-                fus[-1][1] |= {ca, cb}
-            else:
-                fus.append([h, {ca, cb}])
-        for h, cs in fus:
+        for h, cs in SF.centres_etablis(k, C_sf, prov_sf):
             centre = round(h)
             if any(abs(12 * math.log2(centre / x)) <= 1.05 for x in deja.get(k, [])):
                 continue          # déjà porté par une ligne de fiche
@@ -239,7 +234,8 @@ def main():
                 instrument=info['instrument'], id=info['id'], famille=info['famille'],
                 ordre=info['ordre'], provenance=info['provenance'],
                 rang='', hz=centre, note=note_tempérée(centre),
-                verdict='retenu (hors SOL)', statut='route A',
+                verdict='retenu (hors SOL)',
+                statut=SP.statut_hors_sol(k, h, cs, V), route='route A',
                 corpus=' '.join(sorted(cs)), n_corpus=len(cs),
                 residu_db='', n_notes='', largeur_lpc_hz='', largeur_env_hz='',
                 Q_enveloppe='', localisation=''))
@@ -258,10 +254,10 @@ def main():
     print('{} : {} formants ({} instruments)'.format(os.path.basename(f1), len(lignes_f),
                                                      len(lignes_i)))
     print('{} : {} instruments'.format(os.path.basename(f2), len(lignes_i)))
-    ra = sum(1 for x in lignes_f if x['statut'] == 'route A')
-    print('   dont route A : {}   indéterminé : {}   1 corpus : {}'.format(
-        ra, sum(1 for x in lignes_f if x['statut'] == 'indéterminé'),
-        sum(1 for x in lignes_f if x['statut'] == '1 corpus')))
+    print('   statut (PROTOCOLE § 5) — répliqué : {}   probable : {}   observé : {}'.format(
+        *[sum(1 for x in lignes_f if x['statut'] == s) for s in ('répliqué', 'probable', 'observé')]))
+    print('   route — route A : {}   indéterminé : {}   1 corpus : {}'.format(
+        *[sum(1 for x in lignes_f if x['route'] == s) for s in ('route A', 'indéterminé', '1 corpus')]))
     print('   sans aucun formant retenu : {}'.format(
         sum(1 for x in lignes_i if x['n_formants_retenus'] == 0)))
 

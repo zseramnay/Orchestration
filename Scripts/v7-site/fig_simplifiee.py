@@ -27,7 +27,7 @@ Choix de présentation
   · contour seul   : non tranché ;
   · VERDICTS : les conclusions de _RESONANCE-DE-CAISSE.md priment sur la règle ;
   · cuivres à l'aigu et au suraigu : toujours « suit la note » (borne de C7) ;
-  · losange / tireté : formant établi par route A (`formants-v7.csv`) ;
+  · losange / tireté : formant répliqué ou probable (`formants-v7.csv`, PROTOCOLE.md § 5) ;
   · largeur affichée plafonnée à 3 Bark ; au-delà le registre est dit instable.
 
 Les noms de zone (u, o, å, a, e, i) sont ceux de la V1 : une voyelle par zone
@@ -157,7 +157,7 @@ def charger_etablis():
     E = {}
     for r in csv.DictReader(open(os.path.join(ETUDE, 'Resultats-v7', 'formants-v7.csv'),
                                  encoding='utf-8')):
-        if r['statut'] == 'route A':
+        if r['statut'] in ('répliqué', 'probable'):     # PROTOCOLE.md § 5
             E.setdefault(r['id'], []).append(float(r['hz']))
     return E
 
@@ -310,7 +310,7 @@ def legende(fig, fonce, clair, cuivres, ncol=3):
          Patch(fc=clair, label='zone secondaire'),
          Line2D([], [], color='#777', lw=3, alpha=.45, label='tessiture du registre (fondamentales)'),
          Line2D([], [], marker='D', ls='', mfc='#222', mec='white', ms=6,
-                label='formant fixe établi (deux corpus)')]
+                label='formant fixe répliqué ou probable (PROTOCOLE.md § 5)')]
     if cuivres:
         h.append(Line2D([], [], ls='', label='p = doux · f = fort'))
     fig.legend(handles=h, loc='lower center', ncol=ncol, fontsize=8, frameon=False)

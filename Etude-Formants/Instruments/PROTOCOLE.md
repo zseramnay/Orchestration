@@ -1,13 +1,13 @@
 ---
 id: protocole
 titre: Protocole figé — mesure, réplication et statut des formants
-version: 1.0
+version: 1.1
 date: 2026-12-02
 commit_de_base: 9a6723e
 remplace: les critères dispersés dans 00-METHODE.md, _REPLICATION.md et _CORPUS-CROISES.md
 ---
 
-# Protocole figé — version 1.0 (2 décembre 2026)
+# Protocole figé — version 1.1 (2 décembre 2026)
 
 Ce fichier fixe **toutes** les règles qui produisent un chiffre ou un statut publié. Il fait
 foi en cas de désaccord avec un autre document. `00-METHODE.md` garde la justification des
@@ -19,8 +19,10 @@ exécution de `Reproduction/reproduire.py`. Un paramètre modifié après avoir 
 rend **exploratoire** tout résultat obtenu sur ces données-là : il ne sera confirmé que sur des
 données neuves (§ 7).
 
-Le § 1 à § 4 décrivent ce que le code fait **déjà**, constaté et non souhaité. Le § 5 à § 7
-fixent ce qui a été **décidé le 02/12/2026** et reste à implémenter (phase 2).
+Le § 1 à § 4 décrivent la chaîne de mesure et de confrontation, constatée dans le code.
+Le § 5 (statuts) est **implémenté depuis la v1.1** (`statut_protocole.py`). Restent à faire :
+la marge de détection (§ 6.3), la confirmation sur un corpus neuf (§ 7) et la séparation des
+trois niveaux de texte dans les fiches (§ 8).
 
 ---
 
@@ -92,10 +94,17 @@ uniformisées en `-cr` en phase 2.
 
 ---
 
-## 5. Statuts publiés — décidé le 02/12/2026, à implémenter
+## 5. Statuts publiés — implémenté (v1.1)
 
 Un formant reçoit **un seul** statut, calculé et jamais rédigé à la main. Le mot **« établi »
 est retiré** du vocabulaire publié.
+
+Implémentation : `statut_protocole.py` calcule le statut ; `statut_formants.py` l'écrit dans
+l'en-tête de chaque fiche (champ `statut`) avec la route à part (champ `route`), **à chaque
+exécution** ; `exporter_csv.py` le reporte dans `Resultats-v7/` (colonnes `statut`, `route`,
+`n_replique`, `n_probable`, `n_observe`, `statut_instrument`) ; le site et les figures le
+lisent de là. Le calcul **refuse de tourner** si les fichiers de `Validation/` ne portent plus
+sur les zones actuelles : tout changement de données impose de relancer les tests de § 6.
 
 | Statut | Règle |
 |---|---|
@@ -166,10 +175,10 @@ Toute fréquence publiée s'accompagne de sa note tempérée, car la résolution
 
 ---
 
-## Annexe A — état attendu à l'application du § 5
+## Annexe A — état à l'application du § 5
 
-Calculé le 02/12/2026 avec le présent protocole. C'est la prédiction que la phase 2 doit
-retrouver mécaniquement.
+Calculé le 02/12/2026 avant l'implémentation, puis **retrouvé à l'identique** par la chaîne
+générée (v1.1).
 
 | Statut | Formants |
 |---|---|
@@ -178,21 +187,27 @@ retrouver mécaniquement.
 | Observé | tous les autres formants retenus |
 | Indéterminé | instruments sans formant retenu, en attendant § 6.3 |
 
-## Annexe B — empreintes (SHA-256, 16 premiers caractères)
+## Annexe B — empreintes (SHA-256, 16 premiers caractères), v1.1
 
-| Fichier | Empreinte |
-|---|---|
-| `Scripts/v7-formants-2026/formants_lib.py` | `934a84dd061bf4a9` |
-| `Scripts/v7-formants-2026/corpus.py` | `9ef723acdaa84da9` |
-| `Scripts/v7-formants-2026/statut_formants.py` | `5a00173ac03e76a6` |
-| `Scripts/v7-formants-2026/exporter_csv.py` | `9c5b016f4ce0cb28` |
-| `Etude-Formants/Validation/permutation_5corpus.py` | `113e4e23f094d247` |
-| `Etude-Formants/Validation/route_b_nul.py` | `659cdc3e7c6bb924` |
-| `Etude-Formants/Reproduction/reproduire.py` | `5e9522e7db845a33` |
+| Fichier | Empreinte | |
+|---|---|---|
+| `Scripts/v7-formants-2026/formants_lib.py` | `934a84dd061bf4a9` | gelé, inchangé depuis 1.0 |
+| `Scripts/v7-formants-2026/corpus.py` | `9ef723acdaa84da9` | gelé, inchangé depuis 1.0 |
+| `Scripts/v7-formants-2026/statut_formants.py` | `ec17d2059cb77f5a` | |
+| `Scripts/v7-formants-2026/statut_protocole.py` | `d62219beca2a8b38` | nouveau |
+| `Scripts/v7-formants-2026/exporter_csv.py` | `fa1989588476d932` | |
+| `Scripts/v7-site/construire_site.py` | `beaf10df8f5d3c3b` | |
+| `Scripts/v7-site/figures.py` | `02da4c5af21f279e` | |
+| `Scripts/v7-site/fig_simplifiee.py` | `fac77aa7b65d4fa6` | |
+| `Etude-Formants/Validation/permutation_5corpus.py` | `113e4e23f094d247` | |
+| `Etude-Formants/Validation/route_b_nul.py` | `659cdc3e7c6bb924` | |
+| `Etude-Formants/Reproduction/reproduire.py` | `45f18f13f8e54117` | |
 
-`formants_lib.py` et `corpus.py` sont **gelés**. `statut_formants.py` et `exporter_csv.py`
-changeront en phase 2 pour implémenter le § 5 ; leur nouvelle empreinte entrera dans la
-version 1.1.
+**Ordre de la chaîne** : (`corpus.py` → mesures) → `Validation/permutation_5corpus.py`
+(`--decalage-max 6`, puis `12 --sortie permutation-5corpus-d12.json`) →
+`Validation/route_b_nul.py` → `statut_formants.py --tout --ecrire` → `exporter_csv.py` →
+`figures.py` → `fig_simplifiee.py` → `construire_site.py`. Contrôle :
+`Reproduction/reproduire.py` (rapport du 02/12/2026 à 11:10 : **REPRODUIT**).
 
 ## Journal
 
@@ -201,3 +216,13 @@ version 1.1.
   « probable » à q ≤ 0,10, route B en lecture stricte et réduite à la corroboration, retrait
   du mot « établi ». Fondé sur `Reproduction/PHASE-0.md`, `_PERMUTATION-5-CORPUS.md` et
   `_ROUTE-B-NUL.md`.
+- **1.1 — 2026-12-02.** § 5 implémenté et appliqué : 3 répliqués, 5 probables, 48 observés,
+  3 instruments indéterminés, conforme à l'annexe A. En chemin, trois défauts corrigés :
+  (1) le statut d'un formant n'était écrit que s'il manquait, donc jamais révisé — il est
+  désormais toujours recalculé ; (2) le lecteur d'en-tête du CSV et du site prenait les dièses
+  pour des commentaires (`A#1–D#5` → `A`) : 11 tessitures tronquées sur 22 ; (3) les zones hors
+  SOL étaient calculées par une copie de la règle dans `exporter_csv.py`, remplacée par la
+  règle elle-même. Verdicts uniformisés en `-cr`. Site : statuts gradués, trois pages de
+  synthèse ajoutées (protocole, deux tests contre le hasard), page des convergences refaite —
+  **aucun unisson formantique ne subsiste** ; seule région partagée entre formants validés :
+  trombone ténor 830 Hz et trombone basse 879 Hz (un demi-ton).

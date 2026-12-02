@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Route A contre le hasard — cinq corpus</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="bandeau"><h1>Route A contre le hasard — cinq corpus</h1></div>
+<p class="fil"><a href="../index.html">Sommaire</a> › Synthèses</p>
+<h1>La route A à cinq corpus dépasse-t-elle le hasard ?</h1>
+<blockquote>
+<p><strong>À lire avec</strong> <code>_REPLICATION.md</code> (test du 24/10, à deux corpus) et <code>_CORPUS-CROISES.md</code>
+(les 23 formants route A).</p>
+</blockquote>
+<h2>Pourquoi ce test</h2>
+<p>Le test de permutation de <code>_REPLICATION.md</code> a été fait à <strong>deux</strong> corpus. La route A actuelle
+demande qu'<strong>au moins un couple</strong> de corpus de provenances distinctes, parmi cinq, place la
+valeur au même point de grille (&lt; 0,5 demi-ton). Avec cinq corpus, il y a jusqu'à dix couples
+possibles par formant, donc beaucoup plus d'occasions de coïncidence. Les 23 formants publiés
+n'avaient jamais été confrontés à cette multiplicité.</p>
+<h2>Méthode</h2>
+<p>Le comptage reprend <strong>les fonctions mêmes du pipeline</strong> (<code>statut_formants.charger_corpus</code>,
+<code>centres_etablis</code>, <code>statut</code>), importées et non recopiées. Il retrouve les 23 publiés :
+16 portés par une fiche, 7 hors SOL.</p>
+<p>SOL reste fixe. Les quatre corpus externes sont soumis à deux modèles nuls, avec 20 000
+tirages chacun et la graine 20261202 :</p>
+<ul>
+<li><strong>N1, instruments mélangés.</strong> C'est le test du 24/10 étendu à cinq corpus. Il est trop
+  facile à battre : un tuba ne peut pas coïncider avec une petite flûte.</li>
+<li><strong>N2, transposition (modèle de référence).</strong> Les formants de chaque instrument, dans chaque
+  corpus, sont décalés d'un nombre entier de demi-tons tiré dans ±{2…6}. Le nombre de formants,
+  leurs écarts, le registre et l'alignement sur la grille sont conservés. C'est le témoin déjà
+  utilisé pour la carte vocalique. Sensibilité : ±{2…12}.</li>
+</ul>
+<p>Pour les p-valeurs <strong>par formant</strong>, on distingue deux cas :</p>
+<ul>
+<li><strong>Formant porté par une fiche.</strong> L'emplacement est fixé d'avance par SOL. L'événement nul
+  est que <code>statut()</code> donne « route A » avec une zone d'au moins autant de corpus.</li>
+<li><strong>Zone hors SOL.</strong> L'emplacement a été retenu <em>parce qu'</em>une coïncidence s'y trouvait. Un
+  test à cet endroit précis serait un test après coup, ce qui fausse le résultat (biais de
+  balayage). L'événement nul est donc qu'une zone hors SOL au moins aussi soutenue apparaisse
+  <strong>n'importe où</strong> pour cet instrument.</li>
+</ul>
+<p>Les p-valeurs sont ensuite corrigées par Benjamini-Hochberg sur les 23 tests.</p>
+<h2>Résultat d'ensemble</h2>
+<table>
+<thead>
+<tr>
+<th>Modèle</th>
+<th>Observé</th>
+<th>Nul : moyenne · IC 95 %</th>
+<th>p</th>
+<th>Part fortuite estimée</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>N1 mélange</td>
+<td>23</td>
+<td>8,1 · [3, 13]</td>
+<td>&lt; 0,0001</td>
+<td>35 %</td>
+</tr>
+<tr>
+<td><strong>N2 transposition ±6</strong></td>
+<td><strong>23</strong></td>
+<td><strong>10,6 · [6, 16]</strong></td>
+<td><strong>&lt; 0,0001</strong></td>
+<td><strong>46 %</strong></td>
+</tr>
+<tr>
+<td>N2 transposition ±12</td>
+<td>23</td>
+<td>9,8 · [5, 15]</td>
+<td>&lt; 0,0001</td>
+<td>43 %</td>
+</tr>
+<tr>
+<td>≥ 3 corpus, N2 ±6</td>
+<td>3</td>
+<td>0,52 · [0, 2]</td>
+<td>0,012</td>
+<td>17 %</td>
+</tr>
+<tr>
+<td>≥ 3 corpus, N2 ±12</td>
+<td>3</td>
+<td>0,42 · [0, 2]</td>
+<td>0,006</td>
+<td>14 %</td>
+</tr>
+</tbody>
+</table>
+<p>On retrouve la même conclusion que le 24/10, à une échelle plus grande. <strong>L'ensemble est
+établi, mais ses éléments ne le sont pas tous.</strong> Aucun tirage nul n'atteint 23. En revanche,
+le hasard en produit environ <strong>dix</strong>, si bien qu'à peu près la moitié des 23 peut être
+fortuite, sans qu'on sache lesquels. Les zones hors SOL sont à peine au-dessus du hasard :
+7 observées, 4,7 attendues sous N2.</p>
+<h2>Formant par formant</h2>
+<table>
+<thead>
+<tr>
+<th>Formant</th>
+<th>Corpus</th>
+<th>q (N2 ±6)</th>
+<th>q (N2 ±12)</th>
+<th>Lecture</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Trombone ténor 830 Hz</strong></td>
+<td>4 — SOL + VO + Xsamples + ZSamples</td>
+<td>&lt; 0,001</td>
+<td>0,001</td>
+<td><strong>répliqué</strong></td>
+</tr>
+<tr>
+<td><strong>Basson 1 108 Hz</strong></td>
+<td>3 — SOL + Xsamples + ZSamples</td>
+<td>&lt; 0,001</td>
+<td>0,018</td>
+<td><strong>répliqué</strong></td>
+</tr>
+<tr>
+<td><strong>Trombone basse 879 Hz</strong></td>
+<td>3 — SOL + VO + ZSamples</td>
+<td>&lt; 0,001</td>
+<td>0,018</td>
+<td><strong>répliqué</strong></td>
+</tr>
+<tr>
+<td>Basson 1 974 Hz</td>
+<td>2 — SOL + ZSamples</td>
+<td>&lt; 0,001</td>
+<td>0,29</td>
+<td>dépend du modèle nul</td>
+</tr>
+<tr>
+<td>Clarinette basse 1 244 Hz</td>
+<td>2 — SOL + Xsamples</td>
+<td>&lt; 0,001</td>
+<td>0,25</td>
+<td>dépend du modèle nul</td>
+</tr>
+<tr>
+<td>Trombone basse 1 759 Hz (couple VO + ZSamples à 1 669)</td>
+<td>2</td>
+<td>&lt; 0,001</td>
+<td>0,25</td>
+<td>dépend du modèle nul</td>
+</tr>
+<tr>
+<td>Trompette 4 695 Hz (couple VN + Xsamples à 4 974)</td>
+<td>2</td>
+<td>0,067</td>
+<td>0,25</td>
+<td>non concluant</td>
+</tr>
+<tr>
+<td>Les 16 autres, dont les 7 zones hors SOL</td>
+<td>2</td>
+<td>0,21 à 0,42</td>
+<td>0,25 à 0,35</td>
+<td><strong>non distinguables du hasard</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Parmi ces 16 figurent des formants mis en avant jusqu'ici : <strong>clarinette en Si♭ 3 517 Hz</strong>
+(q = 0,21), <strong>contrebasse 2 635 Hz</strong> (0,21), <strong>trompette 2 792 Hz</strong> (0,21), <strong>cor 2 216 Hz</strong>
+(0,21), <strong>violoncelle 1 108 et 3 948 Hz</strong>, <strong>violon 2 216 Hz</strong>.</p>
+<p>Pourquoi les accords à deux corpus tombent : chaque corpus ne retient que deux à quatre
+formants, tous posés sur la grille au demi-ton. Deux listes aussi courtes et aussi
+quantifiées se croisent souvent par hasard, et à cinq corpus les couples se multiplient.
+<strong>Un accord entre deux corpus sur la grille n'est jamais concluant à lui seul. Trois corpus
+le sont.</strong></p>
+<h2>Conséquences</h2>
+<ol>
+<li><strong>« Établi » ne peut plus désigner les 23.</strong> Selon la grille de l'audit, seuls les trois
+   formants à ≥ 3 corpus méritent « répliqué ». Les trois suivants sont « probables » (ils
+   résistent à un modèle nul et pas à l'autre). Les 17 autres sont « observés dans deux
+   corpus, non distinguables du hasard », ce qui ne veut pas dire réfutés.</li>
+<li><strong>Critère proposé pour le protocole figé (phase 1)</strong> : <em>répliqué = même point de grille
+   dans ≥ 3 corpus de provenances distinctes</em>, règle VSL maintenue. Il est fixé ici à partir
+   de ces données ; il ne vaudra <strong>confirmation</strong> que sur un corpus futur.</li>
+<li><strong>Les trois « plus solides » de <code>_REPLICATION.md</code></strong> (contrebasse 1 396, clarinette Si♭
+   3 517, trombone basse 879) : seul le trombone basse tient. La contrebasse 1 396 était déjà
+   indéterminée, et la clarinette Si♭ 3 517 retombe au niveau du hasard.</li>
+<li><strong>La route B</strong> (corroboration par méthodes indépendantes) n'est pas couverte par ce test.
+   Pour la clarinette en Si♭ 3 517 (LPC à 0,5 demi-ton) ou le basson 554, c'est désormais la
+   seule ligne de preuve qui reste. Elle mérite son propre modèle nul.</li>
+<li><strong>Les résultats négatifs ne sont pas concernés.</strong> Petite flûte, hautbois et flûtes n'ont
+   rien à apparier par hasard. Mais ils attendent toujours leur marge de détection (point 7
+   de l'audit).</li>
+</ol>
+<h2>Limites</h2>
+<ul>
+<li>N2 garde SOL fixe : il teste la réplication, pas la détection dans SOL elle-même.</li>
+<li>N2 ne sait recréer une coïncidence qu'avec des formants situés entre 2 et 6 (ou 12)
+  demi-tons de distance. Les deux amplitudes encadrent l'incertitude ; seuls les résultats
+  stables aux deux sont retenus.</li>
+<li>Les corpus restent traités comme indépendants au niveau du corpus. Les dépendances internes
+  (même musicien, même salle) ne sont pas modélisées (point 4B de l'audit).</li>
+</ul>
+<footer>Référence formantique de l'orchestre — Yan Maresz · page produite par <code>construire_site.py</code> depuis les fiches et <code>Resultats-v7/</code>.</footer>
+</body>
+</html>

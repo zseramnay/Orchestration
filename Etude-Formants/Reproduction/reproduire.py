@@ -51,7 +51,7 @@ def preparer(ws, corriger_mib=False):
     depuis leur propre emplacement) : ws/Scripts/v7-formants-2026, ws/Etude-Formants."""
     shutil.copytree(SCRIPTS, os.path.join(ws, 'Scripts', 'v7-formants-2026'),
                     ignore=shutil.ignore_patterns('__pycache__'))
-    for d in ('Instruments', 'Mesures', 'Largeurs'):
+    for d in ('Instruments', 'Mesures', 'Largeurs', 'Validation'):   # Validation : statuts § 5
         shutil.copytree(os.path.join(ETUDE, d), os.path.join(ws, 'Etude-Formants', d),
                         ignore=shutil.ignore_patterns('.DS_Store'))
     if os.path.isdir(os.path.join(RACINE, 'Data')):
@@ -64,8 +64,8 @@ def preparer(ws, corriger_mib=False):
 
 
 def patch_mib(ws):
-    """Correction proposée : slug() fusionnait « Clarinette en Sib » et
-    « Clarinette en Mib » sous la même clé. Appliquée à la COPIE seulement."""
+    """Correction Mib ≠ Sib — APPLIQUÉE au dépôt le 02/12/2026 ; l'option est
+    conservée pour l'historique et échoue désormais (motif introuvable)."""
     ancien = "    s = re.sub(r'\\b(en)\\s+(sib|mib|fa|ut)\\b', '', s)\n"
     nouveau = ("    s = re.sub(r'\\ben\\s+mib\\b', 'mib', s)   # Mib ≠ Sib\n"
                "    s = re.sub(r'\\b(en)\\s+(sib|fa|ut)\\b', '', s)\n")

@@ -18,8 +18,8 @@ pertinence_formant: pertinente
 rho_hauteur: 0.15
 
 formants:
-  - { hz: 879, statut: "route A",  residu_db: 2.65, etendue_residu: [415, 5915], verdict: retenu, notes: 23 }
-  - { hz: 1759, statut: "route A", residu_db: 3.89, etendue_residu: [698, 5915], verdict: retenu, notes: 32 }
+  - { hz: 879, route: "route A", statut: "répliqué",  residu_db: 2.65, etendue_residu: [415, 5915], verdict: retenu-cr, notes: 23 }
+  - { hz: 1759, route: "route A", statut: "probable", residu_db: 3.89, etendue_residu: [698, 5915], verdict: retenu-cr, notes: 32 }
   - { hz: 3320, residu_db: 3.29, etendue_residu: [659, 5915], verdict: fragile-cr, notes: 39,
       ic_bas: [4.4, -2.3], commentaire: "declasse le 23/10 : moitie de rang eleve a -1,2 dB" }
 
@@ -36,14 +36,16 @@ version_mesure: 2026-10-23-wav-v1
 
 # Trombone basse
 
-> ## Statut des formants — révision du 26/10/2026
+> ## Statut des formants — protocole v1.0 (PROTOCOLE.md § 5)
 >
-> Confrontation des **cinq corpus**. Provenance de ce corpus : **VSL / ConTimbre / perso (Yan_Adds)**.
+> Cinq corpus confrontés. Provenance de ce corpus : **VSL / ConTimbre / perso (Yan_Adds)**.
 >
-> | Formant | Statut |
-> |---|---|
-> | **879 Hz** | **route A** — SOL + VO + ZSamples au même point de grille, 879 Hz · zone vue par SOL, VO, ZSamples · pic localisé, Q = 2.7 |
-> | **1759 Hz** | **route A** — VO + ZSamples au même point de grille, 1669 Hz · zone vue par SOL, VO, ZSamples. ⚠ La valeur de cette fiche, 1759 Hz, est à +0.9 demi-ton du couple : c'est **1669 Hz** qui est établi |
+> | Formant | Statut | Corpus au même point de grille | Test contre le hasard |
+> |---|---|---|---|
+> | **879 Hz** (La5) | **répliqué** · pic localisé (Q = 2,7) | SOL + VO + ZSamples | route A : q < 0,001 · route B : q = 0,92 |
+> | **1759 Hz** (La6) | **probable** | VO + ZSamples | route A : q < 0,001 · route B : q = 1,00 |
+>
+> **répliqué** : ≥ 3 corpus de provenances distinctes · **probable** : q ≤ 0,10 dans un test contre le hasard · **observé** : vu, mais non distinguable du hasard (ce n'est pas une réfutation). Voir `PROTOCOLE.md`, `_PERMUTATION-5-CORPUS.md`, `_ROUTE-B-NUL.md`.
 >
 > `etendue_residu` dans l'en-tête **n'est pas une largeur de bande** : c'est l'étendue du résidu de la méthode 8, souvent une butée de plage. Les largeurs mesurées sont dans `_LARGEURS-DE-BANDE.md`.
 

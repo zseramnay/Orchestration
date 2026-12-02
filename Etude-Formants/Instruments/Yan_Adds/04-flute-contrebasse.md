@@ -18,7 +18,7 @@ pertinence_formant: partielle  # revise 23/10
 rho_hauteur: 0.76
 
 formants:
-  - { hz: 1759, statut: "1 corpus", residu_db: 2.30, etendue_residu: [1567, 5915], verdict: retenu-cr, notes: 5,
+  - { hz: 1759, route: "1 corpus", statut: "observé", residu_db: 2.30, etendue_residu: [1567, 5915], verdict: retenu-cr, notes: 5,
       ic_bas: [1.6, 1.0], commentaire: "retenu par critere assoupli 23/10 malgre 38 echantillons" }
 
 candidats_rejetes:
@@ -38,13 +38,15 @@ version_mesure: 2026-10-23-wav-v1
 
 # Flûte contrebasse
 
-> ## Statut des formants — révision du 26/10/2026
+> ## Statut des formants — protocole v1.0 (PROTOCOLE.md § 5)
 >
-> Confrontation des **cinq corpus**. Provenance de ce corpus : **VSL / ConTimbre / perso (Yan_Adds)**.
+> Cinq corpus confrontés. Provenance de ce corpus : **VSL / ConTimbre / perso (Yan_Adds)**.
 >
-> | Formant | Statut |
-> |---|---|
-> | **1759 Hz** | présent dans le seul corpus SOL |
+> | Formant | Statut | Corpus au même point de grille | Test contre le hasard |
+> |---|---|---|---|
+> | **1759 Hz** (La6) | **observé** | SOL seul | route B : q = 1,00 |
+>
+> **répliqué** : ≥ 3 corpus de provenances distinctes · **probable** : q ≤ 0,10 dans un test contre le hasard · **observé** : vu, mais non distinguable du hasard (ce n'est pas une réfutation). Voir `PROTOCOLE.md`, `_PERMUTATION-5-CORPUS.md`, `_ROUTE-B-NUL.md`.
 >
 > `etendue_residu` dans l'en-tête **n'est pas une largeur de bande** : c'est l'étendue du résidu de la méthode 8, souvent une butée de plage. Les largeurs mesurées sont dans `_LARGEURS-DE-BANDE.md`.
 

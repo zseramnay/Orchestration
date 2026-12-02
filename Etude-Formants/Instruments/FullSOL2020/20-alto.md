@@ -18,10 +18,10 @@ pertinence_formant: pertinente
 rho_hauteur: 0.87
 
 formants:
-  - { hz: 1318, statut: "1 corpus", residu_db: 1.80, etendue_residu: [1108, 5915], verdict: retenu, notes: 8 }
-  - { hz: 2091, statut: "1 corpus", residu_db: 3.62, etendue_residu: [1863, 5915], verdict: retenu, notes: 15 }
-  - { hz: 3517, statut: "indéterminé", residu_db: 5.81, etendue_residu: [2792, 5915], verdict: retenu, notes: 24 }
-  - { hz: 4974, statut: "1 corpus", residu_db: 4.14, etendue_residu: [1863, 5915], verdict: retenu, notes: 30 }
+  - { hz: 1318, route: "1 corpus", statut: "observé", residu_db: 1.80, etendue_residu: [1108, 5915], verdict: retenu-cr, notes: 8 }
+  - { hz: 2091, route: "1 corpus", statut: "observé", residu_db: 3.62, etendue_residu: [1863, 5915], verdict: retenu-cr, notes: 15 }
+  - { hz: 3517, route: "indéterminé", statut: "observé", residu_db: 5.81, etendue_residu: [2792, 5915], verdict: retenu-cr, notes: 24 }
+  - { hz: 4974, route: "1 corpus", statut: "observé", residu_db: 4.14, etendue_residu: [1863, 5915], verdict: retenu-cr, notes: 30 }
 
 pente_db_octave: -15.6
 pente_sd: 1.8
@@ -36,16 +36,20 @@ version_mesure: 2026-10-23-wav-v1
 
 # Alto
 
-> ## Statut des formants — révision du 26/10/2026
+> ## Statut des formants — protocole v1.0 (PROTOCOLE.md § 5)
 >
-> Confrontation des **cinq corpus**. Provenance de ce corpus : **IRCAM (FullSOL2020)**.
+> Cinq corpus confrontés. Provenance de ce corpus : **IRCAM (FullSOL2020)**.
 >
-> | Formant | Statut |
-> |---|---|
-> | **1318 Hz** | présent dans le seul corpus SOL |
-> | **2091 Hz** | présent dans le seul corpus SOL |
-> | **3517 Hz** | **indéterminé** — concordance à un demi-ton avec ZSamples mais aucun couple au même point de grille. Environ une concordance sur quatre à ce seuil est fortuite. |
-> | **4974 Hz** | présent dans le seul corpus SOL |
+> | Formant | Statut | Corpus au même point de grille | Test contre le hasard |
+> |---|---|---|---|
+> | **1318 Hz** (Mi6) | **observé** | SOL seul | route B : q = 0,99 |
+> | **2091 Hz** (Do7) | **observé** | SOL seul | route B : q = 0,99 |
+> | **3517 Hz** (La7) | **observé** | SOL seul | route B : q = 1,00 |
+> | **4974 Hz** (Ré♯8) | **observé** | SOL seul | route B : q = 1,00 |
+>
+> Zones vues par d'autres corpus, absentes de SOL : 3748 Hz (La♯7) — VO + ZSamples, **observé**.
+>
+> **répliqué** : ≥ 3 corpus de provenances distinctes · **probable** : q ≤ 0,10 dans un test contre le hasard · **observé** : vu, mais non distinguable du hasard (ce n'est pas une réfutation). Voir `PROTOCOLE.md`, `_PERMUTATION-5-CORPUS.md`, `_ROUTE-B-NUL.md`.
 >
 > `etendue_residu` dans l'en-tête **n'est pas une largeur de bande** : c'est l'étendue du résidu de la méthode 8, souvent une butée de plage. Les largeurs mesurées sont dans `_LARGEURS-DE-BANDE.md`.
 

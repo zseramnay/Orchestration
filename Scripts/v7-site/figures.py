@@ -5,7 +5,8 @@ figures.py — regénère toutes les figures du site v2 (tâche B3 du plan de re
 Trois familles de figures :
 
   composite-<id>.png    par instrument : le résidu local médian de la méthode 8,
-                        une courbe par corpus, avec les formants établis marqués.
+                        une courbe par corpus, formants marqués selon leur statut
+                        (PROTOCOLE.md § 5 : répliqué, probable, observé).
                         C'est la figure qui MONTRE la route A : deux corpus de
                         provenances distinctes qui culminent au même point.
 
@@ -78,8 +79,8 @@ def charger_instruments():
     with open(os.path.join(RES, 'instruments-v7.csv'), encoding='utf-8') as f:
         L = list(csv.DictReader(f))
     for r in L:
-        for k in ('ordre', 'n_echantillons', 'n_formants_retenus', 'n_route_A',
-                  'harmoniques_par_note'):
+        for k in ('ordre', 'n_echantillons', 'n_formants_retenus', 'n_replique',
+                  'n_probable', 'n_observe', 'harmoniques_par_note'):
             r[k] = int(r[k]) if r.get(k, '').strip() else None
         for k in ('pente_db_octave', 'pente_sd', 'balance_impair_pair_db',
                   'rho_etendue', 'enveloppe_vraie_hz'):
@@ -234,15 +235,14 @@ def fig_composite(inst, env_par_corpus, formants, chemin):
     # Deux niveaux en alternance, pour que deux formants distants d'un demi-ton
     # (Si4 et Do♯5 du basson, par exemple) ne s'écrivent pas l'un sur l'autre.
     bas = ymin - (ymax - ymin) * 0.07
+    # PROTOCOLE.md § 5 : répliqué = plein foncé, probable = plein clair, observé = tireté
+    STYLE = {'répliqué': ('#222', 1.3, '-', 'bold'), 'probable': ('#666', 1.0, '-', 'bold'),
+             'observé': ('#aaa', 0.8, '--', 'normal')}
     for k, r in enumerate(sorted(formants, key=lambda x: x['hz'])):
-        routeA = r['statut'] == 'route A'
-        ax.axvline(r['hz'], color='#333' if routeA else '#aaa',
-                   lw=1.1 if routeA else 0.8, ls='-' if routeA else '--',
-                   alpha=.85, zorder=0)
+        col, lw, ls, fw = STYLE.get(r['statut'], STYLE['observé'])
+        ax.axvline(r['hz'], color=col, lw=lw, ls=ls, alpha=.85, zorder=0)
         ax.annotate(r['note'], (r['hz'], bas - (ymax - ymin) * 0.075 * (k % 2)),
-                    ha='center', va='top', fontsize=7.5,
-                    color='#222' if routeA else '#888',
-                    fontweight='bold' if routeA else 'normal',
+                    ha='center', va='top', fontsize=7.5, color=col, fontweight=fw,
                     bbox=dict(facecolor='white', edgecolor='none', pad=0.8))
     if formants:
         ax.set_ylim(bas - (ymax - ymin) * 0.20, ymax + (ymax - ymin) * 0.05)
@@ -254,10 +254,11 @@ def fig_composite(inst, env_par_corpus, formants, chemin):
     ax.set_xlabel('fréquence (Hz, échelle logarithmique)')
     ax.set_ylabel('résidu local médian (dB)')
     n = len(formants)
-    nA = sum(1 for r in formants if r['statut'] == 'route A')
-    sous = ('aucun formant retenu' if n == 0 else
-            '{} formant{} retenu{} · {} par route A'.format(
-                n, 's' if n > 1 else '', 's' if n > 1 else '', nA))
+    nR = sum(1 for r in formants if r['statut'] == 'répliqué')
+    nP = sum(1 for r in formants if r['statut'] == 'probable')
+    sous = ('aucun formant retenu — indéterminé' if n == 0 else
+            '{} formant{} retenu{} · {} répliqué · {} probable'.format(
+                n, 's' if n > 1 else '', 's' if n > 1 else '', nR, nP))
     titre(ax, inst['instrument'], 'classe {} · {}'.format(inst['classe'] or '—', sous))
     ax.legend(loc='upper left', ncol=5, fontsize=7.5)
     fig.savefig(chemin)
@@ -338,14 +339,14 @@ def fig_vocalique(inst, cartes_par_corpus, chemin):
     return True
 
 # ════════════════════ figure 3 : convergences (synthèse) ═══════════════════
-def zones_convergence(FORM):
+def zones_convergence(FORM, statuts=('répliqué', 'probable')):
     """Reprend mot pour mot le regroupement de `page_convergences()` dans
     construire_site.py : la figure et la page ne peuvent donc pas se contredire.
     Unisson = même point de grille, plusieurs instruments. Région = chaîne de
     points dont l'écart consécutif ≤ 1,05 demi-ton ET l'étendue totale ≤ 2."""
     par_hz = {}
     for f in FORM:
-        if f['statut'] == 'route A':
+        if f['statut'] in statuts:
             par_hz.setdefault(int(f['hz']), set()).add(f['instrument'])
     hzs = sorted(par_hz)
     unissons = [(h, h, sorted(par_hz[h])) for h in hzs if len(par_hz[h]) > 1]
@@ -366,16 +367,27 @@ def zones_convergence(FORM):
     return unissons, regions
 
 def fig_convergences(INST, FORM, chemin):
-    porteurs = [i for i in INST if any(f['id'] == i['id'] and f['statut']
-                                       in ('route A', '1 corpus') for f in FORM)]
+    TOUS = ('répliqué', 'probable', 'observé')
+    porteurs = [i for i in INST if any(f['id'] == i['id'] and f['statut'] in TOUS
+                                       for f in FORM)]
     # bois en haut : l'ordre de la partition, lu de haut en bas
     porteurs.sort(key=lambda i: (['bois', 'cuivres', 'cordes'].index(i['famille']),
                                  i['ordre']), reverse=True)
     unissons, regions = zones_convergence(FORM)
+    # coïncidences entre formants seulement observés : grisées, à part
+    u_obs, r_obs = zones_convergence(FORM, TOUS)
+    u_obs = [u for u in u_obs if u not in unissons]
+    r_obs = [r for r in r_obs if r not in regions]
     note_de = {int(f['hz']): f['note'] for f in FORM}
     fig, ax = plt.subplots(figsize=(8.0, 0.33 * len(porteurs) + 2.1))
     haut = len(porteurs) - 0.45
 
+    for a, b, ins in r_obs:
+        ax.axvspan(a / 2 ** (0.5 / 12), b * 2 ** (0.5 / 12), color='#bbbbbb',
+                   alpha=.15, lw=0, zorder=0)
+    for a, b, ins in u_obs:
+        ax.axvspan(a / 2 ** (0.5 / 12), a * 2 ** (0.5 / 12), color='#bbbbbb',
+                   alpha=.35, lw=0, zorder=0)
     for a, b, ins in regions:
         ax.axvspan(a / 2 ** (0.5 / 12), b * 2 ** (0.5 / 12), color='#e8b64c',
                    alpha=.18, lw=0, zorder=0)
@@ -386,13 +398,14 @@ def fig_convergences(INST, FORM, chemin):
                     ha='center', va='bottom', fontsize=7.5, color='#8a6a1a')
 
     for y, i in enumerate(porteurs):
-        fs = [f for f in FORM if f['id'] == i['id']
-              and f['statut'] in ('route A', '1 corpus')]
+        fs = [f for f in FORM if f['id'] == i['id'] and f['statut'] in TOUS]
         col = COULEUR_FAMILLE[i['famille']]
         ax.axhline(y, color='#f0f0f0', lw=0.6, zorder=0)
         for f in fs:
-            A = f['statut'] == 'route A'
-            ax.scatter(f['hz'], y, s=68 if A else 40, color=col if A else 'none',
+            s = f['statut']
+            ax.scatter(f['hz'], y, s={'répliqué': 80, 'probable': 60}.get(s, 34),
+                       color=col if s != 'observé' else 'none',
+                       alpha=1 if s == 'répliqué' else .55 if s == 'probable' else 1,
                        edgecolor=col, linewidth=1.3, zorder=3)
     # séparateurs de famille
     for y in range(1, len(porteurs)):
@@ -407,18 +420,18 @@ def fig_convergences(INST, FORM, chemin):
     ax.set_xticklabels(['400', '600', '900', '1 400', '2 000', '3 000', '4 500'])
     ax.set_xlabel('fréquence (Hz, échelle logarithmique)')
     ax.grid(axis='y', visible=False)
-    nA = sum(1 for f in FORM if f['statut'] == 'route A')
-    nI = len({f['instrument'] for f in FORM if f['statut'] == 'route A'})
+    nb = {s: sum(1 for f in FORM if f['statut'] == s) for s in TOUS}
     titre(ax, 'Les formants retenus et leurs convergences',
-          '{} formants par route A sur {} instruments · {} retenus sur un seul corpus'
-          .format(nA, nI, sum(1 for f in FORM if f['statut'] == '1 corpus')))
+          '{} répliqués · {} probables · {} observés (PROTOCOLE.md § 5)'
+          .format(nb['répliqué'], nb['probable'], nb['observé']))
     ax.legend(handles=[
-        Line2D([], [], marker='o', ls='', color='#555', label='route A (deux provenances)'),
-        Line2D([], [], marker='o', ls='', mfc='none', color='#555', label='un seul corpus'),
-        Rectangle((0, 0), 1, 1, color='#e8b64c', alpha=.45, label='unisson formantique'),
-        Rectangle((0, 0), 1, 1, color='#e8b64c', alpha=.18, label='région partagée')],
+        Line2D([], [], marker='o', ls='', color='#555', label='répliqué (≥ 3 corpus)'),
+        Line2D([], [], marker='o', ls='', color='#555', alpha=.55, label='probable'),
+        Line2D([], [], marker='o', ls='', mfc='none', color='#555', label='observé'),
+        Rectangle((0, 0), 1, 1, color='#e8b64c', alpha=.45, label='unisson (répliqués/probables)'),
+        Rectangle((0, 0), 1, 1, color='#bbbbbb', alpha=.35, label='coïncidence entre observés')],
         loc='upper center', bbox_to_anchor=(0.5, 0.0),
-        bbox_transform=fig.transFigure, ncol=4, fontsize=7.5)
+        bbox_transform=fig.transFigure, ncol=3, fontsize=7.5)
     fig.savefig(chemin)
     plt.close(fig)
     return True
@@ -549,7 +562,7 @@ def main():
 
     par_inst = defaultdict(list)
     for f in FORM:
-        if f['statut'] in ('route A', '1 corpus'):
+        if f['statut'] in ('répliqué', 'probable', 'observé'):
             par_inst[f['id']].append(f)
 
     if a.liste:

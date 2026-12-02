@@ -19,9 +19,9 @@ pertinence_formant: pertinente
 rho_hauteur: 0.42
 
 formants:
-  - { hz: 329, statut: "indéterminé",  residu_db: 4.59, etendue_residu: [277, 370],   verdict: retenu, notes: 8 }
-  - { hz: 698, statut: "indéterminé",  residu_db: 5.87, etendue_residu: [587, 783],   verdict: retenu, notes: 22 }
-  - { hz: 1174, statut: "indéterminé", residu_db: 4.16, etendue_residu: [1046, 1479], verdict: retenu, notes: 30 }
+  - { hz: 329, route: "indéterminé", statut: "observé",  residu_db: 4.59, etendue_residu: [277, 370],   verdict: retenu-cr, notes: 8 }
+  - { hz: 698, route: "indéterminé", statut: "observé",  residu_db: 5.87, etendue_residu: [587, 783],   verdict: retenu-cr, notes: 22 }
+  - { hz: 1174, route: "indéterminé", statut: "observé", residu_db: 4.16, etendue_residu: [1046, 1479], verdict: retenu-cr, notes: 30 }
 
 candidats_rejetes:
   - { hz: 4432, residu_db: 2.52, verdict: rejete, raison: "un seul groupe de rang alimenté (k>=16)" }
@@ -39,15 +39,17 @@ version_mesure: 2026-10-23-wav-v1
 
 # Contrebasson
 
-> ## Statut des formants — révision du 26/10/2026
+> ## Statut des formants — protocole v1.0 (PROTOCOLE.md § 5)
 >
-> Confrontation des **cinq corpus**. Provenance de ce corpus : **VSL / ConTimbre / perso (Yan_Adds)**.
+> Cinq corpus confrontés. Provenance de ce corpus : **VSL / ConTimbre / perso (Yan_Adds)**.
 >
-> | Formant | Statut |
-> |---|---|
-> | **329 Hz** | **indéterminé** — le seul couple strict est SOL + VN, or les deux sont du VSL (voir `_CORPUS-CROISES.md`) |
-> | **698 Hz** | **indéterminé** — le seul couple strict est SOL + VN, or les deux sont du VSL (voir `_CORPUS-CROISES.md`) |
-> | **1174 Hz** | **indéterminé** — le seul couple strict est SOL + VN, or les deux sont du VSL (voir `_CORPUS-CROISES.md`) |
+> | Formant | Statut | Corpus au même point de grille | Test contre le hasard |
+> |---|---|---|---|
+> | **329 Hz** (Mi4) | **observé** | SOL seul | route B : q = 1,00 |
+> | **698 Hz** (Fa5) | **observé** | SOL seul | route B : q = 1,00 |
+> | **1174 Hz** (Ré6) | **observé** | SOL seul | route B : q = 1,00 |
+>
+> **répliqué** : ≥ 3 corpus de provenances distinctes · **probable** : q ≤ 0,10 dans un test contre le hasard · **observé** : vu, mais non distinguable du hasard (ce n'est pas une réfutation). Voir `PROTOCOLE.md`, `_PERMUTATION-5-CORPUS.md`, `_ROUTE-B-NUL.md`.
 >
 > `etendue_residu` dans l'en-tête **n'est pas une largeur de bande** : c'est l'étendue du résidu de la méthode 8, souvent une butée de plage. Les largeurs mesurées sont dans `_LARGEURS-DE-BANDE.md`.
 

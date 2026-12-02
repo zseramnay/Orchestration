@@ -18,9 +18,9 @@ pertinence_formant: partielle
 rho_hauteur: 0.62
 
 formants:
-  - { hz: 2792, statut: "route A", residu_db: 2.96, etendue_residu: [1318, 5915], verdict: retenu,  notes: 14 }
-  - { hz: 4695, statut: "route A", residu_db: 4.17, etendue_residu: [1318, 5915], verdict: retenu,  notes: 22 }
-  - { hz: 2091, residu_db: 2.77, etendue_residu: [1318, 5915], verdict: fragile, notes: 9 }
+  - { hz: 2792, route: "route A", statut: "observé", residu_db: 2.96, etendue_residu: [1318, 5915], verdict: retenu-cr,  notes: 14 }
+  - { hz: 4695, route: "route A", statut: "probable", residu_db: 4.17, etendue_residu: [1318, 5915], verdict: retenu-cr,  notes: 22 }
+  - { hz: 2091, residu_db: 2.77, etendue_residu: [1318, 5915], verdict: fragile-cr, notes: 9 }
 
 candidats_rejetes:
   - { hz: 1479, residu_db: 2.51, verdict: fragile-cr, ic_bas: [1.4, 1.3],
@@ -40,14 +40,16 @@ version_mesure: 2026-10-23-wav-v1
 
 # Trompette en Ut
 
-> ## Statut des formants — révision du 26/10/2026
+> ## Statut des formants — protocole v1.0 (PROTOCOLE.md § 5)
 >
-> Confrontation des **cinq corpus**. Provenance de ce corpus : **IRCAM (FullSOL2020)**.
+> Cinq corpus confrontés. Provenance de ce corpus : **IRCAM (FullSOL2020)**.
 >
-> | Formant | Statut |
-> |---|---|
-> | **2792 Hz** | **route A** — SOL + VN au même point de grille, 2792 Hz · zone vue par SOL, VN · ⚠ **aucun pic localisé** : Q = 1.0 sur l'enveloppe vraie, c'est une région d'énergie et non une résonance |
-> | **4695 Hz** | **route A** — VN + Xsamples au même point de grille, 4974 Hz · zone vue par SOL, VN, Xsamples. ⚠ La valeur de cette fiche, 4695 Hz, est à -1.0 demi-ton du couple : c'est **4974 Hz** qui est établi |
+> | Formant | Statut | Corpus au même point de grille | Test contre le hasard |
+> |---|---|---|---|
+> | **2792 Hz** (Fa7) | **observé** · **zone de renforcement** (Q = 1,0, pas de pic localisé) | SOL + VN | route A : q = 0,21 · route B : q = 1,00 |
+> | **4695 Hz** (Ré8) | **probable** | VN + Xsamples | route A : q = 0,07 · route B : q = 1,00 |
+>
+> **répliqué** : ≥ 3 corpus de provenances distinctes · **probable** : q ≤ 0,10 dans un test contre le hasard · **observé** : vu, mais non distinguable du hasard (ce n'est pas une réfutation). Voir `PROTOCOLE.md`, `_PERMUTATION-5-CORPUS.md`, `_ROUTE-B-NUL.md`.
 >
 > `etendue_residu` dans l'en-tête **n'est pas une largeur de bande** : c'est l'étendue du résidu de la méthode 8, souvent une butée de plage. Les largeurs mesurées sont dans `_LARGEURS-DE-BANDE.md`.
 

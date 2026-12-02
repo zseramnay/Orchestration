@@ -18,10 +18,10 @@ pertinence_formant: pertinente
 rho_hauteur: 0.82
 
 formants:
-  - { hz: 1108, statut: "route A", residu_db: 4.26, etendue_residu: [932, 1174],  verdict: retenu,  notes: 15 }
-  - { hz: 2216, statut: "1 corpus", residu_db: 6.55, etendue_residu: [1863, 2635], verdict: retenu,  notes: 28 }
-  - { hz: 3948, statut: "route A", residu_db: 4.14, etendue_residu: [1759, 5915], verdict: retenu,  notes: 38 }
-  - { hz: 554, statut: "1 corpus",  residu_db: 3.38, etendue_residu: [494, 622],   verdict: retenu-cr, notes: 6,
+  - { hz: 1108, route: "route A", statut: "observé", residu_db: 4.26, etendue_residu: [932, 1174],  verdict: retenu-cr,  notes: 15 }
+  - { hz: 2216, route: "1 corpus", statut: "observé", residu_db: 6.55, etendue_residu: [1863, 2635], verdict: retenu-cr,  notes: 28 }
+  - { hz: 3948, route: "route A", statut: "observé", residu_db: 4.14, etendue_residu: [1759, 5915], verdict: retenu-cr,  notes: 38 }
+  - { hz: 554, route: "1 corpus", statut: "observé",  residu_db: 3.38, etendue_residu: [494, 622],   verdict: retenu-cr, notes: 6,
       ic_bas: [2.0, 3.9], commentaire: "CONFIRME le 23/10 ; coincide exactement avec le basson" }
 
 pente_db_octave: -13.3
@@ -37,16 +37,20 @@ version_mesure: 2026-10-23-wav-v1
 
 # Violoncelle
 
-> ## Statut des formants — révision du 26/10/2026
+> ## Statut des formants — protocole v1.0 (PROTOCOLE.md § 5)
 >
-> Confrontation des **cinq corpus**. Provenance de ce corpus : **IRCAM (FullSOL2020)**.
+> Cinq corpus confrontés. Provenance de ce corpus : **IRCAM (FullSOL2020)**.
 >
-> | Formant | Statut |
-> |---|---|
-> | **554 Hz** | présent dans le seul corpus SOL |
-> | **1108 Hz** | **route A** — SOL + VN au même point de grille, 1108 Hz · zone vue par SOL, VN · pic localisé, Q = 6.4 |
-> | **2216 Hz** | présent dans le seul corpus SOL |
-> | **3948 Hz** | **route A** — SOL + VN au même point de grille, 3948 Hz · zone vue par SOL, VN · pic localisé, Q = 18.3 |
+> | Formant | Statut | Corpus au même point de grille | Test contre le hasard |
+> |---|---|---|---|
+> | **554 Hz** (Do♯5) | **observé** | SOL seul | route B : q = 1,00 |
+> | **1108 Hz** (Do♯6) | **observé** · pic localisé (Q = 6,4) | SOL + VN | route A : q = 0,25 · route B : q = 0,60 |
+> | **2216 Hz** (Do♯7) | **observé** | SOL seul | route B : q = 0,99 |
+> | **3948 Hz** (Si7) | **observé** · pic localisé (Q = 18,3) | SOL + VN | route A : q = 0,30 · route B : q = 1,00 |
+>
+> Zones vues par d'autres corpus, absentes de SOL : 2631 Hz (Mi7) — VN + VO, **observé**.
+>
+> **répliqué** : ≥ 3 corpus de provenances distinctes · **probable** : q ≤ 0,10 dans un test contre le hasard · **observé** : vu, mais non distinguable du hasard (ce n'est pas une réfutation). Voir `PROTOCOLE.md`, `_PERMUTATION-5-CORPUS.md`, `_ROUTE-B-NUL.md`.
 >
 > `etendue_residu` dans l'en-tête **n'est pas une largeur de bande** : c'est l'étendue du résidu de la méthode 8, souvent une butée de plage. Les largeurs mesurées sont dans `_LARGEURS-DE-BANDE.md`.
 
