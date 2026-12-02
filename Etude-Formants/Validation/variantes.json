@@ -1,0 +1,3786 @@
+{
+ "date": "2026-12-02",
+ "graine": 20261202,
+ "tirages": 5000,
+ "seuil_q": 0.1,
+ "zones": [
+  {
+   "variante": "trombonetenorcup",
+   "hz": 1244,
+   "corpus": [
+    "SOL",
+    "Xsamples"
+   ],
+   "fiche": 1244,
+   "p_d6": 0.0001999600079984003,
+   "q_d6": 0.00046657335199626744,
+   "p_d12": 0.04879024195160968,
+   "q_d12": 0.09490101979604079
+  },
+  {
+   "variante": "trombonetenorcup",
+   "hz": 2635,
+   "corpus": [
+    "Xsamples",
+    "ZSamples"
+   ],
+   "fiche": null,
+   "p_d6": 0.09378124375124974,
+   "q_d6": 0.13129374125174964,
+   "p_d12": 0.0649870025994801,
+   "q_d12": 0.09490101979604079
+  },
+  {
+   "variante": "trombonetenorsourdineseche",
+   "hz": 1244,
+   "corpus": [
+    "SOL",
+    "ZSamples"
+   ],
+   "fiche": 1244,
+   "p_d6": 0.0001999600079984003,
+   "q_d6": 0.00046657335199626744,
+   "p_d12": 0.04879024195160968,
+   "q_d12": 0.09490101979604079
+  },
+  {
+   "variante": "trombonetenorwahouvert",
+   "hz": 2091,
+   "corpus": [
+    "SOL",
+    "ZSamples"
+   ],
+   "fiche": 2091,
+   "p_d6": 0.0001999600079984003,
+   "q_d6": 0.00046657335199626744,
+   "p_d12": 0.08958208358328335,
+   "q_d12": 0.1045124308471639
+  },
+  {
+   "variante": "trompettecup",
+   "hz": 2792,
+   "corpus": [
+    "Xsamples",
+    "ZSamples"
+   ],
+   "fiche": null,
+   "p_d6": 0.07938412317536493,
+   "q_d6": 0.13129374125174964,
+   "p_d12": 0.055188962207558485,
+   "q_d12": 0.09490101979604079
+  },
+  {
+   "variante": "trompetteharmon",
+   "hz": 2792,
+   "corpus": [
+    "Xsamples",
+    "ZSamples"
+   ],
+   "fiche": null,
+   "p_d6": 0.11677664467106579,
+   "q_d6": 0.1362394187829101,
+   "p_d12": 0.06778644271145771,
+   "q_d12": 0.09490101979604079
+  },
+  {
+   "variante": "violoncellesourdine",
+   "hz": 2088,
+   "corpus": [
+    "SOL",
+    "VO"
+   ],
+   "fiche": 2091,
+   "p_d6": 0.1881623675264947,
+   "q_d6": 0.1881623675264947,
+   "p_d12": 0.15856828634273146,
+   "q_d12": 0.15856828634273143
+  }
+ ],
+ "tests": {
+  "N2-d6": {
+   "observe": 7,
+   "nul_moyenne": 5.0662,
+   "nul_ic95": [
+    2.0,
+    9.0
+   ],
+   "p": 0.22395520895820836
+  },
+  "N2-d12": {
+   "observe": 7,
+   "nul_moyenne": 4.258,
+   "nul_ic95": [
+    1.0,
+    8.0
+   ],
+   "p": 0.1261747650469906
+  }
+ },
+ "variantes": {
+  "pupitredaltos": {
+   "nom": "Pupitre d'altos",
+   "instrument": "Alto",
+   "groupe": "pupitre",
+   "corpus": {
+    "SOL": {
+     "n": 148,
+     "source": "Yan_Adds-Divers/Strings/Viola-Ensemble/ordinario",
+     "rho": 0.84,
+     "pente": -15.0,
+     "formants": [
+      {
+       "hz": 4183,
+       "verdict": "retenu-cr",
+       "residu": 5.12,
+       "notes": 25
+      },
+      {
+       "hz": 2348,
+       "verdict": "retenu-cr",
+       "residu": 2.75,
+       "notes": 16
+      },
+      {
+       "hz": 1174,
+       "verdict": "rejeté",
+       "residu": 1.48,
+       "notes": 6
+      }
+     ]
+    }
+   },
+   "formants": [
+    {
+     "hz": 4183,
+     "residu": 5.12,
+     "notes": 25,
+     "route": "1 corpus",
+     "texte_route": "présent dans le seul corpus SOL",
+     "statut": "observé",
+     "corpus": [
+      "SOL"
+     ],
+     "q_d6": null,
+     "q_d12": null,
+     "proches": {},
+     "injection": {}
+    },
+    {
+     "hz": 2348,
+     "residu": 2.75,
+     "notes": 16,
+     "route": "1 corpus",
+     "texte_route": "présent dans le seul corpus SOL",
+     "statut": "observé",
+     "corpus": [
+      "SOL"
+     ],
+     "q_d6": null,
+     "q_d12": null,
+     "proches": {},
+     "injection": {}
+    }
+   ],
+   "hors_sol": [],
+   "ordinario": {
+    "instrument": "Alto",
+    "formants_nu": [
+     1318,
+     2091,
+     3517,
+     4974
+    ],
+    "conserves": [],
+    "disparus": [
+     1318,
+     2091,
+     3517,
+     4974
+    ],
+    "apparus": [
+     4183,
+     2348
+    ]
+   },
+   "externes_seuls": {}
+  },
+  "pupitredaltossourdine": {
+   "nom": "Pupitre d'altos+sourdine",
+   "instrument": "Alto",
+   "groupe": "pupitre",
+   "corpus": {
+    "SOL": {
+     "n": 38,
+     "source": "Yan_Adds-Divers/Strings/Viola-Ensemble-sordina/ordinario",
+     "rho": 0.95,
+     "pente": -11.9,
+     "formants": [
+      {
+       "hz": 4183,
+       "verdict": "retenu-cr",
+       "residu": 3.76,
+       "notes": 9
+      }
+     ]
+    }
+   },
+   "formants": [
+    {
+     "hz": 4183,
+     "residu": 3.76,
+     "notes": 9,
+     "route": "1 corpus",
+     "texte_route": "présent dans le seul corpus SOL",
+     "statut": "observé",
+     "corpus": [
+      "SOL"
+     ],
+     "q_d6": null,
+     "q_d12": null,
+     "proches": {},
+     "injection": {}
+    }
+   ],
+   "hors_sol": [],
+   "ordinario": {
+    "instrument": "Alto",
+    "formants_nu": [
+     1318,
+     2091,
+     3517,
+     4974
+    ],
+    "conserves": [],
+    "disparus": [
+     1318,
+     2091,
+     3517,
+     4974
+    ],
+    "apparus": [
+     4183
+    ]
+   },
+   "externes_seuls": {}
+  },
+  "altopiombo": {
+   "nom": "Alto+piombo",
+   "instrument": "Alto",
+   "groupe": "sourdine",
+   "corpus": {
+    "SOL": {
+     "n": 38,
+     "source": "FullSOL2020/Strings/Viola+sordina_piombo/ordinario",
+     "rho": 0.66,
+     "pente": -8.1,
+     "formants": [
+      {
+       "hz": 4432,
+       "verdict": "rejeté",
+       "residu": 1.07,
+       "notes": 13
+      }
+     ]
+    },
+    "ZSamples": {
+     "n": 93,
+     "source": "viola : practice_mute",
+     "rho": 0.72,
+     "pente": -11.0,
+     "formants": [
+      {
+       "hz": 3726,
+       "verdict": "retenu-cr",
+       "residu": 5.25,
+       "notes": 18
+      },
+      {
+       "hz": 1660,
+       "verdict": "fragile-cr",
+       "residu": 3.63,
+       "notes": 8
+      },
+      {
+       "hz": 2635,
+       "verdict": "rejeté",
+       "residu": 1.05,
+       "notes": 11
+      }
+     ]
+    },
+    "VO": {
+     "n": 108,
+     "source": "viola/hotel-mute",
+     "rho": 0.8,
+     "pente": -10.6,
+     "formants": [
+      {
+       "hz": 2382,
+       "verdict": "retenu-cr",
+       "residu": 3.28,
+       "notes": 12
+      },
+      {
+       "hz": 3568,
+       "verdict": "retenu-cr",
+       "residu": 3.16,
+       "notes": 18
+      },
+      {
+       "hz": 5347,
+       "verdict": "fragile-cr",
+       "residu": 2.1,
+       "notes": 24
+      },
+      {
+       "hz": 1500,
+       "verdict": "rejeté",
+       "residu": 1.53,
+       "notes": 5
+      }
+     ]
+    }
+   },
+   "formants": [],
+   "hors_sol": [],
+   "ordinario": {
+    "instrument": "Alto",
+    "formants_nu": [
+     1318,
+     2091,
+     3517,
+     4974
+    ],
+    "conserves": [],
+    "disparus": [
+     1318,
+     2091,
+     3517,
+     4974
+    ],
+    "apparus": []
+   },
+   "externes_seuls": {}
+  },
+  "altosourdine": {
+   "nom": "Alto+sourdine",
+   "instrument": "Alto",
+   "groupe": "sourdine",
+   "corpus": {
+    "SOL": {
+     "n": 168,
+     "source": "FullSOL2020/Strings/Viola+sordina/ordinario",
+     "rho": 0.81,
+     "pente": -13.4,
+     "formants": [
+      {
+       "hz": 1174,
+       "verdict": "retenu-cr",
+       "residu": 5.02,
+       "notes": 7
+      },
+      {
+       "hz": 4183,
+       "verdict": "retenu-cr",
+       "residu": 4.21,
+       "notes": 26
+      },
+      {
+       "hz": 2958,
+       "verdict": "retenu-cr",
+       "residu": 3.41,
+       "notes": 21
+      },
+      {
+       "hz": 2216,
+       "verdict": "retenu-cr",
+       "residu": 2.76,
+       "notes": 16
+      }
+     ]
+    },
+    "ZSamples": {
+     "n": 93,
+     "source": "viola : con_sordino",
+     "rho": 0.84,
+     "pente": -13.9,
+     "formants": [
+      {
+       "hz": 3726,
+       "verdict": "retenu-cr",
+       "residu": 5.83,
+       "notes": 18
+      },
+      {
+       "hz": 2091,
+       "verdict": "rejeté",
+       "residu": 1.65,
+       "notes": 8
+      }
+     ]
+    },
+    "VO": {
+     "n": 108,
+     "source": "viola/con-sordino",
+     "rho": 0.72,
+     "pente": -13.6,
+     "formants": [
+      {
+       "hz": 3568,
+       "verdict": "retenu-cr",
+       "residu": 3.09,
+       "notes": 17
+      },
+      {
+       "hz": 2832,
+       "verdict": "retenu-cr",
+       "residu": 2.84,
+       "notes": 13
+      },
+      {
+       "hz": 1784,
+       "verdict": "retenu-cr",
+       "residu": 2.38,
+       "notes": 7
+      },
+      {
+       "hz": 5347,
+       "verdict": "fragile-cr",
+       "residu": 2.15,
+       "notes": 23
+      }
+     ]
+    }
+   },
+   "formants": [
+    {
+     "hz": 1174,
+     "residu": 5.02,
+     "notes": 7,
+     "route": "1 corpus",
+     "texte_route": "présent dans le seul corpus SOL",
+     "statut": "observé",
+     "corpus": [
+      "SOL"
+     ],
+     "q_d6": null,
+     "q_d12": null,
+     "proches": {},
+     "injection": {
+      "ZSamples": {
+       "resultat": "hors domaine",
+       "domaine": [
+        1479,
+        5583
+       ]
+      },
+      "VO": {
+       "resultat": "hors domaine",
+       "domaine": [
+        1416,
+        5664
+       ]
+      }
+     }
+    },
+    {
+     "hz": 4183,
+     "residu": 4.21,
+     "notes": 26,
+     "route": "1 corpus",
+     "texte_route": "présent dans le seul corpus SOL",
+     "statut": "observé",
+     "corpus": [
+      "SOL"
+     ],
+     "q_d6": null,
+     "q_d12": null,
+     "proches": {},
+     "injection": {
+      "ZSamples": {
+       "resultat": "non détecté",
+       "verdict": null,
+       "amplitude_db": 4.2
+      },
+      "VO": {
+       "resultat": "détecté",
+       "verdict": "retenu-cr",
+       "amplitude_db": 4.2
+      }
+     }
+    },
+    {
+     "hz": 2958,
+     "residu": 3.41,
+     "notes": 21,
+     "route": "indéterminé",
+     "texte_route": "**indéterminé** — concordance à un demi-ton avec VO mais aucun couple au même point de grille. Environ une concordance sur quatre à ce seuil est fortuite.",
+     "statut": "observé",
+     "corpus": [
+      "SOL"
+     ],
+     "q_d6": null,
+     "q_d12": null,
+     "proches": {
+      "VO": [
+       2832
+      ]
+     },
+     "injection": {}
+    },
+    {
+     "hz": 2216,
+     "residu": 2.76,
+     "notes": 16,
+     "route": "1 corpus",
+     "texte_route": "présent dans le seul corpus SOL",
+     "statut": "observé",
+     "corpus": [
+      "SOL"
+     ],
+     "q_d6": null,
+     "q_d12": null,
+     "proches": {},
+     "injection": {
+      "ZSamples": {
+       "resultat": "non détecté",
+       "verdict": "fragile-cr",
+       "amplitude_db": 2.8
+      },
+      "VO": {
+       "resultat": "non détecté",
+       "verdict": null,
+       "amplitude_db": 2.8
+      }
+     }
+    }
+   ],
+   "hors_sol": [],
+   "ordinario": {
+    "instrument": "Alto",
+    "formants_nu": [
+     1318,
+     2091,
+     3517,
+     4974
+    ],
+    "conserves": [
+     [
+      2091,
+      2216
+     ]
+    ],
+    "disparus": [
+     1318,
+     3517,
+     4974
+    ],
+    "apparus": [
+     1174,
+     4183,
+     2958
+    ]
+   },
+   "externes_seuls": {}
+  },
+  "bassonsourdine": {
+   "nom": "Basson+sourdine",
+   "instrument": "Basson",
+   "groupe": "sourdine",
+   "corpus": {
+    "SOL": {
+     "n": 41,
+     "source": "FullSOL2020/Winds/Bassoon+sordina/ordinario",
+     "rho": 0.4,
+     "pente": -15.0,
+     "formants": [
+      {
+       "hz": 1974,
+       "verdict": "retenu-cr",
+       "residu": 6.81,
+       "notes": 24
+      },
+      {
+       "hz": 1479,
+       "verdict": "fragile-cr",
+       "residu": 5.05,
+       "notes": 21
+      },
+      {
+       "hz": 4432,
+       "verdict": "fragile-cr",
+       "residu": 1.61,
+       "notes": 36
+      }
+     ]
+    }
+   },
+   "formants": [
+    {
+     "hz": 1974,
+     "residu": 6.81,
+     "notes": 24,
+     "route": "1 corpus",
+     "texte_route": "présent dans le seul corpus SOL",
+     "statut": "observé",
+     "corpus": [
+      "SOL"
+     ],
+     "q_d6": null,
+     "q_d12": null,
+     "proches": {},
+     "injection": {}
+    }
+   ],
+   "hors_sol": [],
+   "ordinario": {
+    "instrument": "Basson",
+    "formants_nu": [
+     554,
+     1108,
+     1974
+    ],
+    "conserves": [
+     [
+      1974,
+      1974
+     ]
+    ],
+    "disparus": [
+     554,
+     1108
+    ],
+    "apparus": []
+   },
+   "externes_seuls": {}
+  },
+  "pupitredecontrebasses": {
+   "nom": "Pupitre de contrebasses",
+   "instrument": "Contrebasse",
+   "groupe": "pupitre",
+   "corpus": {
+    "SOL": {
+     "n": 76,
+     "source": "Yan_Adds-Divers/Strings/Contrabass-Ensemble/non-vibrato",
+     "rho": 0.8,
+     "pente": -13.2,
+     "formants": [
+      {
+       "hz": 1660,
+       "verdict": "retenu-cr",
+       "residu": 4.47,
+       "notes": 31
+      },
+      {
+       "hz": 415,
+       "verdict": "fragile-cr",
+       "residu": 3.3,
+       "notes": 11
+      },
+      {
+       "hz": 1108,
+       "verdict": "fragile-cr",
+       "residu": 2.9,
+       "notes": 27
+      },
+      {
+       "hz": 4183,
+       "verdict": "retenu-cr",
+       "residu": 2.58,
+       "notes": 31
+      }
+     ]
+    }
+   },
+   "formants": [
+    {
+     "hz": 1660,
+     "residu": 4.47,
+     "notes": 31,
+     "route": "1 corpus",
+     "texte_route": "présent dans le seul corpus SOL",
+     "statut": "observé",
+     "corpus": [
+      "SOL"
+     ],
+     "q_d6": null,
+     "q_d12": null,
+     "proches": {},
+     "injection": {}
+    },
+    {
+     "hz": 4183,
+     "residu": 2.58,
+     "notes": 31,
+     "route": "1 corpus",
+     "texte_route": "présent dans le seul corpus SOL",
+     "statut": "observé",
+     "corpus": [
+      "SOL"
+     ],
+     "q_d6": null,
+     "q_d12": null,
+     "proches": {},
+     "injection": {}
+    }
+   ],
+   "hors_sol": [],
+   "ordinario": {
+    "instrument": "Contrebasse",
+    "formants_nu": [
+     466,
+     1396,
+     2635,
+     3948
+    ],
+    "conserves": [
+     [
+      3948,
+      4183
+     ]
+    ],
+    "disparus": [
+     466,
+     1396,
+     2635
+    ],
+    "apparus": [
+     1660
+    ]
+   },
+   "externes_seuls": {}
+  },
+  "contrebassepiombo": {
+   "nom": "Contrebasse+piombo",
+   "instrument": "Contrebasse",
+   "groupe": "sourdine",
+   "corpus": {
+    "ZSamples": {
+     "n": 138,
+     "source": "double_bass : practice_mute",
+     "rho": 0.79,
+     "pente": -11.6,
+     "formants": [
+      {
+       "hz": 1759,
+       "verdict": "retenu-cr",
+       "residu": 5.04,
+       "notes": 32
+      },
+      {
+       "hz": 783,
+       "verdict": "retenu-cr",
+       "residu": 4.1,
+       "notes": 16
+      },
+      {
+       "hz": 2487,
+       "verdict": "retenu-cr",
+       "residu": 2.31,
+       "notes": 36
+      },
+      {
+       "hz": 4183,
+       "verdict": "fragile-cr",
+       "residu": 2.15,
+       "notes": 33
+      }
+     ]
+    }
+   },
+   "formants": [],
+   "hors_sol": [],
+   "ordinario": {
+    "instrument": "Contrebasse",
+    "formants_nu": [
+     466,
+     1396,
+     2635,
+     3948
+    ],
+    "conserves": [],
+    "disparus": [
+     466,
+     1396,
+     2635,
+     3948
+    ],
+    "apparus": []
+   },
+   "externes_seuls": {
+    "ZSamples": [
+     783,
+     1759,
+     2487
+    ]
+   }
+  },
+  "contrebassesourdine": {
+   "nom": "Contrebasse+sourdine",
+   "instrument": "Contrebasse",
+   "groupe": "sourdine",
+   "corpus": {
+    "SOL": {
+     "n": 156,
+     "source": "FullSOL2020/Strings/Contrabass+sordina/ordinario",
+     "rho": 0.82,
+     "pente": -11.3,
+     "formants": [
+      {
+       "hz": 466,
+       "verdict": "retenu-cr",
+       "residu": 3.51,
+       "notes": 8
+      },
+      {
+       "hz": 2792,
+       "verdict": "retenu-cr",
+       "residu": 3.25,
+       "notes": 35
+      },
+      {
+       "hz": 1660,
+       "verdict": "retenu-cr",
+       "residu": 3.0,
+       "notes": 29
+      },
+      {
+       "hz": 1108,
+       "verdict": "fragile-cr",
+       "residu": 1.7,
+       "notes": 24
+      }
+     ]
+    },
+    "ZSamples": {
+     "n": 138,
+     "source": "double_bass : con_sordino",
+     "rho": 0.79,
+     "pente": -12.2,
+     "formants": [
+      {
+       "hz": 2091,
+       "verdict": "retenu-cr",
+       "residu": 5.42,
+       "notes": 33
+      },
+      {
+       "hz": 392,
+       "verdict": "retenu-cr",
+       "residu": 4.73,
+       "notes": 11
+      },
+      {
+       "hz": 4183,
+       "verdict": "fragile-cr",
+       "residu": 2.39,
+       "notes": 33
+      },
+      {
+       "hz": 830,
+       "verdict": "fragile-cr",
+       "residu": 1.82,
+       "notes": 18
+      }
+     ]
+    },
+    "VO": {
+     "n": 82,
+     "source": "double-bass/con-sordino",
+     "rho": 0.7,
+     "pente": -12.7,
+     "formants": [
+      {
+       "hz": 413,
+       "verdict": "retenu-cr",
+       "residu": 5.32,
+       "notes": 6
+      },
+      {
+       "hz": 1470,
+       "verdict": "retenu-cr",
+       "residu": 4.59,
+       "notes": 19
+      },
+      {
+       "hz": 2203,
+       "verdict": "retenu-cr",
+       "residu": 3.4,
+       "notes": 23
+      },
+      {
+       "hz": 825,
+       "verdict": "retenu-cr",
+       "residu": 2.66,
+       "notes": 16
+      }
+     ]
+    }
+   },
+   "formants": [
+    {
+     "hz": 466,
+     "residu": 3.51,
+     "notes": 8,
+     "route": "1 corpus",
+     "texte_route": "présent dans le seul corpus SOL",
+     "statut": "observé",
+     "corpus": [
+      "SOL"
+     ],
+     "q_d6": null,
+     "q_d12": null,
+     "proches": {},
+     "injection": {
+      "ZSamples": {
+       "resultat": "détecté",
+       "verdict": "retenu-cr",
+       "amplitude_db": 3.5
+      },
+      "VO": {
+       "resultat": "non détecté",
+       "verdict": null,
+       "amplitude_db": 3.5
+      }
+     }
+    },
+    {
+     "hz": 2792,
+     "residu": 3.25,
+     "notes": 35,
+     "route": "1 corpus",
+     "texte_route": "présent dans le seul corpus SOL",
+     "statut": "non retrouvé",
+     "corpus": [
+      "SOL"
+     ],
+     "q_d6": null,
+     "q_d12": null,
+     "proches": {},
+     "injection": {
+      "ZSamples": {
+       "resultat": "détecté",
+       "verdict": "retenu-cr",
+       "amplitude_db": 3.2
+      },
+      "VO": {
+       "resultat": "détecté",
+       "verdict": "retenu-cr",
+       "amplitude_db": 3.2
+      }
+     }
+    },
+    {
+     "hz": 1660,
+     "residu": 3.0,
+     "notes": 29,
+     "route": "1 corpus",
+     "texte_route": "présent dans le seul corpus SOL",
+     "statut": "observé",
+     "corpus": [
+      "SOL"
+     ],
+     "q_d6": null,
+     "q_d12": null,
+     "proches": {},
+     "injection": {
+      "ZSamples": {
+       "resultat": "détecté",
+       "verdict": "retenu-cr",
+       "amplitude_db": 3.0
+      },
+      "VO": {
+       "resultat": "non détecté",
+       "verdict": null,
+       "amplitude_db": 3.0
+      }
+     }
+    }
+   ],
+   "hors_sol": [],
+   "ordinario": {
+    "instrument": "Contrebasse",
+    "formants_nu": [
+     466,
+     1396,
+     2635,
+     3948
+    ],
+    "conserves": [
+     [
+      466,
+      466
+     ],
+     [
+      2635,
+      2792
+     ]
+    ],
+    "disparus": [
+     1396,
+     3948
+    ],
+    "apparus": [
+     1660
+    ]
+   },
+   "externes_seuls": {}
+  },
+  "corsourdineseche": {
+   "nom": "Cor+sourdine sèche",
+   "instrument": "Cor",
+   "groupe": "sourdine",
+   "corpus": {
+    "SOL": {
+     "n": 46,
+     "source": "FullSOL2020/Brass/Horn+sordina/ordinario",
+     "rho": 0.89,
+     "pente": -16.1,
+     "formants": [
+      {
+       "hz": 1863,
+       "verdict": "retenu-cr",
+       "residu": 7.02,
+       "notes": 28
+      },
+      {
+       "hz": 1318,
+       "verdict": "retenu-cr",
+       "residu": 3.44,
+       "notes": 22
+      },
+      {
+       "hz": 987,
+       "verdict": "retenu-cr",
+       "residu": 3.42,
+       "notes": 16
+      },
+      {
+       "hz": 4432,
+       "verdict": "rejeté",
+       "residu": 2.44,
+       "notes": 40
+      }
+     ]
+    },
+    "ZSamples": {
+     "n": 48,
+     "source": "horns/horn_in_f : straight_mute",
+     "rho": 0.42,
+     "pente": -15.9,
+     "formants": [
+      {
+       "hz": 1759,
+       "verdict": "retenu-cr",
+       "residu": 4.58,
+       "notes": 14
+      },
+      {
+       "hz": 3948,
+       "verdict": "fragile-cr",
+       "residu": 3.58,
+       "notes": 15
+      },
+      {
+       "hz": 1046,
+       "verdict": "retenu-cr",
+       "residu": 3.48,
+       "notes": 11
+      }
+     ]
+    },
+    "Xsamples": {
+     "n": 37,
+     "source": "french_horn/con_sord",
+     "rho": 0.65,
+     "pente": -10.7,
+     "formants": [
+      {
+       "hz": 4432,
+       "verdict": "retenu-cr",
+       "residu": 4.81,
+       "notes": 30
+      },
+      {
+       "hz": 3134,
+       "verdict": "rejeté",
+       "residu": 2.35,
+       "notes": 26
+      },
+      {
+       "hz": 2091,
+       "verdict": "rejeté",
+       "residu": 2.06,
+       "notes": 21
+      }
+     ]
+    }
+   },
+   "formants": [
+    {
+     "hz": 1863,
+     "residu": 7.02,
+     "notes": 28,
+     "route": "indéterminé",
+     "texte_route": "**indéterminé** — concordance à un demi-ton avec ZSamples mais aucun couple au même point de grille. Environ une concordance sur quatre à ce seuil est fortuite.",
+     "statut": "observé",
+     "corpus": [
+      "SOL"
+     ],
+     "q_d6": null,
+     "q_d12": null,
+     "proches": {
+      "ZSamples": [
+       1759
+      ]
+     },
+     "injection": {}
+    },
+    {
+     "hz": 1318,
+     "residu": 3.44,
+     "notes": 22,
+     "route": "1 corpus",
+     "texte_route": "présent dans le seul corpus SOL",
+     "statut": "observé",
+     "corpus": [
+      "SOL"
+     ],
+     "q_d6": null,
+     "q_d12": null,
+     "proches": {},
+     "injection": {
+      "ZSamples": {
+       "resultat": "non détecté",
+       "verdict": null,
+       "amplitude_db": 3.4
+      },
+      "Xsamples": {
+       "resultat": "non détecté",
+       "verdict": null,
+       "amplitude_db": 3.4
+      }
+     }
+    },
+    {
+     "hz": 987,
+     "residu": 3.42,
+     "notes": 16,
+     "route": "indéterminé",
+     "texte_route": "**indéterminé** — concordance à un demi-ton avec ZSamples mais aucun couple au même point de grille. Environ une concordance sur quatre à ce seuil est fortuite.",
+     "statut": "observé",
+     "corpus": [
+      "SOL"
+     ],
+     "q_d6": null,
+     "q_d12": null,
+     "proches": {
+      "ZSamples": [
+       1046
+      ]
+     },
+     "injection": {}
+    }
+   ],
+   "hors_sol": [],
+   "ordinario": {
+    "instrument": "Cor",
+    "formants_nu": [
+     739,
+     2216,
+     4183
+    ],
+    "conserves": [],
+    "disparus": [
+     739,
+     2216,
+     4183
+    ],
+    "apparus": [
+     1863,
+     1318,
+     987
+    ]
+   },
+   "externes_seuls": {}
+  },
+  "hautboissourdine": {
+   "nom": "Hautbois+sourdine",
+   "instrument": "Hautbois",
+   "groupe": "sourdine",
+   "corpus": {
+    "SOL": {
+     "n": 36,
+     "source": "FullSOL2020/Winds/Oboe+sordina/ordinario",
+     "rho": 0.7,
+     "pente": -19.5,
+     "formants": [
+      {
+       "hz": 3948,
+       "verdict": "retenu-cr",
+       "residu": 5.24,
+       "notes": 14
+      }
+     ]
+    }
+   },
+   "formants": [
+    {
+     "hz": 3948,
+     "residu": 5.24,
+     "notes": 14,
+     "route": "1 corpus",
+     "texte_route": "présent dans le seul corpus SOL",
+     "statut": "observé",
+     "corpus": [
+      "SOL"
+     ],
+     "q_d6": null,
+     "q_d12": null,
+     "proches": {},
+     "injection": {}
+    }
+   ],
+   "hors_sol": [],
+   "ordinario": {
+    "instrument": "Hautbois",
+    "formants_nu": [
+     4183
+    ],
+    "conserves": [
+     [
+      4183,
+      3948
+     ]
+    ],
+    "disparus": [],
+    "apparus": []
+   },
+   "externes_seuls": {}
+  },
+  "trombonetenorcup": {
+   "nom": "Trombone ténor+cup",
+   "instrument": "Trombone ténor",
+   "groupe": "sourdine",
+   "corpus": {
+    "SOL": {
+     "n": 31,
+     "source": "FullSOL2020/Brass/Trombone+sordina_cup/ordinario",
+     "rho": 0.14,
+     "pente": -14.9,
+     "formants": [
+      {
+       "hz": 1244,
+       "verdict": "retenu-cr",
+       "residu": 7.76,
+       "notes": 12
+      },
+      {
+       "hz": 2091,
+       "verdict": "retenu-cr",
+       "residu": 7.63,
+       "notes": 20
+      },
+      {
+       "hz": 4432,
+       "verdict": "retenu-cr",
+       "residu": 3.03,
+       "notes": 28
+      }
+     ]
+    },
+    "ZSamples": {
+     "n": 54,
+     "source": "trombones/tenor_trombone : cup+cup_metal+cup_open",
+     "rho": 0.27,
+     "pente": -13.1,
+     "formants": [
+      {
+       "hz": 698,
+       "verdict": "retenu-cr",
+       "residu": 6.84,
+       "notes": 8
+      },
+      {
+       "hz": 2635,
+       "verdict": "retenu-cr",
+       "residu": 5.12,
+       "notes": 19
+      },
+      {
+       "hz": 1108,
+       "verdict": "fragile-cr",
+       "residu": 4.0,
+       "notes": 15
+      }
+     ]
+    },
+    "Xsamples": {
+     "n": 33,
+     "source": "trombone/cup_open",
+     "rho": -0.16,
+     "pente": -7.3,
+     "formants": [
+      {
+       "hz": 2635,
+       "verdict": "retenu-cr",
+       "residu": 6.14,
+       "notes": 24
+      },
+      {
+       "hz": 1244,
+       "verdict": "retenu-cr",
+       "residu": 2.56,
+       "notes": 12
+      }
+     ]
+    }
+   },
+   "formants": [
+    {
+     "hz": 1244,
+     "residu": 7.76,
+     "notes": 12,
+     "route": "route A",
+     "texte_route": "**route A** — SOL + Xsamples au même point de grille, 1244 Hz · zone vue par SOL, Xsamples",
+     "statut": "probable",
+     "corpus": [
+      "SOL",
+      "Xsamples"
+     ],
+     "q_d6": 0.00046657335199626744,
+     "q_d12": 0.09490101979604079,
+     "proches": {
+      "Xsamples": [
+       1244
+      ]
+     },
+     "injection": {}
+    },
+    {
+     "hz": 2091,
+     "residu": 7.63,
+     "notes": 20,
+     "route": "1 corpus",
+     "texte_route": "présent dans le seul corpus SOL",
+     "statut": "observé",
+     "corpus": [
+      "SOL"
+     ],
+     "q_d6": null,
+     "q_d12": null,
+     "proches": {},
+     "injection": {
+      "ZSamples": {
+       "resultat": "non détecté",
+       "verdict": null,
+       "amplitude_db": 7.6
+      },
+      "Xsamples": {
+       "resultat": "non détecté",
+       "verdict": null,
+       "amplitude_db": 7.6
+      }
+     }
+    },
+    {
+     "hz": 4432,
+     "residu": 3.03,
+     "notes": 28,
+     "route": "1 corpus",
+     "texte_route": "présent dans le seul corpus SOL",
+     "statut": "observé",
+     "corpus": [
+      "SOL"
+     ],
+     "q_d6": null,
+     "q_d12": null,
+     "proches": {},
+     "injection": {
+      "ZSamples": {
+       "resultat": "non détecté",
+       "verdict": null,
+       "amplitude_db": 3.0
+      },
+      "Xsamples": {
+       "resultat": "détecté",
+       "verdict": "retenu-cr",
+       "amplitude_db": 3.0
+      }
+     }
+    }
+   ],
+   "hors_sol": [
+    {
+     "hz": 2635,
+     "corpus": [
+      "Xsamples",
+      "ZSamples"
+     ],
+     "q_d6": 0.13129374125174964,
+     "q_d12": 0.09490101979604079,
+     "statut": "probable"
+    }
+   ],
+   "ordinario": {
+    "instrument": "Trombone ténor",
+    "formants_nu": [
+     830,
+     1567,
+     2091,
+     3134
+    ],
+    "conserves": [
+     [
+      2091,
+      2091
+     ]
+    ],
+    "disparus": [
+     830,
+     1567,
+     3134
+    ],
+    "apparus": [
+     1244,
+     4432
+    ]
+   },
+   "externes_seuls": {}
+  },
+  "trombonetenorharmon": {
+   "nom": "Trombone ténor+harmon",
+   "instrument": "Trombone ténor",
+   "groupe": "sourdine",
+   "corpus": {
+    "SOL": {
+     "n": 35,
+     "source": "FullSOL2020/Brass/Trombone+sordina_harmon/ordinario",
+     "rho": 0.96,
+     "pente": -11.4,
+     "formants": [
+      {
+       "hz": 1108,
+       "verdict": "retenu-cr",
+       "residu": 13.31,
+       "notes": 15
+      },
+      {
+       "hz": 3320,
+       "verdict": "retenu-cr",
+       "residu": 7.38,
+       "notes": 30
+      }
+     ]
+    },
+    "ZSamples": {
+     "n": 54,
+     "source": "trombones/tenor_trombone : harmon",
+     "rho": 0.84,
+     "pente": -12.9,
+     "formants": [
+      {
+       "hz": 1396,
+       "verdict": "retenu-cr",
+       "residu": 9.61,
+       "notes": 11
+      },
+      {
+       "hz": 3517,
+       "verdict": "retenu-cr",
+       "residu": 8.62,
+       "notes": 14
+      },
+      {
+       "hz": 698,
+       "verdict": "retenu-cr",
+       "residu": 4.15,
+       "notes": 8
+      }
+     ]
+    }
+   },
+   "formants": [
+    {
+     "hz": 1108,
+     "residu": 13.31,
+     "notes": 15,
+     "route": "1 corpus",
+     "texte_route": "présent dans le seul corpus SOL",
+     "statut": "observé",
+     "corpus": [
+      "SOL"
+     ],
+     "q_d6": null,
+     "q_d12": null,
+     "proches": {},
+     "injection": {
+      "ZSamples": {
+       "resultat": "non détecté",
+       "verdict": null,
+       "amplitude_db": 13.3
+      }
+     }
+    },
+    {
+     "hz": 3320,
+     "residu": 7.38,
+     "notes": 30,
+     "route": "indéterminé",
+     "texte_route": "**indéterminé** — concordance à un demi-ton avec ZSamples mais aucun couple au même point de grille. Environ une concordance sur quatre à ce seuil est fortuite.",
+     "statut": "observé",
+     "corpus": [
+      "SOL"
+     ],
+     "q_d6": null,
+     "q_d12": null,
+     "proches": {
+      "ZSamples": [
+       3517
+      ]
+     },
+     "injection": {}
+    }
+   ],
+   "hors_sol": [],
+   "ordinario": {
+    "instrument": "Trombone ténor",
+    "formants_nu": [
+     830,
+     1567,
+     2091,
+     3134
+    ],
+    "conserves": [
+     [
+      3134,
+      3320
+     ]
+    ],
+    "disparus": [
+     830,
+     1567,
+     2091
+    ],
+    "apparus": [
+     1108
+    ]
+   },
+   "externes_seuls": {}
+  },
+  "trombonetenorsourdineseche": {
+   "nom": "Trombone ténor+sourdine sèche",
+   "instrument": "Trombone ténor",
+   "groupe": "sourdine",
+   "corpus": {
+    "SOL": {
+     "n": 31,
+     "source": "FullSOL2020/Brass/Trombone+sordina_straight/ordinario",
+     "rho": 0.37,
+     "pente": -16.4,
+     "formants": [
+      {
+       "hz": 2348,
+       "verdict": "retenu-cr",
+       "residu": 6.18,
+       "notes": 24
+      },
+      {
+       "hz": 1244,
+       "verdict": "retenu-cr",
+       "residu": 5.72,
+       "notes": 12
+      },
+      {
+       "hz": 3517,
+       "verdict": "retenu-cr",
+       "residu": 3.72,
+       "notes": 25
+      }
+     ]
+    },
+    "ZSamples": {
+     "n": 54,
+     "source": "trombones/tenor_trombone : straight+straight_metal+straight_wood",
+     "rho": 0.49,
+     "pente": -12.8,
+     "formants": [
+      {
+       "hz": 1244,
+       "verdict": "retenu-cr",
+       "residu": 4.42,
+       "notes": 11
+      },
+      {
+       "hz": 1863,
+       "verdict": "retenu-cr",
+       "residu": 3.57,
+       "notes": 16
+      },
+      {
+       "hz": 3948,
+       "verdict": "fragile-cr",
+       "residu": 2.52,
+       "notes": 14
+      },
+      {
+       "hz": 2792,
+       "verdict": "fragile-cr",
+       "residu": 2.35,
+       "notes": 15
+      }
+     ]
+    }
+   },
+   "formants": [
+    {
+     "hz": 2348,
+     "residu": 6.18,
+     "notes": 24,
+     "route": "1 corpus",
+     "texte_route": "présent dans le seul corpus SOL",
+     "statut": "observé",
+     "corpus": [
+      "SOL"
+     ],
+     "q_d6": null,
+     "q_d12": null,
+     "proches": {},
+     "injection": {
+      "ZSamples": {
+       "resultat": "non détecté",
+       "verdict": null,
+       "amplitude_db": 6.2
+      }
+     }
+    },
+    {
+     "hz": 1244,
+     "residu": 5.72,
+     "notes": 12,
+     "route": "route A",
+     "texte_route": "**route A** — SOL + ZSamples au même point de grille, 1244 Hz · zone vue par SOL, ZSamples",
+     "statut": "probable",
+     "corpus": [
+      "SOL",
+      "ZSamples"
+     ],
+     "q_d6": 0.00046657335199626744,
+     "q_d12": 0.09490101979604079,
+     "proches": {
+      "ZSamples": [
+       1244
+      ]
+     },
+     "injection": {}
+    },
+    {
+     "hz": 3517,
+     "residu": 3.72,
+     "notes": 25,
+     "route": "1 corpus",
+     "texte_route": "présent dans le seul corpus SOL",
+     "statut": "observé",
+     "corpus": [
+      "SOL"
+     ],
+     "q_d6": null,
+     "q_d12": null,
+     "proches": {},
+     "injection": {
+      "ZSamples": {
+       "resultat": "non détecté",
+       "verdict": null,
+       "amplitude_db": 3.7
+      }
+     }
+    }
+   ],
+   "hors_sol": [],
+   "ordinario": {
+    "instrument": "Trombone ténor",
+    "formants_nu": [
+     830,
+     1567,
+     2091,
+     3134
+    ],
+    "conserves": [],
+    "disparus": [
+     830,
+     1567,
+     2091,
+     3134
+    ],
+    "apparus": [
+     2348,
+     1244,
+     3517
+    ]
+   },
+   "externes_seuls": {}
+  },
+  "trombonetenorwahferme": {
+   "nom": "Trombone ténor+wah fermé",
+   "instrument": "Trombone ténor",
+   "groupe": "sourdine",
+   "corpus": {
+    "SOL": {
+     "n": 31,
+     "source": "FullSOL2020/Brass/Trombone+sordina_wah/ordinario_closed",
+     "rho": -0.09,
+     "pente": -13.9,
+     "formants": [
+      {
+       "hz": 1660,
+       "verdict": "retenu-cr",
+       "residu": 7.71,
+       "notes": 17
+      },
+      {
+       "hz": 3726,
+       "verdict": "fragile-cr",
+       "residu": 2.29,
+       "notes": 27
+      },
+      {
+       "hz": 2635,
+       "verdict": "fragile-cr",
+       "residu": 1.27,
+       "notes": 23
+      }
+     ]
+    },
+    "ZSamples": {
+     "n": 54,
+     "source": "trombones/tenor_trombone : wahwah_stem_in_closed",
+     "rho": 0.7,
+     "pente": -14.2,
+     "formants": [
+      {
+       "hz": 1174,
+       "verdict": "retenu-cr",
+       "residu": 7.1,
+       "notes": 13
+      },
+      {
+       "hz": 2091,
+       "verdict": "retenu-cr",
+       "residu": 2.51,
+       "notes": 18
+      },
+      {
+       "hz": 3517,
+       "verdict": "fragile-cr",
+       "residu": 2.42,
+       "notes": 17
+      },
+      {
+       "hz": 783,
+       "verdict": "rejeté",
+       "residu": 1.78,
+       "notes": 14
+      }
+     ]
+    }
+   },
+   "formants": [
+    {
+     "hz": 1660,
+     "residu": 7.71,
+     "notes": 17,
+     "route": "1 corpus",
+     "texte_route": "présent dans le seul corpus SOL",
+     "statut": "non retrouvé",
+     "corpus": [
+      "SOL"
+     ],
+     "q_d6": null,
+     "q_d12": null,
+     "proches": {},
+     "injection": {
+      "ZSamples": {
+       "resultat": "détecté",
+       "verdict": "retenu-cr",
+       "amplitude_db": 7.7
+      }
+     }
+    }
+   ],
+   "hors_sol": [],
+   "ordinario": {
+    "instrument": "Trombone ténor",
+    "formants_nu": [
+     830,
+     1567,
+     2091,
+     3134
+    ],
+    "conserves": [
+     [
+      1567,
+      1660
+     ]
+    ],
+    "disparus": [
+     830,
+     2091,
+     3134
+    ],
+    "apparus": []
+   },
+   "externes_seuls": {}
+  },
+  "trombonetenorwahouvert": {
+   "nom": "Trombone ténor+wah ouvert",
+   "instrument": "Trombone ténor",
+   "groupe": "sourdine",
+   "corpus": {
+    "SOL": {
+     "n": 31,
+     "source": "FullSOL2020/Brass/Trombone+sordina_wah/ordinario_open",
+     "rho": 0.95,
+     "pente": -17.1,
+     "formants": [
+      {
+       "hz": 1479,
+       "verdict": "retenu-cr",
+       "residu": 7.41,
+       "notes": 15
+      },
+      {
+       "hz": 2091,
+       "verdict": "retenu-cr",
+       "residu": 4.89,
+       "notes": 20
+      },
+      {
+       "hz": 3948,
+       "verdict": "retenu-cr",
+       "residu": 3.92,
+       "notes": 28
+      },
+      {
+       "hz": 3134,
+       "verdict": "rejeté",
+       "residu": 2.23,
+       "notes": 25
+      }
+     ]
+    },
+    "ZSamples": {
+     "n": 54,
+     "source": "trombones/tenor_trombone : wahwah_stem_in_open",
+     "rho": 0.61,
+     "pente": -12.6,
+     "formants": [
+      {
+       "hz": 1108,
+       "verdict": "retenu-cr",
+       "residu": 6.27,
+       "notes": 16
+      },
+      {
+       "hz": 2091,
+       "verdict": "retenu-cr",
+       "residu": 3.57,
+       "notes": 18
+      },
+      {
+       "hz": 3726,
+       "verdict": "retenu-cr",
+       "residu": 2.17,
+       "notes": 17
+      }
+     ]
+    }
+   },
+   "formants": [
+    {
+     "hz": 1479,
+     "residu": 7.41,
+     "notes": 15,
+     "route": "1 corpus",
+     "texte_route": "présent dans le seul corpus SOL",
+     "statut": "non retrouvé",
+     "corpus": [
+      "SOL"
+     ],
+     "q_d6": null,
+     "q_d12": null,
+     "proches": {},
+     "injection": {
+      "ZSamples": {
+       "resultat": "détecté",
+       "verdict": "retenu-cr",
+       "amplitude_db": 7.4
+      }
+     }
+    },
+    {
+     "hz": 2091,
+     "residu": 4.89,
+     "notes": 20,
+     "route": "route A",
+     "texte_route": "**route A** — SOL + ZSamples au même point de grille, 2091 Hz · zone vue par SOL, ZSamples",
+     "statut": "probable",
+     "corpus": [
+      "SOL",
+      "ZSamples"
+     ],
+     "q_d6": 0.00046657335199626744,
+     "q_d12": 0.1045124308471639,
+     "proches": {
+      "ZSamples": [
+       2091
+      ]
+     },
+     "injection": {}
+    },
+    {
+     "hz": 3948,
+     "residu": 3.92,
+     "notes": 28,
+     "route": "indéterminé",
+     "texte_route": "**indéterminé** — concordance à un demi-ton avec ZSamples mais aucun couple au même point de grille. Environ une concordance sur quatre à ce seuil est fortuite.",
+     "statut": "observé",
+     "corpus": [
+      "SOL"
+     ],
+     "q_d6": null,
+     "q_d12": null,
+     "proches": {
+      "ZSamples": [
+       3726
+      ]
+     },
+     "injection": {}
+    }
+   ],
+   "hors_sol": [],
+   "ordinario": {
+    "instrument": "Trombone ténor",
+    "formants_nu": [
+     830,
+     1567,
+     2091,
+     3134
+    ],
+    "conserves": [
+     [
+      1567,
+      1479
+     ],
+     [
+      2091,
+      2091
+     ]
+    ],
+    "disparus": [
+     830,
+     3134
+    ],
+    "apparus": [
+     3948
+    ]
+   },
+   "externes_seuls": {}
+  },
+  "trompettecup": {
+   "nom": "Trompette+cup",
+   "instrument": "Trompette",
+   "groupe": "sourdine",
+   "corpus": {
+    "SOL": {
+     "n": 34,
+     "source": "FullSOL2020/Brass/Trumpet_C+sordina_cup/ordinario",
+     "rho": 0.68,
+     "pente": -7.1,
+     "formants": [
+      {
+       "hz": 3517,
+       "verdict": "retenu-cr",
+       "residu": 6.0,
+       "notes": 17
+      },
+      {
+       "hz": 4974,
+       "verdict": "retenu-cr",
+       "residu": 4.48,
+       "notes": 22
+      }
+     ]
+    },
+    "ZSamples": {
+     "n": 66,
+     "source": "trumpets/trumpet_in_c : cup+cup_metal+cup_open",
+     "rho": 0.46,
+     "pente": -13.6,
+     "formants": [
+      {
+       "hz": 1244,
+       "verdict": "retenu-cr",
+       "residu": 7.86,
+       "notes": 16
+      },
+      {
+       "hz": 2792,
+       "verdict": "retenu-cr",
+       "residu": 4.74,
+       "notes": 21
+      },
+      {
+       "hz": 3517,
+       "verdict": "fragile-cr",
+       "residu": 2.91,
+       "notes": 22
+      }
+     ]
+    },
+    "Xsamples": {
+     "n": 31,
+     "source": "trumpet/cup_mute",
+     "rho": -0.03,
+     "pente": -13.7,
+     "formants": [
+      {
+       "hz": 2792,
+       "verdict": "retenu-cr",
+       "residu": 7.4,
+       "notes": 15
+      },
+      {
+       "hz": 3517,
+       "verdict": "fragile-cr",
+       "residu": 7.05,
+       "notes": 18
+      }
+     ]
+    }
+   },
+   "formants": [
+    {
+     "hz": 3517,
+     "residu": 6.0,
+     "notes": 17,
+     "route": "1 corpus",
+     "texte_route": "présent dans le seul corpus SOL",
+     "statut": "observé",
+     "corpus": [
+      "SOL"
+     ],
+     "q_d6": null,
+     "q_d12": null,
+     "proches": {},
+     "injection": {
+      "ZSamples": {
+       "resultat": "non détecté",
+       "verdict": "fragile-cr",
+       "amplitude_db": 6.0
+      },
+      "Xsamples": {
+       "resultat": "détecté",
+       "verdict": "retenu-cr",
+       "amplitude_db": 6.0
+      }
+     }
+    },
+    {
+     "hz": 4974,
+     "residu": 4.48,
+     "notes": 22,
+     "route": "1 corpus",
+     "texte_route": "présent dans le seul corpus SOL",
+     "statut": "observé",
+     "corpus": [
+      "SOL"
+     ],
+     "q_d6": null,
+     "q_d12": null,
+     "proches": {},
+     "injection": {
+      "ZSamples": {
+       "resultat": "non détecté",
+       "verdict": null,
+       "amplitude_db": 4.5
+      },
+      "Xsamples": {
+       "resultat": "non détecté",
+       "verdict": null,
+       "amplitude_db": 4.5
+      }
+     }
+    }
+   ],
+   "hors_sol": [
+    {
+     "hz": 2792,
+     "corpus": [
+      "Xsamples",
+      "ZSamples"
+     ],
+     "q_d6": 0.13129374125174964,
+     "q_d12": 0.09490101979604079,
+     "statut": "probable"
+    }
+   ],
+   "ordinario": {
+    "instrument": "Trompette",
+    "formants_nu": [
+     2792,
+     4695
+    ],
+    "conserves": [
+     [
+      4695,
+      4974
+     ]
+    ],
+    "disparus": [
+     2792
+    ],
+    "apparus": [
+     3517
+    ]
+   },
+   "externes_seuls": {}
+  },
+  "trompetteharmon": {
+   "nom": "Trompette+harmon",
+   "instrument": "Trompette",
+   "groupe": "sourdine",
+   "corpus": {
+    "SOL": {
+     "n": 34,
+     "source": "FullSOL2020/Brass/Trumpet_C+sordina_harmon/ordinario",
+     "rho": 0.65,
+     "pente": -3.5,
+     "formants": [
+      {
+       "hz": 4695,
+       "verdict": "retenu-cr",
+       "residu": 5.3,
+       "notes": 21
+      },
+      {
+       "hz": 3134,
+       "verdict": "retenu-cr",
+       "residu": 4.05,
+       "notes": 15
+      }
+     ]
+    },
+    "ZSamples": {
+     "n": 66,
+     "source": "trumpets/trumpet_in_c : harmon",
+     "rho": 0.85,
+     "pente": -8.5,
+     "formants": [
+      {
+       "hz": 392,
+       "verdict": "fragile-cr",
+       "residu": 4.07,
+       "notes": 7
+      },
+      {
+       "hz": 1108,
+       "verdict": "retenu-cr",
+       "residu": 3.82,
+       "notes": 14
+      },
+      {
+       "hz": 2792,
+       "verdict": "retenu-cr",
+       "residu": 3.55,
+       "notes": 20
+      },
+      {
+       "hz": 554,
+       "verdict": "rejeté",
+       "residu": 2.01,
+       "notes": 13
+      }
+     ]
+    },
+    "Xsamples": {
+     "n": 34,
+     "source": "trumpet/harmon_mute",
+     "rho": 0.66,
+     "pente": -10.0,
+     "formants": [
+      {
+       "hz": 2792,
+       "verdict": "retenu-cr",
+       "residu": 8.88,
+       "notes": 15
+      },
+      {
+       "hz": 4974,
+       "verdict": "retenu-cr",
+       "residu": 4.16,
+       "notes": 23
+      }
+     ]
+    }
+   },
+   "formants": [
+    {
+     "hz": 4695,
+     "residu": 5.3,
+     "notes": 21,
+     "route": "indéterminé",
+     "texte_route": "**indéterminé** — concordance à un demi-ton avec Xsamples mais aucun couple au même point de grille. Environ une concordance sur quatre à ce seuil est fortuite.",
+     "statut": "observé",
+     "corpus": [
+      "SOL"
+     ],
+     "q_d6": null,
+     "q_d12": null,
+     "proches": {
+      "Xsamples": [
+       4974
+      ]
+     },
+     "injection": {}
+    },
+    {
+     "hz": 3134,
+     "residu": 4.05,
+     "notes": 15,
+     "route": "1 corpus",
+     "texte_route": "présent dans le seul corpus SOL",
+     "statut": "non retrouvé",
+     "corpus": [
+      "SOL"
+     ],
+     "q_d6": null,
+     "q_d12": null,
+     "proches": {},
+     "injection": {
+      "ZSamples": {
+       "resultat": "détecté",
+       "verdict": "retenu-cr",
+       "amplitude_db": 4.0
+      },
+      "Xsamples": {
+       "resultat": "détecté",
+       "verdict": "retenu-cr",
+       "amplitude_db": 4.0
+      }
+     }
+    }
+   ],
+   "hors_sol": [
+    {
+     "hz": 2792,
+     "corpus": [
+      "Xsamples",
+      "ZSamples"
+     ],
+     "q_d6": 0.1362394187829101,
+     "q_d12": 0.09490101979604079,
+     "statut": "probable"
+    }
+   ],
+   "ordinario": {
+    "instrument": "Trompette",
+    "formants_nu": [
+     2792,
+     4695
+    ],
+    "conserves": [
+     [
+      4695,
+      4695
+     ]
+    ],
+    "disparus": [
+     2792
+    ],
+    "apparus": [
+     3134
+    ]
+   },
+   "externes_seuls": {}
+  },
+  "trompettesourdineseche": {
+   "nom": "Trompette+sourdine sèche",
+   "instrument": "Trompette",
+   "groupe": "sourdine",
+   "corpus": {
+    "SOL": {
+     "n": 34,
+     "source": "FullSOL2020/Brass/Trumpet_C+sordina_straight/ordinario",
+     "rho": 0.87,
+     "pente": -12.2,
+     "formants": [
+      {
+       "hz": 5583,
+       "verdict": "retenu-cr",
+       "residu": 4.73,
+       "notes": 23
+      },
+      {
+       "hz": 3517,
+       "verdict": "fragile-cr",
+       "residu": 2.41,
+       "notes": 18
+      },
+      {
+       "hz": 2487,
+       "verdict": "rejeté",
+       "residu": 1.59,
+       "notes": 11
+      }
+     ]
+    },
+    "ZSamples": {
+     "n": 63,
+     "source": "trumpets/trumpet_in_c : straight+straight_metal+straight_wood",
+     "rho": 0.7,
+     "pente": -10.9,
+     "formants": [
+      {
+       "hz": 2091,
+       "verdict": "retenu-cr",
+       "residu": 3.33,
+       "notes": 19
+      },
+      {
+       "hz": 3517,
+       "verdict": "fragile-cr",
+       "residu": 2.86,
+       "notes": 22
+      },
+      {
+       "hz": 1479,
+       "verdict": "fragile-cr",
+       "residu": 1.22,
+       "notes": 16
+      },
+      {
+       "hz": 5583,
+       "verdict": "rejeté",
+       "residu": 1.18,
+       "notes": 17
+      }
+     ]
+    },
+    "Xsamples": {
+     "n": 31,
+     "source": "trumpet/straight_mute",
+     "rho": 0.75,
+     "pente": -12.8,
+     "formants": [
+      {
+       "hz": 3134,
+       "verdict": "retenu-cr",
+       "residu": 6.43,
+       "notes": 16
+      },
+      {
+       "hz": 4695,
+       "verdict": "retenu-cr",
+       "residu": 4.09,
+       "notes": 22
+      },
+      {
+       "hz": 2216,
+       "verdict": "retenu-cr",
+       "residu": 3.04,
+       "notes": 11
+      }
+     ]
+    }
+   },
+   "formants": [
+    {
+     "hz": 5583,
+     "residu": 4.73,
+     "notes": 23,
+     "route": "1 corpus",
+     "texte_route": "présent dans le seul corpus SOL",
+     "statut": "non retrouvé",
+     "corpus": [
+      "SOL"
+     ],
+     "q_d6": null,
+     "q_d12": null,
+     "proches": {},
+     "injection": {
+      "ZSamples": {
+       "resultat": "détecté",
+       "verdict": "retenu-cr",
+       "amplitude_db": 4.7
+      },
+      "Xsamples": {
+       "resultat": "détecté",
+       "verdict": "retenu-cr",
+       "amplitude_db": 4.7
+      }
+     }
+    }
+   ],
+   "hors_sol": [],
+   "ordinario": {
+    "instrument": "Trompette",
+    "formants_nu": [
+     2792,
+     4695
+    ],
+    "conserves": [],
+    "disparus": [
+     2792,
+     4695
+    ],
+    "apparus": [
+     5583
+    ]
+   },
+   "externes_seuls": {}
+  },
+  "trompettewahferme": {
+   "nom": "Trompette+wah fermé",
+   "instrument": "Trompette",
+   "groupe": "sourdine",
+   "corpus": {
+    "SOL": {
+     "n": 33,
+     "source": "FullSOL2020/Brass/Trumpet_C+sordina_wah/ordinario_closed",
+     "rho": 0.8,
+     "pente": -13.2,
+     "formants": [
+      {
+       "hz": 5583,
+       "verdict": "retenu-cr",
+       "residu": 6.66,
+       "notes": 22
+      },
+      {
+       "hz": 3517,
+       "verdict": "retenu-cr",
+       "residu": 3.21,
+       "notes": 18
+      }
+     ]
+    },
+    "ZSamples": {
+     "n": 60,
+     "source": "trumpets/trumpet_in_c : wahwah_stem_in_closed",
+     "rho": 0.73,
+     "pente": -12.9,
+     "formants": [
+      {
+       "hz": 1660,
+       "verdict": "retenu-cr",
+       "residu": 7.82,
+       "notes": 16
+      },
+      {
+       "hz": 739,
+       "verdict": "retenu-cr",
+       "residu": 3.86,
+       "notes": 7
+      },
+      {
+       "hz": 2958,
+       "verdict": "retenu-cr",
+       "residu": 3.46,
+       "notes": 21
+      }
+     ]
+    }
+   },
+   "formants": [
+    {
+     "hz": 5583,
+     "residu": 6.66,
+     "notes": 22,
+     "route": "1 corpus",
+     "texte_route": "présent dans le seul corpus SOL",
+     "statut": "non retrouvé",
+     "corpus": [
+      "SOL"
+     ],
+     "q_d6": null,
+     "q_d12": null,
+     "proches": {},
+     "injection": {
+      "ZSamples": {
+       "resultat": "détecté",
+       "verdict": "retenu-cr",
+       "amplitude_db": 6.7
+      }
+     }
+    },
+    {
+     "hz": 3517,
+     "residu": 3.21,
+     "notes": 18,
+     "route": "1 corpus",
+     "texte_route": "présent dans le seul corpus SOL",
+     "statut": "observé",
+     "corpus": [
+      "SOL"
+     ],
+     "q_d6": null,
+     "q_d12": null,
+     "proches": {},
+     "injection": {
+      "ZSamples": {
+       "resultat": "non détecté",
+       "verdict": null,
+       "amplitude_db": 3.2
+      }
+     }
+    }
+   ],
+   "hors_sol": [],
+   "ordinario": {
+    "instrument": "Trompette",
+    "formants_nu": [
+     2792,
+     4695
+    ],
+    "conserves": [],
+    "disparus": [
+     2792,
+     4695
+    ],
+    "apparus": [
+     5583,
+     3517
+    ]
+   },
+   "externes_seuls": {}
+  },
+  "trompettewahouvert": {
+   "nom": "Trompette+wah ouvert",
+   "instrument": "Trompette",
+   "groupe": "sourdine",
+   "corpus": {
+    "SOL": {
+     "n": 34,
+     "source": "FullSOL2020/Brass/Trumpet_C+sordina_wah/ordinario_open",
+     "rho": 0.51,
+     "pente": -18.8,
+     "formants": [
+      {
+       "hz": 2487,
+       "verdict": "retenu-cr",
+       "residu": 3.45,
+       "notes": 11
+      }
+     ]
+    },
+    "ZSamples": {
+     "n": 60,
+     "source": "trumpets/trumpet_in_c : wahwah_stem_in_open",
+     "rho": 0.57,
+     "pente": -9.2,
+     "formants": [
+      {
+       "hz": 1479,
+       "verdict": "retenu-cr",
+       "residu": 7.13,
+       "notes": 15
+      },
+      {
+       "hz": 2958,
+       "verdict": "retenu-cr",
+       "residu": 6.15,
+       "notes": 20
+      }
+     ]
+    }
+   },
+   "formants": [
+    {
+     "hz": 2487,
+     "residu": 3.45,
+     "notes": 11,
+     "route": "1 corpus",
+     "texte_route": "présent dans le seul corpus SOL",
+     "statut": "observé",
+     "corpus": [
+      "SOL"
+     ],
+     "q_d6": null,
+     "q_d12": null,
+     "proches": {},
+     "injection": {
+      "ZSamples": {
+       "resultat": "non détecté",
+       "verdict": null,
+       "amplitude_db": 3.5
+      }
+     }
+    }
+   ],
+   "hors_sol": [],
+   "ordinario": {
+    "instrument": "Trompette",
+    "formants_nu": [
+     2792,
+     4695
+    ],
+    "conserves": [],
+    "disparus": [
+     2792,
+     4695
+    ],
+    "apparus": [
+     2487
+    ]
+   },
+   "externes_seuls": {}
+  },
+  "tubabassesourdineseche": {
+   "nom": "Tuba basse+sourdine sèche",
+   "instrument": "Tuba basse",
+   "groupe": "sourdine",
+   "corpus": {
+    "SOL": {
+     "n": 102,
+     "source": "FullSOL2020/Brass/Bass_Tuba+sordina/ordinario",
+     "rho": 0.46,
+     "pente": -15.4,
+     "formants": [
+      {
+       "hz": 1396,
+       "verdict": "retenu-cr",
+       "residu": 6.32,
+       "notes": 35
+      },
+      {
+       "hz": 2216,
+       "verdict": "fragile-cr",
+       "residu": 2.64,
+       "notes": 41
+      },
+      {
+       "hz": 554,
+       "verdict": "retenu-cr",
+       "residu": 2.61,
+       "notes": 18
+      },
+      {
+       "hz": 311,
+       "verdict": "retenu-cr",
+       "residu": 1.8,
+       "notes": 10
+      }
+     ]
+    },
+    "ZSamples": {
+     "n": 51,
+     "source": "tubas/bass_tuba : straight+straight_metal+straight_wood",
+     "rho": 0.34,
+     "pente": -17.1,
+     "formants": [
+      {
+       "hz": 1318,
+       "verdict": "retenu-cr",
+       "residu": 5.58,
+       "notes": 14
+      },
+      {
+       "hz": 830,
+       "verdict": "fragile-cr",
+       "residu": 3.93,
+       "notes": 11
+      },
+      {
+       "hz": 2958,
+       "verdict": "rejeté",
+       "residu": 1.22,
+       "notes": 14
+      }
+     ]
+    }
+   },
+   "formants": [
+    {
+     "hz": 1396,
+     "residu": 6.32,
+     "notes": 35,
+     "route": "indéterminé",
+     "texte_route": "**indéterminé** — concordance à un demi-ton avec ZSamples mais aucun couple au même point de grille. Environ une concordance sur quatre à ce seuil est fortuite.",
+     "statut": "observé",
+     "corpus": [
+      "SOL"
+     ],
+     "q_d6": null,
+     "q_d12": null,
+     "proches": {
+      "ZSamples": [
+       1318
+      ]
+     },
+     "injection": {}
+    },
+    {
+     "hz": 554,
+     "residu": 2.61,
+     "notes": 18,
+     "route": "1 corpus",
+     "texte_route": "présent dans le seul corpus SOL",
+     "statut": "observé",
+     "corpus": [
+      "SOL"
+     ],
+     "q_d6": null,
+     "q_d12": null,
+     "proches": {},
+     "injection": {
+      "ZSamples": {
+       "resultat": "hors domaine",
+       "domaine": [
+        698,
+        5583
+       ]
+      }
+     }
+    },
+    {
+     "hz": 311,
+     "residu": 1.8,
+     "notes": 10,
+     "route": "1 corpus",
+     "texte_route": "présent dans le seul corpus SOL",
+     "statut": "observé",
+     "corpus": [
+      "SOL"
+     ],
+     "q_d6": null,
+     "q_d12": null,
+     "proches": {},
+     "injection": {
+      "ZSamples": {
+       "resultat": "hors domaine",
+       "domaine": [
+        698,
+        5583
+       ]
+      }
+     }
+    }
+   ],
+   "hors_sol": [],
+   "ordinario": {
+    "instrument": "Tuba basse",
+    "formants_nu": [
+     466,
+     659,
+     987,
+     1479
+    ],
+    "conserves": [
+     [
+      1479,
+      1396
+     ]
+    ],
+    "disparus": [
+     466,
+     659,
+     987
+    ],
+    "apparus": [
+     554,
+     311
+    ]
+   },
+   "externes_seuls": {}
+  },
+  "pupitredeviolons": {
+   "nom": "Pupitre de violons",
+   "instrument": "Violon",
+   "groupe": "pupitre",
+   "corpus": {
+    "SOL": {
+     "n": 166,
+     "source": "Yan_Adds-Divers/Strings/Violin-Ensemble/ordinario",
+     "rho": 0.88,
+     "pente": -14.3,
+     "formants": [
+      {
+       "hz": 4695,
+       "verdict": "retenu-cr",
+       "residu": 5.73,
+       "notes": 21
+      },
+      {
+       "hz": 2216,
+       "verdict": "retenu-cr",
+       "residu": 2.8,
+       "notes": 9
+      }
+     ]
+    }
+   },
+   "formants": [
+    {
+     "hz": 4695,
+     "residu": 5.73,
+     "notes": 21,
+     "route": "1 corpus",
+     "texte_route": "présent dans le seul corpus SOL",
+     "statut": "observé",
+     "corpus": [
+      "SOL"
+     ],
+     "q_d6": null,
+     "q_d12": null,
+     "proches": {},
+     "injection": {}
+    },
+    {
+     "hz": 2216,
+     "residu": 2.8,
+     "notes": 9,
+     "route": "1 corpus",
+     "texte_route": "présent dans le seul corpus SOL",
+     "statut": "observé",
+     "corpus": [
+      "SOL"
+     ],
+     "q_d6": null,
+     "q_d12": null,
+     "proches": {},
+     "injection": {}
+    }
+   ],
+   "hors_sol": [],
+   "ordinario": {
+    "instrument": "Violon",
+    "formants_nu": [
+     2348,
+     4432
+    ],
+    "conserves": [
+     [
+      2348,
+      2216
+     ],
+     [
+      4432,
+      4695
+     ]
+    ],
+    "disparus": [],
+    "apparus": []
+   },
+   "externes_seuls": {}
+  },
+  "pupitredeviolonssourdine": {
+   "nom": "Pupitre de violons+sourdine",
+   "instrument": "Violon",
+   "groupe": "pupitre",
+   "corpus": {
+    "SOL": {
+     "n": 42,
+     "source": "Yan_Adds-Divers/Strings/Violin-Ensemble-sordina/ordinario",
+     "rho": 0.96,
+     "pente": -9.8,
+     "formants": [
+      {
+       "hz": 3948,
+       "verdict": "fragile-cr",
+       "residu": 3.25,
+       "notes": 7
+      }
+     ]
+    }
+   },
+   "formants": [],
+   "hors_sol": [],
+   "ordinario": {
+    "instrument": "Violon",
+    "formants_nu": [
+     2348,
+     4432
+    ],
+    "conserves": [],
+    "disparus": [
+     2348,
+     4432
+    ],
+    "apparus": []
+   },
+   "externes_seuls": {}
+  },
+  "violonpiombo": {
+   "nom": "Violon+piombo",
+   "instrument": "Violon",
+   "groupe": "sourdine",
+   "corpus": {
+    "SOL": {
+     "n": 40,
+     "source": "FullSOL2020/Strings/Violin+sordina_piombo/ordinario",
+     "rho": 0.7,
+     "pente": -5.8,
+     "formants": [
+      {
+       "hz": 3948,
+       "verdict": "fragile-cr",
+       "residu": 3.43,
+       "notes": 18
+      },
+      {
+       "hz": 2635,
+       "verdict": "rejeté",
+       "residu": 1.3,
+       "notes": 11
+      }
+     ]
+    },
+    "ZSamples": {
+     "n": 93,
+     "source": "violin : practice_mute",
+     "rho": 0.64,
+     "pente": -8.7,
+     "formants": [
+      {
+       "hz": 3726,
+       "verdict": "retenu-cr",
+       "residu": 3.31,
+       "notes": 12
+      },
+      {
+       "hz": 5583,
+       "verdict": "retenu-cr",
+       "residu": 2.13,
+       "notes": 17
+      },
+      {
+       "hz": 2792,
+       "verdict": "fragile-cr",
+       "residu": 2.03,
+       "notes": 9
+      }
+     ]
+    },
+    "VO": {
+     "n": 75,
+     "source": "violin/hotel-mute",
+     "rho": 0.75,
+     "pente": -10.2,
+     "formants": [
+      {
+       "hz": 3971,
+       "verdict": "retenu-cr",
+       "residu": 5.86,
+       "notes": 12
+      },
+      {
+       "hz": 5301,
+       "verdict": "fragile-cr",
+       "residu": 2.81,
+       "notes": 16
+      }
+     ]
+    }
+   },
+   "formants": [],
+   "hors_sol": [],
+   "ordinario": {
+    "instrument": "Violon",
+    "formants_nu": [
+     2348,
+     4432
+    ],
+    "conserves": [],
+    "disparus": [
+     2348,
+     4432
+    ],
+    "apparus": []
+   },
+   "externes_seuls": {}
+  },
+  "violonsourdine": {
+   "nom": "Violon+sourdine",
+   "instrument": "Violon",
+   "groupe": "sourdine",
+   "corpus": {
+    "SOL": {
+     "n": 215,
+     "source": "FullSOL2020/Strings/Violin+sordina/ordinario",
+     "rho": 0.87,
+     "pente": -11.9,
+     "formants": [
+      {
+       "hz": 4432,
+       "verdict": "retenu-cr",
+       "residu": 7.92,
+       "notes": 22
+      },
+      {
+       "hz": 1660,
+       "verdict": "retenu-cr",
+       "residu": 2.53,
+       "notes": 6
+      }
+     ]
+    },
+    "ZSamples": {
+     "n": 93,
+     "source": "violin : con_sordino",
+     "rho": 0.88,
+     "pente": -13.0,
+     "formants": [
+      {
+       "hz": 3517,
+       "verdict": "retenu-cr",
+       "residu": 3.52,
+       "notes": 10
+      },
+      {
+       "hz": 2792,
+       "verdict": "fragile-cr",
+       "residu": 2.77,
+       "notes": 9
+      },
+      {
+       "hz": 2216,
+       "verdict": "rejeté",
+       "residu": 2.03,
+       "notes": 7
+      }
+     ]
+    },
+    "VO": {
+     "n": 108,
+     "source": "violin/con-sordino",
+     "rho": 0.8,
+     "pente": -12.2,
+     "formants": [
+      {
+       "hz": 3339,
+       "verdict": "retenu-cr",
+       "residu": 2.86,
+       "notes": 11
+      },
+      {
+       "hz": 2104,
+       "verdict": "fragile-cr",
+       "residu": 2.51,
+       "notes": 6
+      },
+      {
+       "hz": 5616,
+       "verdict": "retenu-cr",
+       "residu": 2.28,
+       "notes": 17
+      }
+     ]
+    }
+   },
+   "formants": [
+    {
+     "hz": 4432,
+     "residu": 7.92,
+     "notes": 22,
+     "route": "1 corpus",
+     "texte_route": "présent dans le seul corpus SOL",
+     "statut": "non retrouvé",
+     "corpus": [
+      "SOL"
+     ],
+     "q_d6": null,
+     "q_d12": null,
+     "proches": {},
+     "injection": {
+      "ZSamples": {
+       "resultat": "détecté",
+       "verdict": "retenu-cr",
+       "amplitude_db": 7.9
+      },
+      "VO": {
+       "resultat": "détecté",
+       "verdict": "retenu-cr",
+       "amplitude_db": 7.9
+      }
+     }
+    },
+    {
+     "hz": 1660,
+     "residu": 2.53,
+     "notes": 6,
+     "route": "1 corpus",
+     "texte_route": "présent dans le seul corpus SOL",
+     "statut": "observé",
+     "corpus": [
+      "SOL"
+     ],
+     "q_d6": null,
+     "q_d12": null,
+     "proches": {},
+     "injection": {
+      "ZSamples": {
+       "resultat": "hors domaine",
+       "domaine": [
+        2216,
+        5583
+       ]
+      },
+      "VO": {
+       "resultat": "hors domaine",
+       "domaine": [
+        2104,
+        5616
+       ]
+      }
+     }
+    }
+   ],
+   "hors_sol": [],
+   "ordinario": {
+    "instrument": "Violon",
+    "formants_nu": [
+     2348,
+     4432
+    ],
+    "conserves": [
+     [
+      4432,
+      4432
+     ]
+    ],
+    "disparus": [
+     2348
+    ],
+    "apparus": [
+     1660
+    ]
+   },
+   "externes_seuls": {}
+  },
+  "pupitredevioloncelles": {
+   "nom": "Pupitre de violoncelles",
+   "instrument": "Violoncelle",
+   "groupe": "pupitre",
+   "corpus": {
+    "SOL": {
+     "n": 147,
+     "source": "Yan_Adds-Divers/Strings/Violoncello-Ensemble/ordinario",
+     "rho": 0.8,
+     "pente": -13.4,
+     "formants": [
+      {
+       "hz": 2958,
+       "verdict": "retenu-cr",
+       "residu": 3.86,
+       "notes": 30
+      },
+      {
+       "hz": 1046,
+       "verdict": "retenu-cr",
+       "residu": 2.13,
+       "notes": 13
+      },
+      {
+       "hz": 4974,
+       "verdict": "rejeté",
+       "residu": 2.02,
+       "notes": 36
+      },
+      {
+       "hz": 739,
+       "verdict": "fragile-cr",
+       "residu": 1.32,
+       "notes": 8
+      }
+     ]
+    }
+   },
+   "formants": [
+    {
+     "hz": 2958,
+     "residu": 3.86,
+     "notes": 30,
+     "route": "1 corpus",
+     "texte_route": "présent dans le seul corpus SOL",
+     "statut": "observé",
+     "corpus": [
+      "SOL"
+     ],
+     "q_d6": null,
+     "q_d12": null,
+     "proches": {},
+     "injection": {}
+    },
+    {
+     "hz": 1046,
+     "residu": 2.13,
+     "notes": 13,
+     "route": "1 corpus",
+     "texte_route": "présent dans le seul corpus SOL",
+     "statut": "observé",
+     "corpus": [
+      "SOL"
+     ],
+     "q_d6": null,
+     "q_d12": null,
+     "proches": {},
+     "injection": {}
+    }
+   ],
+   "hors_sol": [],
+   "ordinario": {
+    "instrument": "Violoncelle",
+    "formants_nu": [
+     554,
+     1108,
+     2216,
+     3948
+    ],
+    "conserves": [
+     [
+      1108,
+      1046
+     ]
+    ],
+    "disparus": [
+     554,
+     2216,
+     3948
+    ],
+    "apparus": [
+     2958
+    ]
+   },
+   "externes_seuls": {}
+  },
+  "pupitredevioloncellessourdine": {
+   "nom": "Pupitre de violoncelles+sourdine",
+   "instrument": "Violoncelle",
+   "groupe": "pupitre",
+   "corpus": {
+    "SOL": {
+     "n": 38,
+     "source": "Yan_Adds-Divers/Strings/Violoncello-Ensemble-sordina/ordinario",
+     "rho": 0.8,
+     "pente": -11.6,
+     "formants": [
+      {
+       "hz": 1479,
+       "verdict": "retenu-cr",
+       "residu": 3.2,
+       "notes": 8
+      },
+      {
+       "hz": 5270,
+       "verdict": "fragile-cr",
+       "residu": 2.87,
+       "notes": 17
+      },
+      {
+       "hz": 1174,
+       "verdict": "fragile-cr",
+       "residu": 2.55,
+       "notes": 7
+      },
+      {
+       "hz": 3134,
+       "verdict": "retenu-cr",
+       "residu": 2.16,
+       "notes": 17
+      }
+     ]
+    }
+   },
+   "formants": [
+    {
+     "hz": 1479,
+     "residu": 3.2,
+     "notes": 8,
+     "route": "1 corpus",
+     "texte_route": "présent dans le seul corpus SOL",
+     "statut": "observé",
+     "corpus": [
+      "SOL"
+     ],
+     "q_d6": null,
+     "q_d12": null,
+     "proches": {},
+     "injection": {}
+    },
+    {
+     "hz": 3134,
+     "residu": 2.16,
+     "notes": 17,
+     "route": "1 corpus",
+     "texte_route": "présent dans le seul corpus SOL",
+     "statut": "observé",
+     "corpus": [
+      "SOL"
+     ],
+     "q_d6": null,
+     "q_d12": null,
+     "proches": {},
+     "injection": {}
+    }
+   ],
+   "hors_sol": [],
+   "ordinario": {
+    "instrument": "Violoncelle",
+    "formants_nu": [
+     554,
+     1108,
+     2216,
+     3948
+    ],
+    "conserves": [],
+    "disparus": [
+     554,
+     1108,
+     2216,
+     3948
+    ],
+    "apparus": [
+     1479,
+     3134
+    ]
+   },
+   "externes_seuls": {}
+  },
+  "violoncellepiombo": {
+   "nom": "Violoncelle+piombo",
+   "instrument": "Violoncelle",
+   "groupe": "sourdine",
+   "corpus": {
+    "SOL": {
+     "n": 52,
+     "source": "FullSOL2020/Strings/Violoncello+sordina_piombo/ordinario",
+     "rho": 0.95,
+     "pente": -9.3,
+     "formants": [
+      {
+       "hz": 1174,
+       "verdict": "retenu-cr",
+       "residu": 4.78,
+       "notes": 16
+      },
+      {
+       "hz": 3948,
+       "verdict": "retenu-cr",
+       "residu": 3.29,
+       "notes": 35
+      },
+      {
+       "hz": 5583,
+       "verdict": "retenu-cr",
+       "residu": 1.94,
+       "notes": 40
+      },
+      {
+       "hz": 2348,
+       "verdict": "retenu-cr",
+       "residu": 1.66,
+       "notes": 27
+      }
+     ]
+    },
+    "ZSamples": {
+     "n": 96,
+     "source": "violoncello : practice_mute_metal",
+     "rho": 0.79,
+     "pente": -10.5,
+     "formants": [
+      {
+       "hz": 3320,
+       "verdict": "retenu-cr",
+       "residu": 6.62,
+       "notes": 25
+      },
+      {
+       "hz": 739,
+       "verdict": "fragile-cr",
+       "residu": 3.54,
+       "notes": 7
+      },
+      {
+       "hz": 932,
+       "verdict": "fragile-cr",
+       "residu": 3.14,
+       "notes": 8
+      },
+      {
+       "hz": 1567,
+       "verdict": "fragile-cr",
+       "residu": 2.33,
+       "notes": 13
+      }
+     ]
+    },
+    "VO": {
+     "n": 156,
+     "source": "violoncello/hotel-mute",
+     "rho": 0.78,
+     "pente": -10.7,
+     "formants": [
+      {
+       "hz": 986,
+       "verdict": "retenu-cr",
+       "residu": 2.89,
+       "notes": 9
+      },
+      {
+       "hz": 3721,
+       "verdict": "retenu-cr",
+       "residu": 2.85,
+       "notes": 30
+      },
+      {
+       "hz": 1477,
+       "verdict": "fragile-cr",
+       "residu": 2.08,
+       "notes": 16
+      },
+      {
+       "hz": 1861,
+       "verdict": "rejeté",
+       "residu": 1.69,
+       "notes": 19
+      }
+     ]
+    }
+   },
+   "formants": [
+    {
+     "hz": 1174,
+     "residu": 4.78,
+     "notes": 16,
+     "route": "1 corpus",
+     "texte_route": "présent dans le seul corpus SOL",
+     "statut": "non retrouvé",
+     "corpus": [
+      "SOL"
+     ],
+     "q_d6": null,
+     "q_d12": null,
+     "proches": {},
+     "injection": {
+      "ZSamples": {
+       "resultat": "détecté",
+       "verdict": "retenu-cr",
+       "amplitude_db": 4.8
+      },
+      "VO": {
+       "resultat": "détecté",
+       "verdict": "retenu-cr",
+       "amplitude_db": 4.8
+      }
+     }
+    },
+    {
+     "hz": 3948,
+     "residu": 3.29,
+     "notes": 35,
+     "route": "indéterminé",
+     "texte_route": "**indéterminé** — concordance à un demi-ton avec VO mais aucun couple au même point de grille. Environ une concordance sur quatre à ce seuil est fortuite.",
+     "statut": "observé",
+     "corpus": [
+      "SOL"
+     ],
+     "q_d6": null,
+     "q_d12": null,
+     "proches": {
+      "VO": [
+       3721
+      ]
+     },
+     "injection": {}
+    },
+    {
+     "hz": 5583,
+     "residu": 1.94,
+     "notes": 40,
+     "route": "1 corpus",
+     "texte_route": "présent dans le seul corpus SOL",
+     "statut": "observé",
+     "corpus": [
+      "SOL"
+     ],
+     "q_d6": null,
+     "q_d12": null,
+     "proches": {},
+     "injection": {
+      "ZSamples": {
+       "resultat": "non détecté",
+       "verdict": null,
+       "amplitude_db": 2.0
+      },
+      "VO": {
+       "resultat": "non détecté",
+       "verdict": "fragile-cr",
+       "amplitude_db": 2.0
+      }
+     }
+    },
+    {
+     "hz": 2348,
+     "residu": 1.66,
+     "notes": 27,
+     "route": "1 corpus",
+     "texte_route": "présent dans le seul corpus SOL",
+     "statut": "observé",
+     "corpus": [
+      "SOL"
+     ],
+     "q_d6": null,
+     "q_d12": null,
+     "proches": {},
+     "injection": {
+      "ZSamples": {
+       "resultat": "non détecté",
+       "verdict": null,
+       "amplitude_db": 2.0
+      },
+      "VO": {
+       "resultat": "détecté",
+       "verdict": "retenu-cr",
+       "amplitude_db": 2.0
+      }
+     }
+    }
+   ],
+   "hors_sol": [],
+   "ordinario": {
+    "instrument": "Violoncelle",
+    "formants_nu": [
+     554,
+     1108,
+     2216,
+     3948
+    ],
+    "conserves": [
+     [
+      1108,
+      1174
+     ],
+     [
+      2216,
+      2348
+     ],
+     [
+      3948,
+      3948
+     ]
+    ],
+    "disparus": [
+     554
+    ],
+    "apparus": [
+     5583
+    ]
+   },
+   "externes_seuls": {}
+  },
+  "violoncellesourdine": {
+   "nom": "Violoncelle+sourdine",
+   "instrument": "Violoncelle",
+   "groupe": "sourdine",
+   "corpus": {
+    "SOL": {
+     "n": 156,
+     "source": "FullSOL2020/Strings/Violoncello+sordina/ordinario",
+     "rho": 0.89,
+     "pente": -11.4,
+     "formants": [
+      {
+       "hz": 2091,
+       "verdict": "retenu-cr",
+       "residu": 6.61,
+       "notes": 28
+      },
+      {
+       "hz": 587,
+       "verdict": "retenu-cr",
+       "residu": 5.38,
+       "notes": 8
+      },
+      {
+       "hz": 3948,
+       "verdict": "retenu-cr",
+       "residu": 2.74,
+       "notes": 37
+      },
+      {
+       "hz": 1108,
+       "verdict": "fragile-cr",
+       "residu": 1.82,
+       "notes": 16
+      }
+     ]
+    },
+    "ZSamples": {
+     "n": 96,
+     "source": "violoncello : con_sordino_rubber",
+     "rho": 0.85,
+     "pente": -13.1,
+     "formants": [
+      {
+       "hz": 3726,
+       "verdict": "retenu-cr",
+       "residu": 4.8,
+       "notes": 23
+      },
+      {
+       "hz": 2792,
+       "verdict": "retenu-cr",
+       "residu": 4.71,
+       "notes": 23
+      },
+      {
+       "hz": 1863,
+       "verdict": "retenu-cr",
+       "residu": 2.66,
+       "notes": 17
+      },
+      {
+       "hz": 932,
+       "verdict": "rejeté",
+       "residu": 1.37,
+       "notes": 8
+      }
+     ]
+    },
+    "VO": {
+     "n": 156,
+     "source": "violoncello/con-sordino",
+     "rho": 0.78,
+     "pente": -10.9,
+     "formants": [
+      {
+       "hz": 2085,
+       "verdict": "retenu-cr",
+       "residu": 3.05,
+       "notes": 21
+      },
+      {
+       "hz": 4419,
+       "verdict": "retenu-cr",
+       "residu": 2.65,
+       "notes": 33
+      },
+      {
+       "hz": 1240,
+       "verdict": "fragile-cr",
+       "residu": 2.15,
+       "notes": 10
+      },
+      {
+       "hz": 877,
+       "verdict": "rejeté",
+       "residu": 1.0,
+       "notes": 7
+      }
+     ]
+    }
+   },
+   "formants": [
+    {
+     "hz": 2091,
+     "residu": 6.61,
+     "notes": 28,
+     "route": "route A",
+     "texte_route": "**route A** — SOL + VO au même point de grille, 2088 Hz · zone vue par SOL, VO",
+     "statut": "observé",
+     "corpus": [
+      "SOL",
+      "VO"
+     ],
+     "q_d6": 0.1881623675264947,
+     "q_d12": 0.15856828634273143,
+     "proches": {
+      "VO": [
+       2085
+      ]
+     },
+     "injection": {}
+    },
+    {
+     "hz": 587,
+     "residu": 5.38,
+     "notes": 8,
+     "route": "1 corpus",
+     "texte_route": "présent dans le seul corpus SOL",
+     "statut": "observé",
+     "corpus": [
+      "SOL"
+     ],
+     "q_d6": null,
+     "q_d12": null,
+     "proches": {},
+     "injection": {
+      "ZSamples": {
+       "resultat": "hors domaine",
+       "domaine": [
+        739,
+        5583
+       ]
+      },
+      "VO": {
+       "resultat": "hors domaine",
+       "domaine": [
+        696,
+        5567
+       ]
+      }
+     }
+    },
+    {
+     "hz": 3948,
+     "residu": 2.74,
+     "notes": 37,
+     "route": "indéterminé",
+     "texte_route": "**indéterminé** — concordance à un demi-ton avec ZSamples mais aucun couple au même point de grille. Environ une concordance sur quatre à ce seuil est fortuite.",
+     "statut": "observé",
+     "corpus": [
+      "SOL"
+     ],
+     "q_d6": null,
+     "q_d12": null,
+     "proches": {
+      "ZSamples": [
+       3726
+      ]
+     },
+     "injection": {}
+    }
+   ],
+   "hors_sol": [],
+   "ordinario": {
+    "instrument": "Violoncelle",
+    "formants_nu": [
+     554,
+     1108,
+     2216,
+     3948
+    ],
+    "conserves": [
+     [
+      554,
+      587
+     ],
+     [
+      2216,
+      2091
+     ],
+     [
+      3948,
+      3948
+     ]
+    ],
+    "disparus": [
+     1108
+    ],
+    "apparus": []
+   },
+   "externes_seuls": {}
+  }
+ }
+}
