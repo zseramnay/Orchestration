@@ -1,0 +1,569 @@
+{
+ "date": "2026-12-02",
+ "graine": 20261202,
+ "decalages": [
+  -2,
+  2,
+  -3,
+  3,
+  -4,
+  4,
+  -5,
+  5,
+  -6,
+  6,
+  -7,
+  7,
+  -8,
+  8,
+  -9,
+  9,
+  -10,
+  10,
+  -11,
+  11,
+  -12,
+  12
+ ],
+ "route_A": [
+  {
+   "instrument": "alto",
+   "hz": 3748,
+   "corpus": [
+    "VO",
+    "ZSamples"
+   ],
+   "fiche": null,
+   "p_local": 0.2862856857157142,
+   "q_bh": 0.3292285385730714
+  },
+  {
+   "instrument": "basson",
+   "hz": 494,
+   "corpus": [
+    "Xsamples",
+    "ZSamples"
+   ],
+   "fiche": null,
+   "p_local": 0.17219139043047849,
+   "q_bh": 0.30054568700136425
+  },
+  {
+   "instrument": "basson",
+   "hz": 1108,
+   "corpus": [
+    "SOL",
+    "Xsamples",
+    "ZSamples"
+   ],
+   "fiche": 1108,
+   "p_local": 0.0017499125043747813,
+   "q_bh": 0.017632451710747798
+  },
+  {
+   "instrument": "basson",
+   "hz": 1974,
+   "corpus": [
+    "SOL",
+    "ZSamples"
+   ],
+   "fiche": 1974,
+   "p_local": 0.14449277536123195,
+   "q_bh": 0.28844391113777645
+  },
+  {
+   "instrument": "clarinette",
+   "hz": 3517,
+   "corpus": [
+    "SOL",
+    "ZSamples"
+   ],
+   "fiche": 3517,
+   "p_local": 0.13939303034848258,
+   "q_bh": 0.28844391113777645
+  },
+  {
+   "instrument": "clarinettebasse",
+   "hz": 1244,
+   "corpus": [
+    "SOL",
+    "Xsamples"
+   ],
+   "fiche": 1244,
+   "p_local": 0.09799510024498775,
+   "q_bh": 0.250431922848302
+  },
+  {
+   "instrument": "clarinettebasse",
+   "hz": 2225,
+   "corpus": [
+    "VN",
+    "VO"
+   ],
+   "fiche": null,
+   "p_local": 0.23648817559122043,
+   "q_bh": 0.32137510771520245
+  },
+  {
+   "instrument": "clarinettecontrebasse",
+   "hz": 1761,
+   "corpus": [
+    "SOL",
+    "VO"
+   ],
+   "fiche": 1759,
+   "p_local": 0.05064746762661867,
+   "q_bh": 0.250431922848302
+  },
+  {
+   "instrument": "contrebasse",
+   "hz": 2635,
+   "corpus": [
+    "SOL",
+    "ZSamples"
+   ],
+   "fiche": 2635,
+   "p_local": 0.09079546022698864,
+   "q_bh": 0.250431922848302
+  },
+  {
+   "instrument": "cor",
+   "hz": 2216,
+   "corpus": [
+    "SOL",
+    "VN"
+   ],
+   "fiche": 2216,
+   "p_local": 0.1504924753762312,
+   "q_bh": 0.28844391113777645
+  },
+  {
+   "instrument": "trombonebasse",
+   "hz": 879,
+   "corpus": [
+    "SOL",
+    "VO",
+    "ZSamples"
+   ],
+   "fiche": 879,
+   "p_local": 0.0022998850057497125,
+   "q_bh": 0.017632451710747798
+  },
+  {
+   "instrument": "trombonebasse",
+   "hz": 1669,
+   "corpus": [
+    "VO",
+    "ZSamples"
+   ],
+   "fiche": 1759,
+   "p_local": 0.09184540772961351,
+   "q_bh": 0.250431922848302
+  },
+  {
+   "instrument": "trombonetenor",
+   "hz": 835,
+   "corpus": [
+    "SOL",
+    "VO",
+    "Xsamples",
+    "ZSamples"
+   ],
+   "fiche": 830,
+   "p_local": 4.999750012499375e-05,
+   "q_bh": 0.0011499425028748563
+  },
+  {
+   "instrument": "trompette",
+   "hz": 2792,
+   "corpus": [
+    "SOL",
+    "VN"
+   ],
+   "fiche": 2792,
+   "p_local": 0.2375381230938453,
+   "q_bh": 0.32137510771520245
+  },
+  {
+   "instrument": "trompette",
+   "hz": 4974,
+   "corpus": [
+    "VN",
+    "Xsamples"
+   ],
+   "fiche": 4695,
+   "p_local": 0.09694515274236289,
+   "q_bh": 0.250431922848302
+  },
+  {
+   "instrument": "tubabasse",
+   "hz": 498,
+   "corpus": [
+    "VO",
+    "ZSamples"
+   ],
+   "fiche": null,
+   "p_local": 0.3452327383630818,
+   "q_bh": 0.3452327383630818
+  },
+  {
+   "instrument": "tubabasse",
+   "hz": 698,
+   "corpus": [
+    "VN",
+    "ZSamples"
+   ],
+   "fiche": 659,
+   "p_local": 0.28263586820658965,
+   "q_bh": 0.3292285385730714
+  },
+  {
+   "instrument": "tubabasse",
+   "hz": 1244,
+   "corpus": [
+    "VN",
+    "ZSamples"
+   ],
+   "fiche": null,
+   "p_local": 0.3452327383630818,
+   "q_bh": 0.3452327383630818
+  },
+  {
+   "instrument": "violon",
+   "hz": 2216,
+   "corpus": [
+    "VN",
+    "ZSamples"
+   ],
+   "fiche": 2348,
+   "p_local": 0.19964001799910006,
+   "q_bh": 0.30611469426528676
+  },
+  {
+   "instrument": "violon",
+   "hz": 3959,
+   "corpus": [
+    "VO",
+    "ZSamples"
+   ],
+   "fiche": null,
+   "p_local": 0.2713864306784661,
+   "q_bh": 0.3292285385730714
+  },
+  {
+   "instrument": "violoncelle",
+   "hz": 1108,
+   "corpus": [
+    "SOL",
+    "VN"
+   ],
+   "fiche": 1108,
+   "p_local": 0.09644517774111294,
+   "q_bh": 0.250431922848302
+  },
+  {
+   "instrument": "violoncelle",
+   "hz": 2631,
+   "corpus": [
+    "VN",
+    "VO"
+   ],
+   "fiche": null,
+   "p_local": 0.3243837808109595,
+   "q_bh": 0.3452327383630818
+  },
+  {
+   "instrument": "violoncelle",
+   "hz": 3948,
+   "corpus": [
+    "SOL",
+    "VN"
+   ],
+   "fiche": 3948,
+   "p_local": 0.18294085295735213,
+   "q_bh": 0.30054568700136425
+  }
+ ],
+ "resultats": {
+  "N1-melange-3corpus": {
+   "observe": 3,
+   "nul_moyenne": 0.25335,
+   "nul_ic95": [
+    0.0,
+    2.0
+   ],
+   "p": 0.0019499025048747563,
+   "fdr_estime": 0.08445000000000001
+  },
+  "N1-melange": {
+   "tirages": 20000,
+   "observe": 23,
+   "observe_sol": 16,
+   "observe_hors": 7,
+   "nul_moyenne": 8.0695,
+   "nul_mediane": 8.0,
+   "nul_ic95": [
+    3.0,
+    13.0
+   ],
+   "nul_sol_moyenne": 5.0454,
+   "nul_hors_moyenne": 3.0241,
+   "p": 4.999750012499375e-05,
+   "faux_positifs_attendus": 8.0695,
+   "exces": 14.9305,
+   "fdr_estime": 0.3508478260869565,
+   "par_instrument": {
+    "trombonebasse": {
+     "observe": 2,
+     "attendu": 0.27725,
+     "p": 0.0127993600319984
+    },
+    "contrebasson": {
+     "observe": 0,
+     "attendu": 0.4071,
+     "p": 1.0
+    },
+    "clarinettebasse": {
+     "observe": 2,
+     "attendu": 0.2641,
+     "p": 0.03694815259237038
+    },
+    "coranglais": {
+     "observe": 0,
+     "attendu": 0.3167,
+     "p": 1.0
+    },
+    "petiteflute": {
+     "observe": 0,
+     "attendu": 0.05795,
+     "p": 1.0
+    },
+    "clarinettemib": {
+     "observe": 0,
+     "attendu": 0.05925,
+     "p": 1.0
+    },
+    "flutecontrebasse": {
+     "observe": 0,
+     "attendu": 0.1498,
+     "p": 1.0
+    },
+    "clarinettecontrebasse": {
+     "observe": 1,
+     "attendu": 0.15185,
+     "p": 0.1479926003699815
+    },
+    "flutebasse": {
+     "observe": 0,
+     "attendu": 0.2367,
+     "p": 1.0
+    },
+    "tubacontrebasse": {
+     "observe": 0,
+     "attendu": 0.0,
+     "p": 1.0
+    },
+    "trompette": {
+     "observe": 2,
+     "attendu": 0.55195,
+     "p": 0.11124443777811109
+    },
+    "flute": {
+     "observe": 0,
+     "attendu": 0.20585,
+     "p": 1.0
+    },
+    "basson": {
+     "observe": 3,
+     "attendu": 0.39515,
+     "p": 0.0058497075146242685
+    },
+    "trombonetenor": {
+     "observe": 1,
+     "attendu": 0.74035,
+     "p": 0.5640717964101795
+    },
+    "violon": {
+     "observe": 2,
+     "attendu": 0.30945,
+     "p": 0.03204839758012099
+    },
+    "hautbois": {
+     "observe": 0,
+     "attendu": 0.37365,
+     "p": 1.0
+    },
+    "cor": {
+     "observe": 1,
+     "attendu": 0.73725,
+     "p": 0.5310234488275586
+    },
+    "tubabasse": {
+     "observe": 3,
+     "attendu": 0.36715,
+     "p": 0.002449877506124694
+    },
+    "alto": {
+     "observe": 1,
+     "attendu": 0.71285,
+     "p": 0.5577721113944303
+    },
+    "violoncelle": {
+     "observe": 3,
+     "attendu": 0.91205,
+     "p": 0.04724763761811909
+    },
+    "contrebasse": {
+     "observe": 1,
+     "attendu": 0.33945,
+     "p": 0.3144342782860857
+    },
+    "clarinette": {
+     "observe": 1,
+     "attendu": 0.50365,
+     "p": 0.4495775211239438
+    }
+   }
+  },
+  "N2-transpose-3corpus": {
+   "observe": 3,
+   "nul_moyenne": 0.41775,
+   "nul_ic95": [
+    0.0,
+    2.0
+   ],
+   "p": 0.006449677516124194,
+   "fdr_estime": 0.13925
+  },
+  "N2-transpose": {
+   "tirages": 20000,
+   "observe": 23,
+   "observe_sol": 16,
+   "observe_hors": 7,
+   "nul_moyenne": 9.82045,
+   "nul_mediane": 10.0,
+   "nul_ic95": [
+    5.0,
+    15.0
+   ],
+   "nul_sol_moyenne": 6.2792,
+   "nul_hors_moyenne": 3.54125,
+   "p": 4.999750012499375e-05,
+   "faux_positifs_attendus": 9.82045,
+   "exces": 13.17955,
+   "fdr_estime": 0.4269760869565217,
+   "par_instrument": {
+    "trombonebasse": {
+     "observe": 2,
+     "attendu": 0.2977,
+     "p": 0.04654767261636918
+    },
+    "contrebasson": {
+     "observe": 0,
+     "attendu": 0.74375,
+     "p": 1.0
+    },
+    "clarinettebasse": {
+     "observe": 2,
+     "attendu": 0.52025,
+     "p": 0.06189690515474226
+    },
+    "coranglais": {
+     "observe": 0,
+     "attendu": 0.08285,
+     "p": 1.0
+    },
+    "petiteflute": {
+     "observe": 0,
+     "attendu": 0.0,
+     "p": 1.0
+    },
+    "clarinettemib": {
+     "observe": 0,
+     "attendu": 0.02365,
+     "p": 1.0
+    },
+    "flutecontrebasse": {
+     "observe": 0,
+     "attendu": 0.07345,
+     "p": 1.0
+    },
+    "clarinettecontrebasse": {
+     "observe": 1,
+     "attendu": 0.07705,
+     "p": 0.07709614519274036
+    },
+    "flutebasse": {
+     "observe": 0,
+     "attendu": 0.0865,
+     "p": 1.0
+    },
+    "tubacontrebasse": {
+     "observe": 0,
+     "attendu": 0.0,
+     "p": 1.0
+    },
+    "trompette": {
+     "observe": 2,
+     "attendu": 0.4916,
+     "p": 0.05934703264836758
+    },
+    "flute": {
+     "observe": 0,
+     "attendu": 0.0,
+     "p": 1.0
+    },
+    "basson": {
+     "observe": 3,
+     "attendu": 0.6214,
+     "p": 0.011449427528623568
+    },
+    "trombonetenor": {
+     "observe": 1,
+     "attendu": 0.913,
+     "p": 0.6653167341632918
+    },
+    "violon": {
+     "observe": 2,
+     "attendu": 0.7658,
+     "p": 0.13984300784960751
+    },
+    "hautbois": {
+     "observe": 0,
+     "attendu": 0.1783,
+     "p": 1.0
+    },
+    "cor": {
+     "observe": 1,
+     "attendu": 0.5904,
+     "p": 0.4982750862456877
+    },
+    "tubabasse": {
+     "observe": 3,
+     "attendu": 1.42465,
+     "p": 0.1055447227638618
+    },
+    "alto": {
+     "observe": 1,
+     "attendu": 0.9996,
+     "p": 0.6834658267086645
+    },
+    "violoncelle": {
+     "observe": 3,
+     "attendu": 1.0518,
+     "p": 0.03929803509824509
+    },
+    "contrebasse": {
+     "observe": 1,
+     "attendu": 0.4198,
+     "p": 0.3506324683765812
+    },
+    "clarinette": {
+     "observe": 1,
+     "attendu": 0.4589,
+     "p": 0.39553022348882555
+    }
+   }
+  }
+ }
+}

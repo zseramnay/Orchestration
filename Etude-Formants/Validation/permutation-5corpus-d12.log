@@ -1,0 +1,86 @@
+Observé : 23 route A = 16 portés par une fiche + 7 hors SOL ; dont 3 réunissant ≥ 3 corpus
+   alto                    3748 Hz  2 corpus : VO + ZSamples  (hors SOL)
+   basson                   494 Hz  2 corpus : Xsamples + ZSamples  (hors SOL)
+   basson                  1108 Hz  3 corpus : SOL + Xsamples + ZSamples
+   basson                  1974 Hz  2 corpus : SOL + ZSamples
+   clarinette              3517 Hz  2 corpus : SOL + ZSamples
+   clarinettebasse         1244 Hz  2 corpus : SOL + Xsamples
+   clarinettebasse         2225 Hz  2 corpus : VN + VO  (hors SOL)
+   clarinettecontrebasse   1761 Hz  2 corpus : SOL + VO
+   contrebasse             2635 Hz  2 corpus : SOL + ZSamples
+   cor                     2216 Hz  2 corpus : SOL + VN
+   trombonebasse            879 Hz  3 corpus : SOL + VO + ZSamples
+   trombonebasse           1669 Hz  2 corpus : VO + ZSamples
+   trombonetenor            835 Hz  4 corpus : SOL + VO + Xsamples + ZSamples
+   trompette               2792 Hz  2 corpus : SOL + VN
+   trompette               4974 Hz  2 corpus : VN + Xsamples
+   tubabasse                498 Hz  2 corpus : VO + ZSamples  (hors SOL)
+   tubabasse                698 Hz  2 corpus : VN + ZSamples
+   tubabasse               1244 Hz  2 corpus : VN + ZSamples  (hors SOL)
+   violon                  2216 Hz  2 corpus : VN + ZSamples
+   violon                  3959 Hz  2 corpus : VO + ZSamples  (hors SOL)
+   violoncelle             1108 Hz  2 corpus : SOL + VN
+   violoncelle             2631 Hz  2 corpus : VN + VO  (hors SOL)
+   violoncelle             3948 Hz  2 corpus : SOL + VN
+
+N1-melange  (20000 tirages, 7 s)
+  nul : moyenne 8.1, médiane 8, IC95 [3, 13]  (fiche 5.0 + hors SOL 3.0)
+  observé 23 → p = 0.0000 ; excès 14.9 ; part fortuite estimée 35 %
+  ≥ 3 corpus : observé 3, nul moyenne 0.25 IC95 [0, 2] → p = 0.0019 ; part fortuite 8 %
+
+N2-transpose  (20000 tirages, 15 s)
+  nul : moyenne 9.8, médiane 10, IC95 [5, 15]  (fiche 6.3 + hors SOL 3.5)
+  observé 23 → p = 0.0000 ; excès 13.2 ; part fortuite estimée 43 %
+  ≥ 3 corpus : observé 3, nul moyenne 0.42 IC95 [0, 2] → p = 0.0064 ; part fortuite 14 %
+
+Par instrument (N2) : observé / attendu / p
+  basson                    3  0.62  0.011
+  tubabasse                 3  1.42  0.106
+  violoncelle               3  1.05  0.039
+  trombonebasse             2  0.30  0.047
+  clarinettebasse           2  0.52  0.062
+  trompette                 2  0.49  0.059
+  violon                    2  0.77  0.140
+  clarinettecontrebasse     1  0.08  0.077
+  trombonetenor             1  0.91  0.665
+  cor                       1  0.59  0.498
+  alto                      1  1.00  0.683
+  contrebasse               1  0.42  0.351
+  clarinette                1  0.46  0.396
+  contrebasson              0  0.74  1.000
+  coranglais                0  0.08  1.000
+  petiteflute               0  0.00  1.000
+  clarinettemib             0  0.02  1.000
+  flutecontrebasse          0  0.07  1.000
+  flutebasse                0  0.09  1.000
+  tubacontrebasse           0  0.00  1.000
+  flute                     0  0.00  1.000
+  hautbois                  0  0.18  1.000
+
+Par formant (N2) : p local · q (BH, 23 tests)
+  trombonetenor            835 Hz  4 corpus  fiche 830  p = 0.0000  q = 0.001  ✓
+  basson                  1108 Hz  3 corpus  fiche 1108  p = 0.0017  q = 0.018  ✓
+  trombonebasse            879 Hz  3 corpus  fiche 879  p = 0.0023  q = 0.018  ✓
+  clarinettecontrebasse   1761 Hz  2 corpus  fiche 1759  p = 0.0506  q = 0.250
+  contrebasse             2635 Hz  2 corpus  fiche 2635  p = 0.0908  q = 0.250
+  trombonebasse           1669 Hz  2 corpus  fiche 1759  p = 0.0918  q = 0.250
+  violoncelle             1108 Hz  2 corpus  fiche 1108  p = 0.0964  q = 0.250
+  trompette               4974 Hz  2 corpus  fiche 4695  p = 0.0969  q = 0.250
+  clarinettebasse         1244 Hz  2 corpus  fiche 1244  p = 0.0980  q = 0.250
+  clarinette              3517 Hz  2 corpus  fiche 3517  p = 0.1394  q = 0.288
+  basson                  1974 Hz  2 corpus  fiche 1974  p = 0.1445  q = 0.288
+  cor                     2216 Hz  2 corpus  fiche 2216  p = 0.1505  q = 0.288
+  basson                   494 Hz  2 corpus  hors SOL    p = 0.1722  q = 0.301
+  violoncelle             3948 Hz  2 corpus  fiche 3948  p = 0.1829  q = 0.301
+  violon                  2216 Hz  2 corpus  fiche 2348  p = 0.1996  q = 0.306
+  clarinettebasse         2225 Hz  2 corpus  hors SOL    p = 0.2365  q = 0.321
+  trompette               2792 Hz  2 corpus  fiche 2792  p = 0.2375  q = 0.321
+  violon                  3959 Hz  2 corpus  hors SOL    p = 0.2714  q = 0.329
+  tubabasse                698 Hz  2 corpus  fiche 659  p = 0.2826  q = 0.329
+  alto                    3748 Hz  2 corpus  hors SOL    p = 0.2863  q = 0.329
+  violoncelle             2631 Hz  2 corpus  hors SOL    p = 0.3244  q = 0.345
+  tubabasse                498 Hz  2 corpus  hors SOL    p = 0.3452  q = 0.345
+  tubabasse               1244 Hz  2 corpus  hors SOL    p = 0.3452  q = 0.345
+  → 3 formant(s) à q ≤ 0,05 ; 3 à q ≤ 0,10
+
+→ /sessions/rcw-01dxjquywuf2gtma7lrsbaoh/mnt/Instrumental_formants/Orchestration/Etude-Formants/Validation/permutation-5corpus-d12.json

@@ -6,8 +6,11 @@ version_mesure: 2026-10-23-wav-v1
 
 # Méthode de mesure — reprise d'octobre 2026
 
-> **À lire d'abord : `_REPLICATION.md`.** Il distingue les formants établis — répliqués
-> dans deux corpus indépendants — de ceux qui ne reposent que sur une source.
+> **Les règles appliquées sont désormais fixées par `PROTOCOLE.md` (version 1.0,
+> 02/12/2026), qui fait foi en cas de désaccord.** Ce fichier en garde la justification.
+> Le mot « établi » et la réplication à deux corpus de `_REPLICATION.md` sont remplacés
+> par les statuts gradués du protocole (§ 5) — voir `_PERMUTATION-5-CORPUS.md` et
+> `_ROUTE-B-NUL.md`.
 
 Ce fichier définit une fois pour toutes les méthodes et les critères utilisés dans les
 fichiers d'instruments. Chaque fichier d'instrument y renvoie et n'en reprend que les

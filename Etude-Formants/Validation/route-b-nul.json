@@ -1,0 +1,1419 @@
+[
+ {
+  "instrument": "Flûte",
+  "hz": 3320,
+  "statut_A": "1 corpus",
+  "anche_double": false,
+  "familles_dispo": [
+   "CEP26",
+   "LIT",
+   "LPC26",
+   "M12"
+  ],
+  "couverture": {
+   "LPC26": 0.065,
+   "CEP26": 0.065,
+   "LIT": 0.032,
+   "M12": 0.032
+  },
+  "n_domaine": 31,
+  "concordances": {},
+  "n_familles": 0,
+  "route_B": false,
+  "n_familles_strict": 0,
+  "route_B_strict": false,
+  "p_B_strict": 1.0,
+  "p_B": 1.0,
+  "p_C4": 0.20833333333333334,
+  "rang_C4": 82.6,
+  "q_B_49": 1.0,
+  "q_B_strict_49": 1.0
+ },
+ {
+  "instrument": "Flûte",
+  "hz": 2216,
+  "statut_A": "1 corpus",
+  "anche_double": false,
+  "familles_dispo": [
+   "CEP26",
+   "LIT",
+   "LPC26",
+   "M12"
+  ],
+  "couverture": {
+   "LPC26": 0.065,
+   "CEP26": 0.065,
+   "LIT": 0.032,
+   "M12": 0.032
+  },
+  "n_domaine": 31,
+  "concordances": {},
+  "n_familles": 0,
+  "route_B": false,
+  "n_familles_strict": 0,
+  "route_B_strict": false,
+  "p_B_strict": 1.0,
+  "p_B": 1.0,
+  "p_C4": 0.75,
+  "rang_C4": 26.1,
+  "q_B_49": 1.0,
+  "q_B_strict_49": 1.0
+ },
+ {
+  "instrument": "Hautbois",
+  "hz": 4183,
+  "statut_A": "1 corpus",
+  "anche_double": true,
+  "familles_dispo": [
+   "CEP26",
+   "LIT",
+   "LPC26",
+   "M12"
+  ],
+  "couverture": {
+   "LPC26": 0.062,
+   "CEP26": 0.0,
+   "LIT": 0.0,
+   "M12": 0.0
+  },
+  "n_domaine": 32,
+  "concordances": {},
+  "n_familles": 0,
+  "route_B": false,
+  "n_familles_strict": 0,
+  "route_B_strict": false,
+  "p_B_strict": 1.0,
+  "p_B": 1.0,
+  "p_C4": 0.7272727272727273,
+  "rang_C4": 28.6,
+  "q_B_49": 1.0,
+  "q_B_strict_49": 1.0
+ },
+ {
+  "instrument": "Basson",
+  "hz": 554,
+  "statut_A": "1 corpus",
+  "anche_double": true,
+  "familles_dispo": [
+   "CEP26",
+   "LIT",
+   "LPC26",
+   "M12"
+  ],
+  "couverture": {
+   "LPC26": 0.071,
+   "CEP26": 0.071,
+   "LIT": 0.054,
+   "M12": 0.232
+  },
+  "n_domaine": 56,
+  "concordances": {
+   "CEP26": 538,
+   "M12": 554
+  },
+  "n_familles": 2,
+  "route_B": true,
+  "n_familles_strict": 2,
+  "route_B_strict": true,
+  "p_B_strict": 0.04504145408163265,
+  "p_B": 0.05207628331945023,
+  "p_C4": 1.0,
+  "rang_C4": 0.0,
+  "q_B": 0.05207628331945023,
+  "q_B_49": 0.5103475765306122,
+  "q_B_strict_49": 0.7356770833333331
+ },
+ {
+  "instrument": "Basson",
+  "hz": 1108,
+  "statut_A": "route A",
+  "anche_double": true,
+  "familles_dispo": [
+   "CEP26",
+   "LIT",
+   "LPC26",
+   "M12"
+  ],
+  "couverture": {
+   "LPC26": 0.071,
+   "CEP26": 0.071,
+   "LIT": 0.054,
+   "M12": 0.232
+  },
+  "n_domaine": 56,
+  "concordances": {
+   "M12": 1112
+  },
+  "n_familles": 1,
+  "route_B": false,
+  "n_familles_strict": 1,
+  "route_B_strict": false,
+  "p_B_strict": 0.3641183035714285,
+  "p_B": 0.37338771605581006,
+  "p_C4": 0.7142857142857143,
+  "rang_C4": 29.4,
+  "q_B_49": 1.0,
+  "q_B_strict_49": 0.9912109374999998
+ },
+ {
+  "instrument": "Basson",
+  "hz": 1974,
+  "statut_A": "route A",
+  "anche_double": true,
+  "familles_dispo": [
+   "CEP26",
+   "LIT",
+   "LPC26",
+   "M12"
+  ],
+  "couverture": {
+   "LPC26": 0.071,
+   "CEP26": 0.071,
+   "LIT": 0.054,
+   "M12": 0.232
+  },
+  "n_domaine": 56,
+  "concordances": {},
+  "n_familles": 0,
+  "route_B": false,
+  "n_familles_strict": 0,
+  "route_B_strict": false,
+  "p_B_strict": 1.0,
+  "p_B": 1.0,
+  "p_C4": 0.9428571428571428,
+  "rang_C4": 5.9,
+  "q_B_49": 1.0,
+  "q_B_strict_49": 1.0
+ },
+ {
+  "instrument": "Clarinette en Sib",
+  "hz": 1567,
+  "statut_A": "1 corpus",
+  "anche_double": false,
+  "familles_dispo": [
+   "CEP26",
+   "LIT",
+   "LPC26",
+   "M12"
+  ],
+  "couverture": {
+   "LPC26": 0.1,
+   "CEP26": 0.1,
+   "LIT": 0.05,
+   "M12": 0.2
+  },
+  "n_domaine": 40,
+  "concordances": {
+   "CEP26": 1636,
+   "LIT": 1500,
+   "M12": 1498
+  },
+  "n_familles": 3,
+  "route_B": true,
+  "n_familles_strict": 3,
+  "route_B_strict": true,
+  "p_B_strict": 0.0020000000000000005,
+  "p_B": 0.004200000000000001,
+  "p_C4": 0.7142857142857143,
+  "rang_C4": 29.4,
+  "q_B": 0.010500000000000002,
+  "q_B_49": 0.10290000000000002,
+  "q_B_strict_49": 0.09800000000000002
+ },
+ {
+  "instrument": "Clarinette en Sib",
+  "hz": 3517,
+  "statut_A": "route A",
+  "anche_double": false,
+  "familles_dispo": [
+   "CEP26",
+   "LIT",
+   "LPC26",
+   "M12"
+  ],
+  "couverture": {
+   "LPC26": 0.1,
+   "CEP26": 0.1,
+   "LIT": 0.05,
+   "M12": 0.2
+  },
+  "n_domaine": 40,
+  "concordances": {},
+  "n_familles": 0,
+  "route_B": false,
+  "n_familles_strict": 0,
+  "route_B_strict": false,
+  "p_B_strict": 1.0,
+  "p_B": 1.0,
+  "p_C4": 0.2857142857142857,
+  "rang_C4": 73.5,
+  "q_B_49": 1.0,
+  "q_B_strict_49": 1.0
+ },
+ {
+  "instrument": "Cor en Fa",
+  "hz": 739,
+  "statut_A": "1 corpus",
+  "anche_double": false,
+  "familles_dispo": [],
+  "couverture": {},
+  "n_domaine": 59,
+  "concordances": {},
+  "n_familles": 0,
+  "route_B": false,
+  "n_familles_strict": 0,
+  "route_B_strict": false,
+  "p_B_strict": 1.0,
+  "p_B": 1.0,
+  "p_C4": 0.18518518518518517,
+  "rang_C4": 84.6,
+  "q_B_49": 1.0,
+  "q_B_strict_49": 1.0
+ },
+ {
+  "instrument": "Cor en Fa",
+  "hz": 2216,
+  "statut_A": "route A",
+  "anche_double": false,
+  "familles_dispo": [],
+  "couverture": {},
+  "n_domaine": 59,
+  "concordances": {},
+  "n_familles": 0,
+  "route_B": false,
+  "n_familles_strict": 0,
+  "route_B_strict": false,
+  "p_B_strict": 1.0,
+  "p_B": 1.0,
+  "p_C4": 0.7037037037037037,
+  "rang_C4": 30.8,
+  "q_B_49": 1.0,
+  "q_B_strict_49": 1.0
+ },
+ {
+  "instrument": "Cor en Fa",
+  "hz": 4183,
+  "statut_A": "1 corpus",
+  "anche_double": false,
+  "familles_dispo": [],
+  "couverture": {},
+  "n_domaine": 59,
+  "concordances": {},
+  "n_familles": 0,
+  "route_B": false,
+  "n_familles_strict": 0,
+  "route_B_strict": false,
+  "p_B_strict": 1.0,
+  "p_B": 1.0,
+  "p_C4": 1.0,
+  "rang_C4": 0.0,
+  "q_B_49": 1.0,
+  "q_B_strict_49": 1.0
+ },
+ {
+  "instrument": "Trompette en Ut",
+  "hz": 2792,
+  "statut_A": "route A",
+  "anche_double": false,
+  "familles_dispo": [
+   "CEP26",
+   "LIT",
+   "LPC26"
+  ],
+  "couverture": {
+   "LPC26": 0.083,
+   "CEP26": 0.083,
+   "LIT": 0.0
+  },
+  "n_domaine": 36,
+  "concordances": {},
+  "n_familles": 0,
+  "route_B": false,
+  "n_familles_strict": 0,
+  "route_B_strict": false,
+  "p_B_strict": 1.0,
+  "p_B": 1.0,
+  "p_C4": 0.7857142857142857,
+  "rang_C4": 23.1,
+  "q_B_49": 1.0,
+  "q_B_strict_49": 1.0
+ },
+ {
+  "instrument": "Trompette en Ut",
+  "hz": 4695,
+  "statut_A": "route A",
+  "anche_double": false,
+  "familles_dispo": [
+   "CEP26",
+   "LIT",
+   "LPC26"
+  ],
+  "couverture": {
+   "LPC26": 0.083,
+   "CEP26": 0.083,
+   "LIT": 0.0
+  },
+  "n_domaine": 36,
+  "concordances": {},
+  "n_familles": 0,
+  "route_B": false,
+  "n_familles_strict": 0,
+  "route_B_strict": false,
+  "p_B_strict": 1.0,
+  "p_B": 1.0,
+  "p_C4": 1.0,
+  "rang_C4": 0.0,
+  "q_B_49": 1.0,
+  "q_B_strict_49": 1.0
+ },
+ {
+  "instrument": "Trombone ténor",
+  "hz": 830,
+  "statut_A": "route A",
+  "anche_double": false,
+  "familles_dispo": [
+   "CEP26",
+   "LIT",
+   "LPC26",
+   "M12"
+  ],
+  "couverture": {
+   "LPC26": 0.071,
+   "CEP26": 0.107,
+   "LIT": 0.0,
+   "M12": 0.179
+  },
+  "n_domaine": 56,
+  "concordances": {},
+  "n_familles": 0,
+  "route_B": false,
+  "n_familles_strict": 0,
+  "route_B_strict": false,
+  "p_B_strict": 1.0,
+  "p_B": 1.0,
+  "p_C4": null,
+  "rang_C4": null,
+  "q_B_49": 1.0,
+  "q_B_strict_49": 1.0
+ },
+ {
+  "instrument": "Trombone ténor",
+  "hz": 1567,
+  "statut_A": "indéterminé",
+  "anche_double": false,
+  "familles_dispo": [
+   "CEP26",
+   "LIT",
+   "LPC26",
+   "M12"
+  ],
+  "couverture": {
+   "LPC26": 0.071,
+   "CEP26": 0.107,
+   "LIT": 0.0,
+   "M12": 0.179
+  },
+  "n_domaine": 56,
+  "concordances": {},
+  "n_familles": 0,
+  "route_B": false,
+  "n_familles_strict": 0,
+  "route_B_strict": false,
+  "p_B_strict": 1.0,
+  "p_B": 1.0,
+  "p_C4": null,
+  "rang_C4": null,
+  "q_B_49": 1.0,
+  "q_B_strict_49": 1.0
+ },
+ {
+  "instrument": "Trombone ténor",
+  "hz": 2091,
+  "statut_A": "indéterminé",
+  "anche_double": false,
+  "familles_dispo": [
+   "CEP26",
+   "LIT",
+   "LPC26",
+   "M12"
+  ],
+  "couverture": {
+   "LPC26": 0.071,
+   "CEP26": 0.107,
+   "LIT": 0.0,
+   "M12": 0.179
+  },
+  "n_domaine": 56,
+  "concordances": {
+   "LPC26": 2120
+  },
+  "n_familles": 1,
+  "route_B": false,
+  "n_familles_strict": 1,
+  "route_B_strict": false,
+  "p_B_strict": 0.29591836734693877,
+  "p_B": 0.31896865889212833,
+  "p_C4": null,
+  "rang_C4": null,
+  "q_B_49": 1.0,
+  "q_B_strict_49": 0.9912109374999998
+ },
+ {
+  "instrument": "Trombone ténor",
+  "hz": 3134,
+  "statut_A": "1 corpus",
+  "anche_double": false,
+  "familles_dispo": [
+   "CEP26",
+   "LIT",
+   "LPC26",
+   "M12"
+  ],
+  "couverture": {
+   "LPC26": 0.071,
+   "CEP26": 0.107,
+   "LIT": 0.0,
+   "M12": 0.179
+  },
+  "n_domaine": 56,
+  "concordances": {},
+  "n_familles": 0,
+  "route_B": false,
+  "n_familles_strict": 0,
+  "route_B_strict": false,
+  "p_B_strict": 1.0,
+  "p_B": 1.0,
+  "p_C4": 0.25,
+  "rang_C4": 77.8,
+  "q_B_49": 1.0,
+  "q_B_strict_49": 1.0
+ },
+ {
+  "instrument": "Tuba basse",
+  "hz": 466,
+  "statut_A": "indéterminé",
+  "anche_double": false,
+  "familles_dispo": [
+   "CEP26",
+   "LIT",
+   "LPC26"
+  ],
+  "couverture": {
+   "LPC26": 0.067,
+   "CEP26": 0.083,
+   "LIT": 0.0
+  },
+  "n_domaine": 60,
+  "concordances": {},
+  "n_familles": 0,
+  "route_B": false,
+  "n_familles_strict": 0,
+  "route_B_strict": false,
+  "p_B_strict": 1.0,
+  "p_B": 1.0,
+  "p_C4": null,
+  "rang_C4": null,
+  "q_B_49": 1.0,
+  "q_B_strict_49": 1.0
+ },
+ {
+  "instrument": "Tuba basse",
+  "hz": 659,
+  "statut_A": "route A",
+  "anche_double": false,
+  "familles_dispo": [
+   "CEP26",
+   "LIT",
+   "LPC26"
+  ],
+  "couverture": {
+   "LPC26": 0.067,
+   "CEP26": 0.083,
+   "LIT": 0.0
+  },
+  "n_domaine": 60,
+  "concordances": {
+   "CEP26": 657
+  },
+  "n_familles": 1,
+  "route_B": false,
+  "n_familles_strict": 1,
+  "route_B_strict": false,
+  "p_B_strict": 0.15,
+  "p_B": 0.14444444444444446,
+  "p_C4": 0.15625,
+  "rang_C4": 87.1,
+  "q_B_49": 0.8737997256515775,
+  "q_B_strict_49": 0.9162049861495843
+ },
+ {
+  "instrument": "Tuba basse",
+  "hz": 987,
+  "statut_A": "1 corpus",
+  "anche_double": false,
+  "familles_dispo": [
+   "CEP26",
+   "LIT",
+   "LPC26"
+  ],
+  "couverture": {
+   "LPC26": 0.067,
+   "CEP26": 0.083,
+   "LIT": 0.0
+  },
+  "n_domaine": 60,
+  "concordances": {},
+  "n_familles": 0,
+  "route_B": false,
+  "n_familles_strict": 0,
+  "route_B_strict": false,
+  "p_B_strict": 1.0,
+  "p_B": 1.0,
+  "p_C4": 0.15625,
+  "rang_C4": 87.1,
+  "q_B_49": 1.0,
+  "q_B_strict_49": 1.0
+ },
+ {
+  "instrument": "Tuba basse",
+  "hz": 1479,
+  "statut_A": "1 corpus",
+  "anche_double": false,
+  "familles_dispo": [
+   "CEP26",
+   "LIT",
+   "LPC26"
+  ],
+  "couverture": {
+   "LPC26": 0.067,
+   "CEP26": 0.083,
+   "LIT": 0.0
+  },
+  "n_domaine": 60,
+  "concordances": {},
+  "n_familles": 0,
+  "route_B": false,
+  "n_familles_strict": 0,
+  "route_B_strict": false,
+  "p_B_strict": 1.0,
+  "p_B": 1.0,
+  "p_C4": 0.3125,
+  "rang_C4": 71.0,
+  "q_B_49": 1.0,
+  "q_B_strict_49": 1.0
+ },
+ {
+  "instrument": "Violon",
+  "hz": 2348,
+  "statut_A": "route A",
+  "anche_double": false,
+  "familles_dispo": [
+   "CEP26",
+   "LIT",
+   "LPC26",
+   "M12"
+  ],
+  "couverture": {
+   "LPC26": 0.114,
+   "CEP26": 0.114,
+   "LIT": 0.0,
+   "M12": 0.2
+  },
+  "n_domaine": 35,
+  "concordances": {
+   "CEP26": 2326
+  },
+  "n_familles": 1,
+  "route_B": false,
+  "n_familles_strict": 1,
+  "route_B_strict": false,
+  "p_B_strict": 0.3600000000000001,
+  "p_B": 0.3724081632653061,
+  "p_C4": 0.32,
+  "rang_C4": 70.8,
+  "q_B_49": 1.0,
+  "q_B_strict_49": 0.9912109374999998
+ },
+ {
+  "instrument": "Violon",
+  "hz": 4432,
+  "statut_A": "indéterminé",
+  "anche_double": false,
+  "familles_dispo": [
+   "CEP26",
+   "LIT",
+   "LPC26",
+   "M12"
+  ],
+  "couverture": {
+   "LPC26": 0.114,
+   "CEP26": 0.114,
+   "LIT": 0.0,
+   "M12": 0.2
+  },
+  "n_domaine": 35,
+  "concordances": {},
+  "n_familles": 0,
+  "route_B": false,
+  "n_familles_strict": 0,
+  "route_B_strict": false,
+  "p_B_strict": 1.0,
+  "p_B": 1.0,
+  "p_C4": null,
+  "rang_C4": null,
+  "q_B_49": 1.0,
+  "q_B_strict_49": 1.0
+ },
+ {
+  "instrument": "Alto",
+  "hz": 1318,
+  "statut_A": "1 corpus",
+  "anche_double": false,
+  "familles_dispo": [
+   "CEP26",
+   "LIT",
+   "LPC26",
+   "M12"
+  ],
+  "couverture": {
+   "LPC26": 0.119,
+   "CEP26": 0.071,
+   "LIT": 0.0,
+   "M12": 0.19
+  },
+  "n_domaine": 42,
+  "concordances": {
+   "M12": 1317
+  },
+  "n_familles": 1,
+  "route_B": false,
+  "n_familles_strict": 1,
+  "route_B_strict": false,
+  "p_B_strict": 0.34467120181405897,
+  "p_B": 0.3377874959507612,
+  "p_C4": 0.2857142857142857,
+  "rang_C4": 75.0,
+  "q_B_49": 1.0,
+  "q_B_strict_49": 0.9912109374999998
+ },
+ {
+  "instrument": "Alto",
+  "hz": 2091,
+  "statut_A": "1 corpus",
+  "anche_double": false,
+  "familles_dispo": [
+   "CEP26",
+   "LIT",
+   "LPC26",
+   "M12"
+  ],
+  "couverture": {
+   "LPC26": 0.119,
+   "CEP26": 0.071,
+   "LIT": 0.0,
+   "M12": 0.19
+  },
+  "n_domaine": 42,
+  "concordances": {
+   "CEP26": 2089
+  },
+  "n_familles": 1,
+  "route_B": false,
+  "n_familles_strict": 1,
+  "route_B_strict": false,
+  "p_B_strict": 0.34467120181405897,
+  "p_B": 0.3377874959507612,
+  "p_C4": 0.2857142857142857,
+  "rang_C4": 75.0,
+  "q_B_49": 1.0,
+  "q_B_strict_49": 0.9912109374999998
+ },
+ {
+  "instrument": "Alto",
+  "hz": 3517,
+  "statut_A": "indéterminé",
+  "anche_double": false,
+  "familles_dispo": [
+   "CEP26",
+   "LIT",
+   "LPC26",
+   "M12"
+  ],
+  "couverture": {
+   "LPC26": 0.119,
+   "CEP26": 0.071,
+   "LIT": 0.0,
+   "M12": 0.19
+  },
+  "n_domaine": 42,
+  "concordances": {},
+  "n_familles": 0,
+  "route_B": false,
+  "n_familles_strict": 0,
+  "route_B_strict": false,
+  "p_B_strict": 1.0,
+  "p_B": 1.0,
+  "p_C4": null,
+  "rang_C4": null,
+  "q_B_49": 1.0,
+  "q_B_strict_49": 1.0
+ },
+ {
+  "instrument": "Alto",
+  "hz": 4974,
+  "statut_A": "1 corpus",
+  "anche_double": false,
+  "familles_dispo": [
+   "CEP26",
+   "LIT",
+   "LPC26",
+   "M12"
+  ],
+  "couverture": {
+   "LPC26": 0.119,
+   "CEP26": 0.071,
+   "LIT": 0.0,
+   "M12": 0.19
+  },
+  "n_domaine": 42,
+  "concordances": {},
+  "n_familles": 0,
+  "route_B": false,
+  "n_familles_strict": 0,
+  "route_B_strict": false,
+  "p_B_strict": 1.0,
+  "p_B": 1.0,
+  "p_C4": 0.7619047619047619,
+  "rang_C4": 25.0,
+  "q_B_49": 1.0,
+  "q_B_strict_49": 1.0
+ },
+ {
+  "instrument": "Violoncelle",
+  "hz": 1108,
+  "statut_A": "route A",
+  "anche_double": false,
+  "familles_dispo": [
+   "CEP26",
+   "LIT",
+   "LPC26",
+   "M12"
+  ],
+  "couverture": {
+   "LPC26": 0.074,
+   "CEP26": 0.111,
+   "LIT": 0.0,
+   "M12": 0.148
+  },
+  "n_domaine": 54,
+  "concordances": {
+   "CEP26": 1109,
+   "M12": 1112
+  },
+  "n_familles": 2,
+  "route_B": true,
+  "n_familles_strict": 2,
+  "route_B_strict": true,
+  "p_B_strict": 0.024691358024691357,
+  "p_B": 0.033226642280140224,
+  "p_C4": 0.34285714285714286,
+  "rang_C4": 67.6,
+  "q_B": 0.04153330285017528,
+  "q_B_49": 0.40702636793171776,
+  "q_B_strict_49": 0.6049382716049383
+ },
+ {
+  "instrument": "Violoncelle",
+  "hz": 2216,
+  "statut_A": "1 corpus",
+  "anche_double": false,
+  "familles_dispo": [
+   "CEP26",
+   "LIT",
+   "LPC26",
+   "M12"
+  ],
+  "couverture": {
+   "LPC26": 0.074,
+   "CEP26": 0.111,
+   "LIT": 0.0,
+   "M12": 0.148
+  },
+  "n_domaine": 54,
+  "concordances": {
+   "CEP26": 2143
+  },
+  "n_familles": 1,
+  "route_B": false,
+  "n_familles_strict": 1,
+  "route_B_strict": false,
+  "p_B_strict": 0.2901234567901234,
+  "p_B": 0.2988873647309861,
+  "p_C4": 0.14285714285714285,
+  "rang_C4": 88.2,
+  "q_B_49": 1.0,
+  "q_B_strict_49": 0.9912109374999998
+ },
+ {
+  "instrument": "Violoncelle",
+  "hz": 3948,
+  "statut_A": "route A",
+  "anche_double": false,
+  "familles_dispo": [
+   "CEP26",
+   "LIT",
+   "LPC26",
+   "M12"
+  ],
+  "couverture": {
+   "LPC26": 0.074,
+   "CEP26": 0.111,
+   "LIT": 0.0,
+   "M12": 0.148
+  },
+  "n_domaine": 54,
+  "concordances": {},
+  "n_familles": 0,
+  "route_B": false,
+  "n_familles_strict": 0,
+  "route_B_strict": false,
+  "p_B_strict": 1.0,
+  "p_B": 1.0,
+  "p_C4": 0.11428571428571428,
+  "rang_C4": 91.2,
+  "q_B_49": 1.0,
+  "q_B_strict_49": 1.0
+ },
+ {
+  "instrument": "Violoncelle",
+  "hz": 554,
+  "statut_A": "1 corpus",
+  "anche_double": false,
+  "familles_dispo": [
+   "CEP26",
+   "LIT",
+   "LPC26",
+   "M12"
+  ],
+  "couverture": {
+   "LPC26": 0.074,
+   "CEP26": 0.111,
+   "LIT": 0.0,
+   "M12": 0.148
+  },
+  "n_domaine": 54,
+  "concordances": {},
+  "n_familles": 0,
+  "route_B": false,
+  "n_familles_strict": 0,
+  "route_B_strict": false,
+  "p_B_strict": 1.0,
+  "p_B": 1.0,
+  "p_C4": 0.11428571428571428,
+  "rang_C4": 91.2,
+  "q_B_49": 1.0,
+  "q_B_strict_49": 1.0
+ },
+ {
+  "instrument": "Contrebasse",
+  "hz": 466,
+  "statut_A": "indéterminé",
+  "anche_double": false,
+  "familles_dispo": [
+   "CEP26",
+   "LPC26",
+   "M12"
+  ],
+  "couverture": {
+   "LPC26": 0.066,
+   "CEP26": 0.066,
+   "M12": 0.131
+  },
+  "n_domaine": 61,
+  "concordances": {
+   "M12": 493
+  },
+  "n_familles": 1,
+  "route_B": false,
+  "n_familles_strict": 1,
+  "route_B_strict": false,
+  "p_B_strict": 0.2166084385917764,
+  "p_B": 0.24135940893731195,
+  "p_C4": null,
+  "rang_C4": null,
+  "q_B_49": 0.9855509198273572,
+  "q_B_strict_49": 0.9162049861495843
+ },
+ {
+  "instrument": "Contrebasse",
+  "hz": 1396,
+  "statut_A": "indéterminé",
+  "anche_double": false,
+  "familles_dispo": [
+   "CEP26",
+   "LPC26",
+   "M12"
+  ],
+  "couverture": {
+   "LPC26": 0.066,
+   "CEP26": 0.066,
+   "M12": 0.131
+  },
+  "n_domaine": 61,
+  "concordances": {
+   "LPC26": 1364,
+   "CEP26": 1389
+  },
+  "n_familles": 2,
+  "route_B": true,
+  "n_familles_strict": 1,
+  "route_B_strict": false,
+  "p_B_strict": 0.2166084385917764,
+  "p_B": 0.020371749177243915,
+  "p_C4": null,
+  "rang_C4": null,
+  "q_B": 0.033952915295406526,
+  "q_B_49": 0.33273856989498396,
+  "q_B_strict_49": 0.9162049861495843
+ },
+ {
+  "instrument": "Contrebasse",
+  "hz": 2635,
+  "statut_A": "route A",
+  "anche_double": false,
+  "familles_dispo": [
+   "CEP26",
+   "LPC26",
+   "M12"
+  ],
+  "couverture": {
+   "LPC26": 0.066,
+   "CEP26": 0.066,
+   "M12": 0.131
+  },
+  "n_domaine": 61,
+  "concordances": {
+   "CEP26": 2562
+  },
+  "n_familles": 1,
+  "route_B": false,
+  "n_familles_strict": 1,
+  "route_B_strict": false,
+  "p_B_strict": 0.2166084385917764,
+  "p_B": 0.24135940893731195,
+  "p_C4": 0.11320754716981132,
+  "rang_C4": 90.4,
+  "q_B_49": 0.9855509198273572,
+  "q_B_strict_49": 0.9162049861495843
+ },
+ {
+  "instrument": "Contrebasse",
+  "hz": 3948,
+  "statut_A": "1 corpus",
+  "anche_double": false,
+  "familles_dispo": [
+   "CEP26",
+   "LPC26",
+   "M12"
+  ],
+  "couverture": {
+   "LPC26": 0.066,
+   "CEP26": 0.066,
+   "M12": 0.131
+  },
+  "n_domaine": 61,
+  "concordances": {},
+  "n_familles": 0,
+  "route_B": false,
+  "n_familles_strict": 0,
+  "route_B_strict": false,
+  "p_B_strict": 1.0,
+  "p_B": 1.0,
+  "p_C4": 0.18867924528301888,
+  "rang_C4": 82.7,
+  "q_B_49": 1.0,
+  "q_B_strict_49": 1.0
+ },
+ {
+  "instrument": "Flûte contrebasse",
+  "hz": 1759,
+  "statut_A": "1 corpus",
+  "anche_double": false,
+  "familles_dispo": [
+   "CEP26",
+   "LPC26",
+   "M12"
+  ],
+  "couverture": {
+   "LPC26": 0.079,
+   "CEP26": 0.053,
+   "M12": 0.026
+  },
+  "n_domaine": 38,
+  "concordances": {},
+  "n_familles": 0,
+  "route_B": false,
+  "n_familles_strict": 0,
+  "route_B_strict": false,
+  "p_B_strict": 1.0,
+  "p_B": 1.0,
+  "p_C4": 0.19047619047619047,
+  "rang_C4": 85.0,
+  "q_B_49": 1.0,
+  "q_B_strict_49": 1.0
+ },
+ {
+  "instrument": "Cor anglais",
+  "hz": 2216,
+  "statut_A": "indéterminé",
+  "anche_double": true,
+  "familles_dispo": [
+   "CEP26",
+   "LPC26",
+   "M12"
+  ],
+  "couverture": {
+   "LPC26": 0.079,
+   "CEP26": 0.0,
+   "M12": 0.158
+  },
+  "n_domaine": 38,
+  "concordances": {
+   "LPC26": 2312
+  },
+  "n_familles": 1,
+  "route_B": false,
+  "n_familles_strict": 1,
+  "route_B_strict": false,
+  "p_B_strict": 0.22437673130193903,
+  "p_B": 0.22437673130193903,
+  "p_C4": null,
+  "rang_C4": null,
+  "q_B_49": 0.9855509198273572,
+  "q_B_strict_49": 0.9162049861495843
+ },
+ {
+  "instrument": "Cor anglais",
+  "hz": 4183,
+  "statut_A": "1 corpus",
+  "anche_double": true,
+  "familles_dispo": [
+   "CEP26",
+   "LPC26",
+   "M12"
+  ],
+  "couverture": {
+   "LPC26": 0.079,
+   "CEP26": 0.0,
+   "M12": 0.158
+  },
+  "n_domaine": 38,
+  "concordances": {},
+  "n_familles": 0,
+  "route_B": false,
+  "n_familles_strict": 0,
+  "route_B_strict": false,
+  "p_B_strict": 1.0,
+  "p_B": 1.0,
+  "p_C4": 0.7586206896551724,
+  "rang_C4": 25.0,
+  "q_B_49": 1.0,
+  "q_B_strict_49": 1.0
+ },
+ {
+  "instrument": "Contrebasson",
+  "hz": 329,
+  "statut_A": "indéterminé",
+  "anche_double": true,
+  "familles_dispo": [
+   "CEP26",
+   "LPC26"
+  ],
+  "couverture": {
+   "LPC26": 0.071,
+   "CEP26": 0.086
+  },
+  "n_domaine": 70,
+  "concordances": {},
+  "n_familles": 0,
+  "route_B": false,
+  "n_familles_strict": 0,
+  "route_B_strict": false,
+  "p_B_strict": 1.0,
+  "p_B": 1.0,
+  "p_C4": null,
+  "rang_C4": null,
+  "q_B_49": 1.0,
+  "q_B_strict_49": 1.0
+ },
+ {
+  "instrument": "Contrebasson",
+  "hz": 698,
+  "statut_A": "indéterminé",
+  "anche_double": true,
+  "familles_dispo": [
+   "CEP26",
+   "LPC26"
+  ],
+  "couverture": {
+   "LPC26": 0.071,
+   "CEP26": 0.086
+  },
+  "n_domaine": 70,
+  "concordances": {},
+  "n_familles": 0,
+  "route_B": false,
+  "n_familles_strict": 0,
+  "route_B_strict": false,
+  "p_B_strict": 1.0,
+  "p_B": 1.0,
+  "p_C4": null,
+  "rang_C4": null,
+  "q_B_49": 1.0,
+  "q_B_strict_49": 1.0
+ },
+ {
+  "instrument": "Contrebasson",
+  "hz": 1174,
+  "statut_A": "indéterminé",
+  "anche_double": true,
+  "familles_dispo": [
+   "CEP26",
+   "LPC26"
+  ],
+  "couverture": {
+   "LPC26": 0.071,
+   "CEP26": 0.086
+  },
+  "n_domaine": 70,
+  "concordances": {},
+  "n_familles": 0,
+  "route_B": false,
+  "n_familles_strict": 0,
+  "route_B_strict": false,
+  "p_B_strict": 1.0,
+  "p_B": 1.0,
+  "p_C4": null,
+  "rang_C4": null,
+  "q_B_49": 1.0,
+  "q_B_strict_49": 1.0
+ },
+ {
+  "instrument": "Clarinette basse en Sib",
+  "hz": 1244,
+  "statut_A": "route A",
+  "anche_double": false,
+  "familles_dispo": [
+   "CEP26",
+   "LPC26"
+  ],
+  "couverture": {
+   "LPC26": 0.071,
+   "CEP26": 0.089
+  },
+  "n_domaine": 56,
+  "concordances": {
+   "CEP26": 1260
+  },
+  "n_familles": 1,
+  "route_B": false,
+  "n_familles_strict": 1,
+  "route_B_strict": false,
+  "p_B_strict": 0.16071428571428573,
+  "p_B": 0.15433673469387754,
+  "p_C4": 0.2608695652173913,
+  "rang_C4": 75.6,
+  "q_B_49": 0.8737997256515775,
+  "q_B_strict_49": 0.9162049861495843
+ },
+ {
+  "instrument": "Clarinette basse en Sib",
+  "hz": 2487,
+  "statut_A": "1 corpus",
+  "anche_double": false,
+  "familles_dispo": [
+   "CEP26",
+   "LPC26"
+  ],
+  "couverture": {
+   "LPC26": 0.071,
+   "CEP26": 0.089
+  },
+  "n_domaine": 56,
+  "concordances": {},
+  "n_familles": 0,
+  "route_B": false,
+  "n_familles_strict": 0,
+  "route_B_strict": false,
+  "p_B_strict": 1.0,
+  "p_B": 1.0,
+  "p_C4": 0.1956521739130435,
+  "rang_C4": 82.2,
+  "q_B_49": 1.0,
+  "q_B_strict_49": 1.0
+ },
+ {
+  "instrument": "Clarinette contrebasse en Sib",
+  "hz": 1759,
+  "statut_A": "route A",
+  "anche_double": false,
+  "familles_dispo": [
+   "CEP26",
+   "LPC26"
+  ],
+  "couverture": {
+   "LPC26": 0.056,
+   "CEP26": 0.111
+  },
+  "n_domaine": 54,
+  "concordances": {
+   "CEP26": 1658
+  },
+  "n_familles": 1,
+  "route_B": false,
+  "n_familles_strict": 1,
+  "route_B_strict": false,
+  "p_B_strict": 0.16666666666666666,
+  "p_B": 0.16049382716049382,
+  "p_C4": 0.20930232558139536,
+  "rang_C4": 81.0,
+  "q_B_49": 0.8737997256515775,
+  "q_B_strict_49": 0.9162049861495843
+ },
+ {
+  "instrument": "Trombone basse",
+  "hz": 879,
+  "statut_A": "route A",
+  "anche_double": false,
+  "familles_dispo": [
+   "CEP26",
+   "LPC26"
+  ],
+  "couverture": {
+   "LPC26": 0.06,
+   "CEP26": 0.075
+  },
+  "n_domaine": 67,
+  "concordances": {
+   "CEP26": 926
+  },
+  "n_familles": 1,
+  "route_B": false,
+  "n_familles_strict": 1,
+  "route_B_strict": false,
+  "p_B_strict": 0.13432835820895522,
+  "p_B": 0.1298730229449766,
+  "p_C4": 0.34210526315789475,
+  "rang_C4": 67.6,
+  "q_B_49": 0.8737997256515775,
+  "q_B_strict_49": 0.9162049861495843
+ },
+ {
+  "instrument": "Trombone basse",
+  "hz": 1759,
+  "statut_A": "route A",
+  "anche_double": false,
+  "familles_dispo": [
+   "CEP26",
+   "LPC26"
+  ],
+  "couverture": {
+   "LPC26": 0.06,
+   "CEP26": 0.075
+  },
+  "n_domaine": 67,
+  "concordances": {},
+  "n_familles": 0,
+  "route_B": false,
+  "n_familles_strict": 0,
+  "route_B_strict": false,
+  "p_B_strict": 1.0,
+  "p_B": 1.0,
+  "p_C4": null,
+  "rang_C4": null,
+  "q_B_49": 1.0,
+  "q_B_strict_49": 1.0
+ },
+ {
+  "instrument": "Tuba contrebasse",
+  "hz": 370,
+  "statut_A": "indéterminé",
+  "anche_double": false,
+  "familles_dispo": [
+   "CEP26",
+   "LPC26"
+  ],
+  "couverture": {
+   "LPC26": 0.053,
+   "CEP26": 0.079
+  },
+  "n_domaine": 76,
+  "concordances": {
+   "LPC26": 384,
+   "CEP26": 366
+  },
+  "n_familles": 2,
+  "route_B": true,
+  "n_familles_strict": 1,
+  "route_B_strict": false,
+  "p_B_strict": 0.11842105263157894,
+  "p_B": 0.0041551246537396115,
+  "p_C4": null,
+  "rang_C4": null,
+  "q_B": 0.010500000000000002,
+  "q_B_49": 0.10290000000000002,
+  "q_B_strict_49": 0.9162049861495843
+ },
+ {
+  "instrument": "Tuba contrebasse",
+  "hz": 879,
+  "statut_A": "indéterminé",
+  "anche_double": false,
+  "familles_dispo": [
+   "CEP26",
+   "LPC26"
+  ],
+  "couverture": {
+   "LPC26": 0.053,
+   "CEP26": 0.079
+  },
+  "n_domaine": 76,
+  "concordances": {},
+  "n_familles": 0,
+  "route_B": false,
+  "n_familles_strict": 0,
+  "route_B_strict": false,
+  "p_B_strict": 1.0,
+  "p_B": 1.0,
+  "p_C4": null,
+  "rang_C4": null,
+  "q_B_49": 1.0,
+  "q_B_strict_49": 1.0
+ },
+ {
+  "instrument": "Tuba contrebasse",
+  "hz": 1396,
+  "statut_A": "indéterminé",
+  "anche_double": false,
+  "familles_dispo": [
+   "CEP26",
+   "LPC26"
+  ],
+  "couverture": {
+   "LPC26": 0.053,
+   "CEP26": 0.079
+  },
+  "n_domaine": 76,
+  "concordances": {},
+  "n_familles": 0,
+  "route_B": false,
+  "n_familles_strict": 0,
+  "route_B_strict": false,
+  "p_B_strict": 1.0,
+  "p_B": 1.0,
+  "p_C4": null,
+  "rang_C4": null,
+  "q_B_49": 1.0,
+  "q_B_strict_49": 1.0
+ }
+]

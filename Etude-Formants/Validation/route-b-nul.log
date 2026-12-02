@@ -1,0 +1,23 @@
+49 formants SOL retenus ; 5 satisfont la règle route B (≥ 2 familles).
+
+Couverture moyenne par famille (probabilité de concordance au hasard) :
+  LPC26  0.08  (min 0.05, max 0.12, n = 46 formants)
+  CEP26  0.08  (min 0.00, max 0.11, n = 46 formants)
+  M12    0.15  (min 0.00, max 0.23, n = 29 formants)
+  LIT    0.01  (min 0.00, max 0.05, n = 28 formants)
+
+Formants à ≥ 2 familles concordantes :
+  instrument                Hz  statut A     familles                         p_B     q_B    C4
+  Tuba contrebasse         370  indéterminé  LPC26:384 CEP26:366              0.004  0.011  —  ✓
+  Clarinette en Sib       1567  1 corpus     CEP26:1636 LIT:1500 M12:1498     0.004  0.011  29% p=0.71  ✓
+  Contrebasse             1396  indéterminé  LPC26:1364 CEP26:1389            0.020  0.034  —  ✓
+  Violoncelle             1108  route A      CEP26:1109 M12:1112              0.033  0.042  68% p=0.34  ✓
+  Basson                   554  1 corpus     CEP26:538 M12:554                0.052  0.052  0% p=1.00  [anche double]
+
+Lecture stricte (LPC + cepstre mai26 = une famille) : 3 formant(s) à ≥ 2 familles
+  Clarinette en Sib       1567  p_B_strict = 0.002 (× 49 formants testables → 0.098)
+  Violoncelle             1108  p_B_strict = 0.025 (× 49 formants testables → 1.000)
+  Basson                   554  p_B_strict = 0.045 (× 49 formants testables → 1.000)
+
+→ 4 à q ≤ 0,05 ; 5 à q ≤ 0,10
+→ /sessions/rcw-01dxjquywuf2gtma7lrsbaoh/mnt/Instrumental_formants/Orchestration/Etude-Formants/Validation/route-b-nul.json
