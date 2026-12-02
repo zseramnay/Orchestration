@@ -1,13 +1,13 @@
 ---
 id: protocole
 titre: Protocole figé — mesure, réplication et statut des formants
-version: 1.2
+version: 1.3
 date: 2026-12-02
 commit_de_base: 9a6723e
 remplace: les critères dispersés dans 00-METHODE.md, _REPLICATION.md et _CORPUS-CROISES.md
 ---
 
-# Protocole figé — version 1.2 (2 décembre 2026)
+# Protocole figé — version 1.3 (2 décembre 2026)
 
 Ce fichier fixe **toutes** les règles qui produisent un chiffre ou un statut publié. Il fait
 foi en cas de désaccord avec un autre document. `00-METHODE.md` garde la justification des
@@ -21,7 +21,7 @@ données neuves (§ 7).
 
 Le § 1 à § 4 décrivent la chaîne de mesure et de confrontation, constatée dans le code.
 Le § 5 (statuts) est **implémenté depuis la v1.1** (`statut_protocole.py`), la marge de
-détection (§ 6.3) depuis la v1.2. Restent à faire : la confirmation sur un corpus neuf (§ 7)
+détection (§ 6.3) depuis la v1.2, les sourdines et pupitres (§ 9) depuis la v1.3. Restent à faire : la confirmation sur un corpus neuf (§ 7)
 et la séparation des trois niveaux de texte dans les fiches (§ 8).
 
 ---
@@ -188,6 +188,87 @@ et chiffres, générés), **Interprétation acoustique** (« compatible avec »,
 validée). Les pourcentages de la méthode 12 s'écrivent **« indice acoustique de fusion »**.
 Toute fréquence publiée s'accompagne de sa note tempérée, car la résolution est d'un demi-ton.
 
+## 9. Sourdines et pupitres — famille séparée (v1.3)
+
+**Données.** 29 configurations mesurées depuis l'audio par
+`Scripts/v7-formants-2026/mesurer_variantes.py`, avec la chaîne des § 2–3 sans aucun
+changement (correction d'accord de VO comprise) :
+
+- sourdines de SOL (FullSOL2020) ;
+- pupitres de cordes de Yan_Adds-Divers (VSL) ;
+- sourdines de ZSamples, Xsamples et VO.
+
+Les spectres et les mesures sont dans `Mesures/Variantes/<corpus>/`. Le nom de la
+configuration (« Trompette+cup ») est la clé d'appariement entre corpus.
+
+Correspondance des sourdines :
+
+- **sèche** = straight ;
+- **piombo** = practice mute = hotel mute ;
+- **sourdine** de cordes = con sordino (caoutchouc au violoncelle de ZSamples).
+
+Pour le cor et le tuba de SOL, la sourdine non nommée est une sourdine sèche. Les sourdines
+écartées le 24/10 restent hors étude.
+
+**Famille de tests séparée.** Les zones route A des variantes ne sont **pas** ajoutées à
+celles des 22 instruments. Elles sont testées entre elles par
+`Validation/variantes_validation.py`, qui reprend `centres_etablis` et `statut` sans les
+modifier :
+
+- N2 ±6 et N2 ±12 ;
+- graine 20261202 ;
+- 5 000 tirages ;
+- p local, puis BH sur la famille.
+
+Les statuts des fiches d'instrument restent inchangés.
+
+**Statuts.** On applique ceux du § 5 :
+
+- **répliqué** : ≥ 3 corpus ;
+- **probable** : q ≤ 0,10 sous N2 ±6 ou ±12 ;
+- **observé** ;
+- **probable hors SOL** et **observé hors SOL** pour les zones et les variantes absentes
+  de SOL.
+
+S'y ajoute **non retrouvé**, réservé aux variantes. Un formant observé dans SOL est non
+retrouvé si les trois conditions suivantes sont réunies :
+
+1. il existe au moins un autre corpus pour cette variante ;
+2. aucun de ces corpus ne présente de valeur retenue à ≤ 1,05 demi-ton ;
+3. **chacun** détecte (`retenu-cr` à ≤ 1,05 demi-ton) un renforcement injecté au même
+   endroit, selon § 6.3 :
+   - gaussienne log-fréquence de 1/3 d'octave ;
+   - amplitude égale au résidu mesuré dans SOL, au minimum 2 dB ;
+   - fréquence ramenée au référentiel des hauteurs nommées pour VO.
+
+Un formant hors du domaine exploré de l'autre corpus, ou dont l'injection n'est pas détectée,
+reste **observé**.
+
+**Comparaison à l'instrument nu.** Elle est descriptive et sans statut. Pour chaque variante
+de SOL, les formants de la fiche de l'instrument sont classés en conservés (à ≤ 1,05 demi-ton),
+disparus ou apparus.
+
+**Publication.**
+
+- `Scripts/v7-formants-2026/variantes_fiches.py` génère `Instruments/Variantes/<instrument>.md`
+  et `Resultats-v7/formants-variantes.csv` ;
+- `Scripts/v7-site/fig_variantes.py` produit une figure par variante ;
+- `construire_site.py` publie les pages `variantes/` et la synthèse ;
+- le texte d'interprétation est dans `_SOURDINES-PUPITRES.md`.
+
+**Résultat à l'application** (02/12/2026) :
+
+- 0 répliqué ;
+- **3 probables**, tous au trombone ténor : 1 244 Hz avec cup et avec sourdine sèche,
+  2 091 Hz avec wah ouvert ;
+- **3 probables hors SOL** sous N2 ±12 seulement (q = 0,095) : trompette 2 792 Hz avec cup et
+  avec harmon, trombone 2 635 Hz avec cup ;
+- 44 observés ;
+- **8 non retrouvés**.
+
+Globalement, la famille ne dépasse pas le hasard : 7 zones contre 5,1 attendues
+(p = 0,22 sous N2 ±6 ; p = 0,13 sous ±12).
+
 ---
 
 ## Annexe A — état à l'application du § 5
@@ -202,7 +283,7 @@ générée (v1.1).
 | Observé | tous les autres formants retenus |
 | Instruments sans formant dans SOL (v1.2) | petite flûte : **indéterminé** (SOL explore 4 demi-tons, ZSamples et VO aucun) · flûte basse et clarinette en Mi♭ : **observé hors SOL** · aucun « non détecté » |
 
-## Annexe B — empreintes (SHA-256, 16 premiers caractères), v1.2
+## Annexe B — empreintes (SHA-256, 16 premiers caractères), v1.3
 
 | Fichier | Empreinte | |
 |---|---|---|
@@ -211,20 +292,27 @@ générée (v1.1).
 | `Scripts/v7-formants-2026/statut_formants.py` | `40a40077851e24a3` | |
 | `Scripts/v7-formants-2026/statut_protocole.py` | `4c38367592cd58a3` | nouveau |
 | `Scripts/v7-formants-2026/exporter_csv.py` | `1eeba39030526ab5` | |
-| `Scripts/v7-site/construire_site.py` | `8ad3e267bcdb8894` | |
+| `Scripts/v7-site/construire_site.py` | `967156e0f490e224` | pages `variantes/` (v1.3) |
 | `Scripts/v7-site/figures.py` | `9c1d77f7d07f548b` | |
 | `Scripts/v7-site/fig_simplifiee.py` | `fac77aa7b65d4fa6` | |
 | `Etude-Formants/Validation/permutation_5corpus.py` | `113e4e23f094d247` | |
 | `Etude-Formants/Validation/route_b_nul.py` | `659cdc3e7c6bb924` | |
 | `Etude-Formants/Validation/marge_detection.py` | `521e16ec58ddc051` | nouveau (v1.2) |
-| `Etude-Formants/Reproduction/reproduire.py` | `45f18f13f8e54117` | |
+| `Etude-Formants/Reproduction/reproduire.py` | `dd14d7c282bb6209` | niveau 2b (v1.3) |
+| `Scripts/v7-formants-2026/mesurer_variantes.py` | `be82f06685218f16` | nouveau (v1.3) |
+| `Etude-Formants/Validation/variantes_validation.py` | `12415fa2eb4a038e` | nouveau (v1.3) |
+| `Scripts/v7-formants-2026/variantes_fiches.py` | `0003b2f67914f260` | nouveau (v1.3) |
+| `Scripts/v7-site/fig_variantes.py` | `e839fc6fc44145f3` | nouveau (v1.3) |
 
 **Ordre de la chaîne** : (`corpus.py` → mesures) → `Validation/permutation_5corpus.py`
 (`--decalage-max 6`, puis `12 --sortie permutation-5corpus-d12.json`) →
 `Validation/route_b_nul.py` → `Validation/marge_detection.py` (spectres SOL + corpus externes
 des instruments sans formant dans SOL) → `statut_formants.py --tout --ecrire` → `exporter_csv.py` →
-`figures.py` → `fig_simplifiee.py` → `construire_site.py`. Contrôle :
-`Reproduction/reproduire.py` (rapport du 02/12/2026 à 11:10 : **REPRODUIT**).
+`figures.py` → `fig_simplifiee.py` → `construire_site.py`. Variantes (§ 9) : `mesurer_variantes.py`
+→ `Validation/variantes_validation.py` → `variantes_fiches.py` → `fig_variantes.py` (après
+`figures.py`, qui réécrit `figures.json`) → `construire_site.py`. Contrôle :
+`Reproduction/reproduire.py` (rapport `reproduction-2026-12-02-1942.md` : **REPRODUIT**, niveau
+2b compris).
 
 ## Journal
 
@@ -256,4 +344,20 @@ des instruments sans formant dans SOL) → `statut_formants.py --tout --ecrire` 
   au vocabulaire du protocole. Les autres journaux `_*.md` portent l'avertissement généré par
   `Scripts/v7-formants-2026/avertir_journaux.py`. `propager_fiches.py` lit désormais le statut
   dans `Resultats-v7/`. Version antérieure des textes : commit `14d82d7`.
-
+- **1.3 — 2026-12-02.** § 9 ajouté et appliqué : les **sourdines et les pupitres**.
+  - **Mesure.** 29 configurations ont été mesurées depuis l'audio dans SOL, ZSamples, Xsamples
+    et VO, avec la chaîne inchangée. Les sourdines de Xsamples et de VO n'avaient jamais été
+    lues.
+  - **Tests.** Les variantes forment une famille de tests séparée : N2 ±6/±12, puis BH.
+  - **Nouveau statut, « non retrouvé ».** Il s'applique à un formant absent de l'autre
+    exemplaire alors que celui-ci l'aurait détecté, ce que vérifie une injection à la force
+    mesurée dans SOL.
+  - **Résultat.** 3 probables (trombone ténor), 3 probables hors SOL, 44 observés, 8 non
+    retrouvés. Globalement, la famille ne dépasse pas le hasard.
+  - **Ce qui ne change pas.** Les statuts des 22 instruments sont intacts.
+  - **Publication.** Fiches générées dans `Instruments/Variantes/`, chapitre
+    `_SOURDINES-PUPITRES.md`, CSV `formants-variantes.csv`, une figure par variante, section
+    « Sourdines et pupitres » du site. `reproduire.py` contrôle la chaîne : niveau 2b,
+    REPRODUIT.
+  - **Archive.** Les anciennes mesures restent en place comme archive, hors de la chaîne :
+    `Mesures/SOL/variantes-*.json` du 23/10 et `Mesures/ZSamples/*+*.json` du 24/10.

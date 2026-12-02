@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sourdines et pupitres</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="bandeau"><h1>Sourdines et pupitres</h1></div>
+<p class="fil"><a href="../index.html">Sommaire</a> › Synthèses</p>
+<h1>Sourdines et pupitres</h1>
+<blockquote>
+<p>Chapitre rédigé le 02/12/2026 sous le protocole v1.3, § 9. Chiffres :
+<code>Validation/variantes.json</code> (5 000 tirages par test) ; fiches générées dans
+<code>Variantes/</code> ; tableau complet dans <code>Resultats-v7/formants-variantes.csv</code>. Ce chapitre
+remplace la conclusion provisoire de <code>_REPLICATION.md</code> § Sourdines (24/10).</p>
+</blockquote>
+<h2>Ce qui a été mesuré</h2>
+<p><strong>29 configurations.</strong> Elles ont toutes été remesurées depuis l'audio avec la méthode gelée
+(<code>mesurer_variantes.py</code>). Seule une partie existe dans plus d'un corpus.</p>
+<table>
+<thead>
+<tr>
+<th>Groupe</th>
+<th>Configurations</th>
+<th>Corpus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sourdines de trompette</td>
+<td>cup, harmon, sèche, wah ouvert, wah fermé</td>
+<td>SOL, ZSamples ; Xsamples pour cup, harmon et sèche</td>
+</tr>
+<tr>
+<td>Sourdines de trombone ténor</td>
+<td>cup, harmon, sèche, wah ouvert, wah fermé</td>
+<td>SOL, ZSamples ; Xsamples pour cup</td>
+</tr>
+<tr>
+<td>Cor, tuba basse</td>
+<td>sourdine sèche</td>
+<td>SOL, ZSamples ; Xsamples pour le cor</td>
+</tr>
+<tr>
+<td>Hautbois, basson</td>
+<td>sourdine</td>
+<td>SOL seul</td>
+</tr>
+<tr>
+<td>Violon, alto, violoncelle</td>
+<td>sourdine, piombo</td>
+<td>SOL, ZSamples, VO</td>
+</tr>
+<tr>
+<td>Contrebasse</td>
+<td>sourdine (piombo : ZSamples seul)</td>
+<td>SOL, ZSamples, VO</td>
+</tr>
+<tr>
+<td>Pupitres de cordes</td>
+<td>violons, altos, violoncelles, contrebasses ; avec sourdine pour les trois premiers</td>
+<td>SOL (Yan_Adds, VSL) seul</td>
+</tr>
+</tbody>
+</table>
+<p>Correspondance des noms entre banques :</p>
+<ul>
+<li><strong>sèche</strong> = <em>straight</em>. Pour le cor et le tuba de SOL, la sourdine n'est pas nommée : c'est
+  une sourdine sèche (confirmé le 02/12).</li>
+<li><strong>piombo</strong> = <em>practice mute</em> (ZSamples) = <em>hotel mute</em> (VO).</li>
+<li>Pour le violoncelle de ZSamples, on a pris la sourdine en caoutchouc.</li>
+</ul>
+<p>L'arbitrage du 24/10 reste en vigueur : bucket, whisper, cup fermé et cor bouché restent hors
+de l'étude.</p>
+<h2>Le statut des formants</h2>
+<p>Les variantes forment <strong>une famille de tests séparée</strong>. Les règles sont celles des
+instruments :</p>
+<ul>
+<li><strong>répliqué</strong> : la zone réunit au moins 3 corpus ;</li>
+<li><strong>probable</strong> : q ≤ 0,10 sous N2 ;</li>
+<li><strong>observé</strong> : retenu, sans plus.</li>
+</ul>
+<p>Le protocole ajoute un statut propre aux variantes : <strong>non retrouvé</strong>. Un formant de SOL est
+non retrouvé quand aucun autre corpus enregistrant la même sourdine ne présente de valeur à un
+demi-ton près, alors que <strong>chacun d'eux l'aurait vu</strong>. On le vérifie en injectant dans ses
+spectres, au même endroit, un renforcement de la force mesurée dans SOL.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Formants de SOL</th>
+<th>Zones hors SOL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>répliqué</td>
+<td>0</td>
+<td>—</td>
+</tr>
+<tr>
+<td>probable</td>
+<td><strong>3</strong></td>
+<td><strong>3</strong></td>
+</tr>
+<tr>
+<td>observé</td>
+<td>44</td>
+<td>—</td>
+</tr>
+<tr>
+<td>non retrouvé</td>
+<td><strong>8</strong></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Les six résultats qui dépassent le hasard sont tous des cuivres :</strong></p>
+<table>
+<thead>
+<tr>
+<th>Variante</th>
+<th>Zone</th>
+<th>Corpus</th>
+<th>q (N2 ±6 · ±12)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Trombone ténor + cup</td>
+<td><strong>1 244 Hz</strong></td>
+<td>SOL + Xsamples</td>
+<td>&lt; 0,001 · 0,095</td>
+</tr>
+<tr>
+<td>Trombone ténor + sourdine sèche</td>
+<td><strong>1 244 Hz</strong></td>
+<td>SOL + ZSamples</td>
+<td>&lt; 0,001 · 0,095</td>
+</tr>
+<tr>
+<td>Trombone ténor + wah ouvert</td>
+<td><strong>2 091 Hz</strong></td>
+<td>SOL + ZSamples</td>
+<td>&lt; 0,001 · 0,105</td>
+</tr>
+<tr>
+<td>Trombone ténor + cup</td>
+<td>2 635 Hz, hors SOL</td>
+<td>ZSamples + Xsamples</td>
+<td>0,131 · 0,095</td>
+</tr>
+<tr>
+<td>Trompette + cup</td>
+<td>2 792 Hz, hors SOL</td>
+<td>ZSamples + Xsamples</td>
+<td>0,131 · 0,095</td>
+</tr>
+<tr>
+<td>Trompette + harmon</td>
+<td>2 792 Hz, hors SOL</td>
+<td>ZSamples + Xsamples</td>
+<td>0,136 · 0,095</td>
+</tr>
+</tbody>
+</table>
+<p>Deux réserves s'appliquent à ce tableau.</p>
+<ol>
+<li><strong>Pris globalement, l'ensemble ne dépasse pas le hasard.</strong> On compte 7 zones route A, pour
+   5,1 attendues sous N2 ±6 (p = 0,22) et 4,3 sous N2 ±12 (p = 0,13). Les succès sont
+   localisés : le trombone, et dans une moindre mesure la trompette.</li>
+<li><strong>Les trois zones hors SOL ne passent que sous N2 ±12, et de justesse</strong> (q = 0,095). Le
+   protocole les dit probables, mais ce sont les plus fragiles du tableau.</li>
+</ol>
+<p><strong>Aucune sourdine de cordes, aucun bois et aucun pupitre</strong> n'atteint « probable ». Le couple
+SOL + VO du violoncelle avec sourdine, à 2 091 Hz, est bien au même point de grille, mais son
+q vaut 0,19 : il n'est pas distinguable du hasard.</p>
+<h2>Ce que dit « non retrouvé » : la sourdine-là, pas le type</h2>
+<p>Huit formants de SOL sont absents d'un autre exemplaire qui les aurait montrés :</p>
+<ul>
+<li>trompette : harmon 3 134 Hz, sèche 5 583 Hz, wah fermé 5 583 Hz ;</li>
+<li>trombone : wah fermé 1 660 Hz, wah ouvert 1 479 Hz ;</li>
+<li>violon avec sourdine : 4 432 Hz ;</li>
+<li>violoncelle avec piombo : 1 174 Hz ;</li>
+<li>contrebasse avec sourdine : 2 792 Hz.</li>
+</ul>
+<p>C'est le constat du 24/10, désormais <strong>testé</strong>. L'écart entre banques n'est pas un défaut de
+mesure : une sourdine est un objet. Matériau, forme et ajustement au pavillon ou au chevalet
+font ses résonances. Il faut parler de « la sourdine sèche de cette trompette » et non de « la
+sourdine sèche ».</p>
+<p><strong>Le cas du violon est différent.</strong> Son 4 432 Hz avec sourdine est <strong>le même</strong> que celui du
+violon nu de SOL : la sourdine de SOL le laisse passer. Il manque dans ZSamples et dans VO, avec
+ou sans sourdine. C'est une propriété <strong>de ce violon-là</strong>, que la sourdine conserve, et non
+une résonance de la sourdine.</p>
+<h2>Ce que la sourdine fait aux formants de l'instrument</h2>
+<p>Cette comparaison est descriptive : même corpus (SOL), instrument nu contre instrument avec
+sourdine, conservé = à un demi-ton près.</p>
+<h3>Cuivres : la sourdine remplace la couleur</h3>
+<p><strong>Trombone ténor.</strong> Son seul formant <strong>répliqué</strong>, 830 Hz, <strong>disparaît sous les cinq
+sourdines</strong> de SOL. À la place apparaît une région autour de 1 244 Hz, probable sous deux
+sourdines différentes (cup et sèche) et dans deux banques chacune. La wah ouverte, elle,
+conserve le 2 091 Hz de l'instrument nu, et ce formant y est probable aussi.</p>
+<p><strong>Trompette.</strong> L'instrument nu a deux formants, 2 792 et 4 695 Hz. Dans SOL, la harmon garde
+4 695 Hz et la cup un voisin (4 974 Hz). Les deux autres banques donnent autre chose : leur cup et
+leur harmon présentent toutes deux <strong>2 792 Hz</strong>, dans les deux banques. C'est la valeur de la
+trompette nue de SOL, alors que les trompettes nues de ZSamples (1 479 Hz) et de Xsamples
+(3 134 et 4 974 Hz) ne l'ont pas retenue. Hypothèse d'orchestration, à vérifier : la région
+de 2,8 kHz pourrait être une couleur commune de la trompette, avec ou sans sourdine, que la
+mesure ne fait ressortir que dans certains enregistrements. La sourdine de SOL, elle, la fait
+disparaître : là encore, l'exemplaire compte.</p>
+<p><strong>Cor et tuba avec sourdine sèche.</strong> Les formants de SOL sont tous nouveaux pour le cor, à un
+près pour le tuba (1 396 Hz contre 1 479 Hz pour l'instrument nu), et aucun n'est retrouvé
+ailleurs. Le 987 Hz et le 1 863 Hz du cor ont chacun un voisin dans ZSamples, à un demi-ton
+(1 046 et 1 759 Hz), mais aucun couple strict.</p>
+<h3>Cordes : la sourdine garde la caisse</h3>
+<p>C'est l'inverse des cuivres. Dans SOL, le violoncelle conserve <strong>3 de ses 4 formants</strong> avec
+sourdine comme avec piombo. Le violon garde son 4 432 Hz et la contrebasse son 466 Hz. La
+sourdine charge le chevalet et atténue, mais les modes de caisse restent en place. L'alto fait
+exception : avec sourdine, il ne garde que 2 216 Hz (contre 2 091 Hz pour l'alto nu), et avec
+piombo rien n'est retenu dans SOL.</p>
+<p><strong>Ces formants ne sont pas pour autant « ceux de la sourdine ».</strong> Ce sont ceux de l'instrument
+enregistré. Ils n'ont pas plus de statut avec sourdine que sans, puisque les formants de cordes
+des 22 fiches sont presque tous « observés » eux aussi.</p>
+<h3>Bois</h3>
+<p>Le hautbois et le basson avec sourdine n'existent que dans SOL. Le basson garde son 1 974 Hz,
+qui est <strong>probable</strong> dans la fiche de l'instrument. Le hautbois garde 3 948 Hz, à un demi-ton de
+son 4 183 Hz. La sourdine des bois agit sur le pavillon et la colonne ne change pas : on s'attend
+à ce qu'elle ne déplace pas les formants, et c'est ce que l'on observe.</p>
+<h2>Pupitres</h2>
+<p>Les pupitres (VSL, via Yan_Adds) n'existent dans aucun autre corpus. Leurs formants restent
+donc observés. La comparaison au soliste est indicative : soliste IRCAM, pupitre VSL, d'autres
+instruments et d'autres salles.</p>
+<ul>
+<li><strong>Violons</strong> : 2 216 et 4 695 Hz, contre 2 348 et 4 432 Hz pour le soliste. Les deux
+  formants sont conservés à un demi-ton près, et décalés en sens opposés.</li>
+<li><strong>Violoncelles</strong> : 1 046 Hz (contre 1 108 Hz pour le soliste) et 2 958 Hz.</li>
+<li><strong>Altos</strong> : 2 348 et 4 183 Hz, aucun en commun avec le soliste.</li>
+<li><strong>Contrebasses</strong> : 1 660 et 4 183 Hz (contre 3 948 Hz pour le soliste).</li>
+<li><strong>Avec sourdine</strong>, les pupitres perdent presque tout : les violons ne gardent rien, les altos
+  4 183 Hz, et les violoncelles passent à 1 479 et 3 134 Hz.</li>
+</ul>
+<p>Un pupitre moyenne plusieurs caisses. On s'attend donc à des formants moins nombreux et plus
+larges que chez le soliste. Les données vont dans ce sens (2 formants au plus par pupitre), sans
+qu'on puisse en faire un résultat avec un seul corpus.</p>
+<h2>Pour l'orchestrateur</h2>
+<ol>
+<li><strong>Le trombone avec sourdine change de couleur.</strong> Son 830 Hz disparaît. Avec cup ou sèche, la
+   région de 1 244 Hz est la plus sûre de toute la famille des variantes.</li>
+<li><strong>Le type de sourdine ne suffit pas à prédire la couleur.</strong> Huit formants sont propres à
+   l'exemplaire. Pour une couleur précise, il faut écouter <strong>la</strong> sourdine qui sera jouée.</li>
+<li><strong>Les sourdines de cordes atténuent plus qu'elles ne déplacent.</strong> Ce qui fait la couleur du
+   violoncelle nu y reste, sous la même réserve de statut.</li>
+<li><strong>Aucun unisson formantique entre variantes ne dépasse le hasard.</strong> La seule coïncidence
+   répétée est 1 244 Hz entre la cup et la sèche du même trombone : c'est le même instrument,
+   pas un unisson.</li>
+</ol>
+<h2>Limites</h2>
+<ul>
+<li>Ce sont <strong>deux ou trois exemplaires par sourdine</strong> au mieux. Un statut « probable » dit que
+  deux banques s'accordent au-delà du hasard. Il ne dit pas que toutes les sourdines de ce type
+  le feront.</li>
+<li>Le corpus VN ne contient ni sourdine ni pupitre. Aucune paire VSL ne se pose donc ici, et la
+  règle de provenance n'a rien à exclure.</li>
+<li>Le test d'injection est conservateur : une injection placée près d'un formant existant de
+  l'autre corpus fusionne avec lui et compte comme « non détectée ». Le nombre de formants
+  « non retrouvés » est donc un minimum.</li>
+<li>ρ élevé (trombone harmon 0,96, violoncelle piombo 0,95) : le pic suit la note plus qu'une
+  résonance fixe. Ces formants sont à lire avec la même prudence que dans les fiches
+  d'instrument.</li>
+</ul>
+<footer>Référence formantique de l'orchestre — Yan Maresz · page produite par <code>construire_site.py</code> depuis les fiches et <code>Resultats-v7/</code>.</footer>
+</body>
+</html>

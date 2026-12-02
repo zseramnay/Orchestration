@@ -408,5 +408,36 @@
    ],
    "fichier": "vocalique-violoncelle.png"
   }
+ },
+ "variantes": {
+  "pupitre-d-altos": "variante-pupitre-d-altos.png",
+  "pupitre-d-altos-sourdine": "variante-pupitre-d-altos-sourdine.png",
+  "alto-piombo": "variante-alto-piombo.png",
+  "alto-sourdine": "variante-alto-sourdine.png",
+  "basson-sourdine": "variante-basson-sourdine.png",
+  "pupitre-de-contrebasses": "variante-pupitre-de-contrebasses.png",
+  "contrebasse-piombo": "variante-contrebasse-piombo.png",
+  "contrebasse-sourdine": "variante-contrebasse-sourdine.png",
+  "cor-sourdine-seche": "variante-cor-sourdine-seche.png",
+  "hautbois-sourdine": "variante-hautbois-sourdine.png",
+  "trombone-tenor-cup": "variante-trombone-tenor-cup.png",
+  "trombone-tenor-harmon": "variante-trombone-tenor-harmon.png",
+  "trombone-tenor-sourdine-seche": "variante-trombone-tenor-sourdine-seche.png",
+  "trombone-tenor-wah-ferme": "variante-trombone-tenor-wah-ferme.png",
+  "trombone-tenor-wah-ouvert": "variante-trombone-tenor-wah-ouvert.png",
+  "trompette-cup": "variante-trompette-cup.png",
+  "trompette-harmon": "variante-trompette-harmon.png",
+  "trompette-sourdine-seche": "variante-trompette-sourdine-seche.png",
+  "trompette-wah-ferme": "variante-trompette-wah-ferme.png",
+  "trompette-wah-ouvert": "variante-trompette-wah-ouvert.png",
+  "tuba-basse-sourdine-seche": "variante-tuba-basse-sourdine-seche.png",
+  "pupitre-de-violons": "variante-pupitre-de-violons.png",
+  "pupitre-de-violons-sourdine": "variante-pupitre-de-violons-sourdine.png",
+  "violon-piombo": "variante-violon-piombo.png",
+  "violon-sourdine": "variante-violon-sourdine.png",
+  "pupitre-de-violoncelles": "variante-pupitre-de-violoncelles.png",
+  "pupitre-de-violoncelles-sourdine": "variante-pupitre-de-violoncelles-sourdine.png",
+  "violoncelle-piombo": "variante-violoncelle-piombo.png",
+  "violoncelle-sourdine": "variante-violoncelle-sourdine.png"
  }
 }

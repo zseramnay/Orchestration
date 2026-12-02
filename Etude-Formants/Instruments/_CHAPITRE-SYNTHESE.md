@@ -420,8 +420,19 @@ second maximum est un effet de nuance : 67 % et 100 % des cellules au doux, 0 % 
 
 ## Les sourdines ne sont pas génériques
 
-Dix-huit paires comparables, écart médian de 4 demi-tons entre corpus. Il faut parler de « la
-sourdine de cet instrument-là », non de « la sourdine sèche ».
+Le constat du 24/10 (dix-huit paires, écart médian de 4 demi-tons) est désormais **testé**
+(protocole § 9, `_SOURDINES-PUPITRES.md`) :
+
+- 29 sourdines et pupitres ont été remesurés dans quatre corpus ;
+- **8 formants sont « non retrouvés »** : absents de l'autre exemplaire, qui les aurait pourtant
+  montrés ;
+- prise globalement, la famille ne dépasse pas le hasard (7 zones contre 5 attendues).
+
+Il faut donc parler de « la sourdine de cet instrument-là », non de « la sourdine sèche ».
+
+Il y a deux exceptions, au **trombone ténor**. La région de **1 244 Hz** est probable sous la cup
+et sous la sourdine sèche, chacune dans deux banques. Son 830 Hz, le seul formant répliqué de
+l'instrument, disparaît sous les cinq sourdines de SOL.
 
 ## Deux instruments sans second corpus
 

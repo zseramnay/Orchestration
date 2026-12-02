@@ -166,6 +166,8 @@ Deux conséquences immédiates :
 - les **sourdines ne répliquent pas** (écart médian 4,0 demi-tons sur 18 paires). Ce n'est
   probablement pas un échec de mesure mais un fait : une sourdine est un objet physique dont
   le matériau et l'ajustement varient. Il faut parler de « la sourdine de cet instrument-là ».
+  Testé le 02/12/2026 (protocole § 9) : 8 formants « non retrouvés », 3 probables, tous au
+  trombone ténor (voir `_SOURDINES-PUPITRES.md`).
 
 ## Critère assoupli pour corpus réduits (23/10/2026)
 

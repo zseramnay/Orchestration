@@ -9,7 +9,7 @@
 <body>
 <div class="bandeau"><h1>Le protocole figé</h1></div>
 <p class="fil"><a href="../index.html">Sommaire</a> › Synthèses</p>
-<h1>Protocole figé — version 1.2 (2 décembre 2026)</h1>
+<h1>Protocole figé — version 1.3 (2 décembre 2026)</h1>
 <p>Ce fichier fixe <strong>toutes</strong> les règles qui produisent un chiffre ou un statut publié. Il fait
 foi en cas de désaccord avec un autre document. <code>00-METHODE.md</code> garde la justification des
 choix ; ce fichier ne dit que <strong>ce qui est appliqué</strong>.</p>
@@ -20,7 +20,7 @@ rend <strong>exploratoire</strong> tout résultat obtenu sur ces données-là : 
 données neuves (§ 7).</p>
 <p>Le § 1 à § 4 décrivent la chaîne de mesure et de confrontation, constatée dans le code.
 Le § 5 (statuts) est <strong>implémenté depuis la v1.1</strong> (<code>statut_protocole.py</code>), la marge de
-détection (§ 6.3) depuis la v1.2. Restent à faire : la confirmation sur un corpus neuf (§ 7)
+détection (§ 6.3) depuis la v1.2, les sourdines et pupitres (§ 9) depuis la v1.3. Restent à faire : la confirmation sur un corpus neuf (§ 7)
 et la séparation des trois niveaux de texte dans les fiches (§ 8).</p>
 <hr />
 <h2>1. Corpus</h2>
@@ -289,6 +289,80 @@ et chiffres, générés), <strong>Interprétation acoustique</strong> (« compat
 <strong>Hypothèse d'orchestration</strong> (« hypothèse testable » tant qu'aucune écoute contrôlée ne l'a
 validée). Les pourcentages de la méthode 12 s'écrivent <strong>« indice acoustique de fusion »</strong>.
 Toute fréquence publiée s'accompagne de sa note tempérée, car la résolution est d'un demi-ton.</p>
+<h2>9. Sourdines et pupitres — famille séparée (v1.3)</h2>
+<p><strong>Données.</strong> 29 configurations mesurées depuis l'audio par
+<code>Scripts/v7-formants-2026/mesurer_variantes.py</code>, avec la chaîne des § 2–3 sans aucun
+changement (correction d'accord de VO comprise) :</p>
+<ul>
+<li>sourdines de SOL (FullSOL2020) ;</li>
+<li>pupitres de cordes de Yan_Adds-Divers (VSL) ;</li>
+<li>sourdines de ZSamples, Xsamples et VO.</li>
+</ul>
+<p>Les spectres et les mesures sont dans <code>Mesures/Variantes/&lt;corpus&gt;/</code>. Le nom de la
+configuration (« Trompette+cup ») est la clé d'appariement entre corpus.</p>
+<p>Correspondance des sourdines :</p>
+<ul>
+<li><strong>sèche</strong> = straight ;</li>
+<li><strong>piombo</strong> = practice mute = hotel mute ;</li>
+<li><strong>sourdine</strong> de cordes = con sordino (caoutchouc au violoncelle de ZSamples).</li>
+</ul>
+<p>Pour le cor et le tuba de SOL, la sourdine non nommée est une sourdine sèche. Les sourdines
+écartées le 24/10 restent hors étude.</p>
+<p><strong>Famille de tests séparée.</strong> Les zones route A des variantes ne sont <strong>pas</strong> ajoutées à
+celles des 22 instruments. Elles sont testées entre elles par
+<code>Validation/variantes_validation.py</code>, qui reprend <code>centres_etablis</code> et <code>statut</code> sans les
+modifier :</p>
+<ul>
+<li>N2 ±6 et N2 ±12 ;</li>
+<li>graine 20261202 ;</li>
+<li>5 000 tirages ;</li>
+<li>p local, puis BH sur la famille.</li>
+</ul>
+<p>Les statuts des fiches d'instrument restent inchangés.</p>
+<p><strong>Statuts.</strong> On applique ceux du § 5 :</p>
+<ul>
+<li><strong>répliqué</strong> : ≥ 3 corpus ;</li>
+<li><strong>probable</strong> : q ≤ 0,10 sous N2 ±6 ou ±12 ;</li>
+<li><strong>observé</strong> ;</li>
+<li><strong>probable hors SOL</strong> et <strong>observé hors SOL</strong> pour les zones et les variantes absentes
+  de SOL.</li>
+</ul>
+<p>S'y ajoute <strong>non retrouvé</strong>, réservé aux variantes. Un formant observé dans SOL est non
+retrouvé si les trois conditions suivantes sont réunies :</p>
+<ol>
+<li>il existe au moins un autre corpus pour cette variante ;</li>
+<li>aucun de ces corpus ne présente de valeur retenue à ≤ 1,05 demi-ton ;</li>
+<li><strong>chacun</strong> détecte (<code>retenu-cr</code> à ≤ 1,05 demi-ton) un renforcement injecté au même
+   endroit, selon § 6.3 :
+   - gaussienne log-fréquence de 1/3 d'octave ;
+   - amplitude égale au résidu mesuré dans SOL, au minimum 2 dB ;
+   - fréquence ramenée au référentiel des hauteurs nommées pour VO.</li>
+</ol>
+<p>Un formant hors du domaine exploré de l'autre corpus, ou dont l'injection n'est pas détectée,
+reste <strong>observé</strong>.</p>
+<p><strong>Comparaison à l'instrument nu.</strong> Elle est descriptive et sans statut. Pour chaque variante
+de SOL, les formants de la fiche de l'instrument sont classés en conservés (à ≤ 1,05 demi-ton),
+disparus ou apparus.</p>
+<p><strong>Publication.</strong></p>
+<ul>
+<li><code>Scripts/v7-formants-2026/variantes_fiches.py</code> génère <code>Instruments/Variantes/&lt;instrument&gt;.md</code>
+  et <code>Resultats-v7/formants-variantes.csv</code> ;</li>
+<li><code>Scripts/v7-site/fig_variantes.py</code> produit une figure par variante ;</li>
+<li><code>construire_site.py</code> publie les pages <code>variantes/</code> et la synthèse ;</li>
+<li>le texte d'interprétation est dans <code>_SOURDINES-PUPITRES.md</code>.</li>
+</ul>
+<p><strong>Résultat à l'application</strong> (02/12/2026) :</p>
+<ul>
+<li>0 répliqué ;</li>
+<li><strong>3 probables</strong>, tous au trombone ténor : 1 244 Hz avec cup et avec sourdine sèche,
+  2 091 Hz avec wah ouvert ;</li>
+<li><strong>3 probables hors SOL</strong> sous N2 ±12 seulement (q = 0,095) : trompette 2 792 Hz avec cup et
+  avec harmon, trombone 2 635 Hz avec cup ;</li>
+<li>44 observés ;</li>
+<li><strong>8 non retrouvés</strong>.</li>
+</ul>
+<p>Globalement, la famille ne dépasse pas le hasard : 7 zones contre 5,1 attendues
+(p = 0,22 sous N2 ±6 ; p = 0,13 sous ±12).</p>
 <hr />
 <h2>Annexe A — état à l'application du § 5</h2>
 <p>Calculé le 02/12/2026 avant l'implémentation, puis <strong>retrouvé à l'identique</strong> par la chaîne
@@ -319,7 +393,7 @@ générée (v1.1).</p>
 </tr>
 </tbody>
 </table>
-<h2>Annexe B — empreintes (SHA-256, 16 premiers caractères), v1.2</h2>
+<h2>Annexe B — empreintes (SHA-256, 16 premiers caractères), v1.3</h2>
 <table>
 <thead>
 <tr>
@@ -356,8 +430,8 @@ générée (v1.1).</p>
 </tr>
 <tr>
 <td><code>Scripts/v7-site/construire_site.py</code></td>
-<td><code>8ad3e267bcdb8894</code></td>
-<td></td>
+<td><code>967156e0f490e224</code></td>
+<td>pages <code>variantes/</code> (v1.3)</td>
 </tr>
 <tr>
 <td><code>Scripts/v7-site/figures.py</code></td>
@@ -386,8 +460,28 @@ générée (v1.1).</p>
 </tr>
 <tr>
 <td><code>Etude-Formants/Reproduction/reproduire.py</code></td>
-<td><code>45f18f13f8e54117</code></td>
-<td></td>
+<td><code>dd14d7c282bb6209</code></td>
+<td>niveau 2b (v1.3)</td>
+</tr>
+<tr>
+<td><code>Scripts/v7-formants-2026/mesurer_variantes.py</code></td>
+<td><code>be82f06685218f16</code></td>
+<td>nouveau (v1.3)</td>
+</tr>
+<tr>
+<td><code>Etude-Formants/Validation/variantes_validation.py</code></td>
+<td><code>12415fa2eb4a038e</code></td>
+<td>nouveau (v1.3)</td>
+</tr>
+<tr>
+<td><code>Scripts/v7-formants-2026/variantes_fiches.py</code></td>
+<td><code>0003b2f67914f260</code></td>
+<td>nouveau (v1.3)</td>
+</tr>
+<tr>
+<td><code>Scripts/v7-site/fig_variantes.py</code></td>
+<td><code>e839fc6fc44145f3</code></td>
+<td>nouveau (v1.3)</td>
 </tr>
 </tbody>
 </table>
@@ -395,8 +489,11 @@ générée (v1.1).</p>
 (<code>--decalage-max 6</code>, puis <code>12 --sortie permutation-5corpus-d12.json</code>) →
 <code>Validation/route_b_nul.py</code> → <code>Validation/marge_detection.py</code> (spectres SOL + corpus externes
 des instruments sans formant dans SOL) → <code>statut_formants.py --tout --ecrire</code> → <code>exporter_csv.py</code> →
-<code>figures.py</code> → <code>fig_simplifiee.py</code> → <code>construire_site.py</code>. Contrôle :
-<code>Reproduction/reproduire.py</code> (rapport du 02/12/2026 à 11:10 : <strong>REPRODUIT</strong>).</p>
+<code>figures.py</code> → <code>fig_simplifiee.py</code> → <code>construire_site.py</code>. Variantes (§ 9) : <code>mesurer_variantes.py</code>
+→ <code>Validation/variantes_validation.py</code> → <code>variantes_fiches.py</code> → <code>fig_variantes.py</code> (après
+<code>figures.py</code>, qui réécrit <code>figures.json</code>) → <code>construire_site.py</code>. Contrôle :
+<code>Reproduction/reproduire.py</code> (rapport <code>reproduction-2026-12-02-1942.md</code> : <strong>REPRODUIT</strong>, niveau
+2b compris).</p>
 <h2>Journal</h2>
 <ul>
 <li><strong>1.0 — 2026-12-02.</strong> Première version. Rassemble les règles en vigueur (§ 1–4, constatées
@@ -427,6 +524,23 @@ des instruments sans formant dans SOL) → <code>statut_formants.py --tout --ecr
   au vocabulaire du protocole. Les autres journaux <code>_*.md</code> portent l'avertissement généré par
   <code>Scripts/v7-formants-2026/avertir_journaux.py</code>. <code>propager_fiches.py</code> lit désormais le statut
   dans <code>Resultats-v7/</code>. Version antérieure des textes : commit <code>14d82d7</code>.</li>
+<li><strong>1.3 — 2026-12-02.</strong> § 9 ajouté et appliqué : les <strong>sourdines et les pupitres</strong>.</li>
+<li><strong>Mesure.</strong> 29 configurations ont été mesurées depuis l'audio dans SOL, ZSamples, Xsamples
+    et VO, avec la chaîne inchangée. Les sourdines de Xsamples et de VO n'avaient jamais été
+    lues.</li>
+<li><strong>Tests.</strong> Les variantes forment une famille de tests séparée : N2 ±6/±12, puis BH.</li>
+<li><strong>Nouveau statut, « non retrouvé ».</strong> Il s'applique à un formant absent de l'autre
+    exemplaire alors que celui-ci l'aurait détecté, ce que vérifie une injection à la force
+    mesurée dans SOL.</li>
+<li><strong>Résultat.</strong> 3 probables (trombone ténor), 3 probables hors SOL, 44 observés, 8 non
+    retrouvés. Globalement, la famille ne dépasse pas le hasard.</li>
+<li><strong>Ce qui ne change pas.</strong> Les statuts des 22 instruments sont intacts.</li>
+<li><strong>Publication.</strong> Fiches générées dans <code>Instruments/Variantes/</code>, chapitre
+    <code>_SOURDINES-PUPITRES.md</code>, CSV <code>formants-variantes.csv</code>, une figure par variante, section
+    « Sourdines et pupitres » du site. <code>reproduire.py</code> contrôle la chaîne : niveau 2b,
+    REPRODUIT.</li>
+<li><strong>Archive.</strong> Les anciennes mesures restent en place comme archive, hors de la chaîne :
+    <code>Mesures/SOL/variantes-*.json</code> du 23/10 et <code>Mesures/ZSamples/*+*.json</code> du 24/10.</li>
 </ul>
 <footer>Référence formantique de l'orchestre — Yan Maresz · page produite par <code>construire_site.py</code> depuis les fiches et <code>Resultats-v7/</code>.</footer>
 </body>

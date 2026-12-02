@@ -39,8 +39,15 @@ FAMILLES = [('bois', 'Les bois', range(1, 13)),
             ('cuivres', 'Les cuivres', range(13, 19)),
             ('cordes', 'Les cordes', range(19, 23))]
 
+# Sourdines et pupitres (PROTOCOLE.md § 9) : fiche générée par variantes_fiches.py,
+# une par instrument de base. Numéro de la fiche d'instrument → fiche de variantes.
+VARIANTES = {14: 'trompette', 15: 'trombone-tenor', 13: 'cor', 17: 'tuba-basse',
+             5: 'hautbois', 7: 'basson', 19: 'violon', 20: 'alto', 21: 'violoncelle',
+             22: 'contrebasse'}
+
 SYNTHESES = [
     ('convergences', 'Synthèse — le chapitre', None),
+    ('sourdines-pupitres', 'Sourdines et pupitres', '_SOURDINES-PUPITRES.md'),
     ('protocole', 'Le protocole figé', 'PROTOCOLE.md'),
     ('test-hasard-route-a', 'Route A contre le hasard — cinq corpus', '_PERMUTATION-5-CORPUS.md'),
     ('test-hasard-route-b', 'Route B contre le hasard', '_ROUTE-B-NUL.md'),
@@ -167,6 +174,7 @@ table.sommaire tr:hover td { background:#f0f3ff; }
 .probable  { background:#81c784; color:#123; }
 .observe   { background:#eceff1; color:#555; }
 .indet     { background:#f9a825; color:#222; }
+.nonret    { background:#ffcdd2; color:#8e0000; }
 .cartes { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; }
 .carte { background:#fff; border:1px solid #ddd; border-left:5px solid #2e7d32; border-radius:6px; padding:16px 18px; }
 .carte h3 { margin:0 0 6px; }
@@ -314,11 +322,19 @@ def construire(racine, sortie, css_v6=''):
                           'triangle vocalique par le bas.</p>\n'
                           % html.escape(fg['absent']))
 
+        if n in VARIANTES and os.path.exists(os.path.join(
+                racine, 'Instruments', 'Variantes', VARIANTES[n] + '.md')):
+            entete.append('<p class="sans-figure"><b>Sourdines et pupitres :</b> voir '
+                          f'<a href="../variantes/{VARIANTES[n]}.html">la fiche des variantes '
+                          'de cet instrument</a>, mesurée et validée à part (famille de tests '
+                          'séparée, protocole § 9).</p>\n')
         fil = ('<a href="../index.html">Sommaire</a> › '
                + next(lib for d, lib, rg in FAMILLES if n in rg))
         open(os.path.join(sortie, dossier, base), 'w').write(
             page(champ(y, 'nom'), ''.join(entete) + rendre(corps), 1,
                  champ(y, 'nom_en'), fil))
+
+    variantes = pages_variantes(racine, sortie, MANIF)
 
     # ---------- sommaire ----------
     c = ['<p>Vingt-deux instruments, cinq corpus. Statuts selon le '
@@ -352,6 +368,27 @@ def construire(racine, sortie, css_v6=''):
                      f'<td>{html.escape(i.get("provenance", ""))}</td>'
                      f'<td>{p}</td><td style="font-size:.85em">{rhos}</td></tr>')
         c.append('</table>')
+    if variantes:
+        nv = sum(int(champ(y, 'variantes') or 0) for _, _, y in variantes)
+        c.append('<h2>Sourdines et pupitres</h2>'
+                 f'<p>{nv} configurations — sourdines des cuivres, des bois et des cordes '
+                 '(piombo compris), pupitres de cordes — mesurées dans SOL, ZSamples, Xsamples '
+                 'et VO, et validées en <b>famille de tests séparée</b> (protocole § 9). '
+                 '<b>Non retrouvé</b> : formant absent de l\'autre exemplaire enregistré alors '
+                 'que celui-ci l\'aurait montré — une propriété de la sourdine-là, pas du type. '
+                 'Lecture d\'ensemble : <a href="syntheses/sourdines-pupitres.html">Sourdines '
+                 'et pupitres</a>.</p>'
+                 '<table class="sommaire"><tr><th>Instrument</th><th>Variantes</th>'
+                 '<th>Formants (SOL)</th><th>Hors SOL</th></tr>')
+        for sl, titre, y in variantes:
+            p = (pastille(champ(y, 'n_replique'), 'replique', 'répliqué') + ' '
+                 + pastille(champ(y, 'n_probable'), 'probable', 'probable') + ' '
+                 + pastille(champ(y, 'n_observe'), 'observe', 'observé') + ' '
+                 + pastille(champ(y, 'n_non_retrouve'), 'nonret', 'non retrouvé'))
+            h = pastille(champ(y, 'n_probable_hors_sol'), 'probable', 'probable') or '—'
+            c.append(f'<tr><td><a href="variantes/{sl}.html">{html.escape(titre)}</a></td>'
+                     f'<td>{champ(y, "variantes")}</td><td>{p}</td><td>{h}</td></tr>')
+        c.append('</table>')
     c.append('<h2>Synthèses</h2><div class="cartes">')
     for slug, titre, src in SYNTHESES:
         c.append(f'<div class="carte"><h3><a href="syntheses/{slug}.html">'
@@ -362,7 +399,7 @@ def construire(racine, sortie, css_v6=''):
              '<p>critères de rejet, typologie, limites</p></div></div>')
     open(os.path.join(sortie, 'index.html'), 'w').write(
         page("Référence formantique de l'orchestre", ''.join(c), 0,
-             '22 instruments · 5 corpus · mesures de 2026'))
+             '22 instruments · sourdines et pupitres · 5 corpus · mesures de 2026'))
 
     # ---------- méthode ----------
     y, corps = lire_fiche(os.path.join(racine, 'Instruments', '00-METHODE.md')) or ('', '')
@@ -399,6 +436,45 @@ def construire(racine, sortie, css_v6=''):
         open(os.path.join(sortie, 'syntheses', slug + '.html'), 'w').write(
             page(titre, figs + corps, 1, '', fil))
     return liens
+
+
+def pages_variantes(racine, sortie, MANIF):
+    """Une page par fiche de `Instruments/Variantes/` (générées, PROTOCOLE.md § 9).
+    Le marqueur `<!-- FIGURE variante-x -->` reçoit la figure de fig_variantes.py."""
+    d = os.path.join(racine, 'Instruments', 'Variantes')
+    if not os.path.isdir(d):
+        return []
+    os.makedirs(os.path.join(sortie, 'variantes'), exist_ok=True)
+    figs = MANIF.get('variantes', {})
+    ordre = list(VARIANTES.values())
+    out = []
+    for sl in sorted((os.path.basename(p)[:-3] for p in glob.glob(os.path.join(d, '*.md'))),
+                     key=lambda s: ordre.index(s) if s in ordre else 99):
+        y, corps = lire_fiche(os.path.join(d, sl + '.md'))
+
+        def fig(m):
+            nom = m.group(1)
+            f = figs.get(nom[len('variante-'):]) if nom.startswith('variante-') else None
+            if not f:
+                return ''
+            return ('\n' + figure(f, 'Résidu local médian. Gris : l\'instrument sans '
+                                  'sourdine (ou le soliste) dans SOL ; couleurs : la variante, '
+                                  'corpus par corpus. Traits : formants de la variante dans SOL — '
+                                  'plein foncé répliqué, plein clair probable, tireté observé, '
+                                  'pointillé rouge non retrouvé. ◆ : zone probable hors SOL.')
+                    + '\n')
+        corps = re.sub(r'^\s*# .*\n', '', corps, count=1)      # le titre est dans le bandeau
+        corps = re.sub(r'<!-- FIGURE (\S+) -->', fig, corps)
+        # liens de la fiche vers le dépôt → vers les pages du site
+        corps = corps.replace('(../PROTOCOLE.md)', '(../syntheses/protocole.html)')
+        corps = corps.replace('(../_SOURDINES-PUPITRES.md)', '(../syntheses/sourdines-pupitres.html)')
+        titre = champ(y, 'nom')
+        fil = '<a href="../index.html">Sommaire</a> › Sourdines et pupitres'
+        open(os.path.join(sortie, 'variantes', sl + '.html'), 'w').write(page(
+            titre, md.markdown(corps, extensions=['tables', 'attr_list', 'sane_lists', 'toc']),
+            1, '%s variante(s) · statuts selon le protocole § 9' % champ(y, 'variantes'), fil))
+        out.append((sl, titre, y))
+    return out
 
 
 def zones(FORM, statuts):

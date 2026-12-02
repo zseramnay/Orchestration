@@ -17,6 +17,11 @@ Trois niveaux, du plus en aval au plus en amont :
               → formants_lib.mesurer() (via regenerer.py) → *.json
               Comparé aux formants retenus des JSON du dépôt.
 
+  2b. VARIANTES  Mesures/Variantes/*/*.spectres.txt (sourdines, pupitres, PROTOCOLE § 9)
+              → mesurer() → retenus comparés aux JSON ; puis variantes_validation.py →
+              variantes_fiches.py, comparés à Validation/variantes.json (statuts),
+              Instruments/Variantes/*.md et Resultats-v7/formants-variantes.csv.
+
   3. SOL      WAV originaux de FullSOL2020 et Yan_Adds-Divers   (option --sol)
               → formants_lib.ecrire_spectres() → mesurer()
               Comparé aux formants de l'en-tête YAML de chaque fiche.
@@ -187,6 +192,56 @@ def niveau_statut(ws, R, corriger_mib):
     return ok and not fiches
 
 
+def niveau_variantes(ws, R):
+    R.append('## Niveau 2b — sourdines et pupitres (§ 9) : spectres → mesure → statuts → fiches\n')
+    sys.path.insert(0, os.path.join(ws, 'Scripts', 'v7-formants-2026'))
+    import formants_lib as FL
+    ok = True
+    n = 0
+    ecarts = []
+    for p in sorted(glob.glob(os.path.join(ETUDE, 'Mesures', 'Variantes', '*', '*.spectres.txt'))):
+        pj = p[:-len('.spectres.txt')] + '.json'
+        j = json.load(open(pj, encoding='utf-8'))
+        r = float(j.get('accord_rapport') or 1.0) if j.get('accord_corrige') else 1.0
+        res = FL.mesurer(p)
+        regen = sorted(int(round(float(x['hz']) * r)) for x in res.get('formants', [])
+                       if str(x.get('verdict', '')).startswith('retenu'))
+        n += 1
+        if regen != retenus_json(pj):
+            ecarts.append(f'{os.path.relpath(p, ETUDE)} : {retenus_json(pj)} → {regen}')
+    ok &= not ecarts
+    R.append(f'{n} configurations remesurées depuis leurs spectres : '
+             + ('identiques.' if not ecarts else f'**{len(ecarts)} écart(s)**') + '\n')
+    R += [f'- {e}' for e in ecarts]
+    os.makedirs(os.path.join(ws, 'Etude-Formants', 'Resultats-v7'), exist_ok=True)
+    r = subprocess.run([sys.executable, 'variantes_validation.py'],
+                       cwd=os.path.join(ws, 'Etude-Formants', 'Validation'),
+                       capture_output=True, text=True)
+    if r.returncode:
+        R.append(f'variantes_validation.py a échoué :\n```\n{r.stderr[-1500:]}\n```\n')
+        return False
+    lancer(ws, 'variantes_fiches.py')
+    def statuts(p):
+        d = json.load(open(p, encoding='utf-8'))['variantes']
+        return {(k, l['hz']): (l['statut'], round(l['q_d6'] or 1, 4), round(l['q_d12'] or 1, 4))
+                for k, v in d.items() for l in v['formants']} | \
+               {(k, 'hors', h['hz']): h['statut'] for k, v in d.items() for h in v['hors_sol']}
+    a = statuts(os.path.join(ETUDE, 'Validation', 'variantes.json'))
+    b = statuts(os.path.join(ws, 'Etude-Formants', 'Validation', 'variantes.json'))
+    same_v = a == b
+    ga, gb = diff_csv(os.path.join(ETUDE, 'Resultats-v7', 'formants-variantes.csv'),
+                      os.path.join(ws, 'Etude-Formants', 'Resultats-v7', 'formants-variantes.csv'))
+    sans_date = lambda f: re.sub(r'\d{4}-\d{2}-\d{2}', 'DATE', open(f, encoding='utf-8').read())
+    fiches = [os.path.basename(f) for f in glob.glob(os.path.join(ETUDE, 'Instruments', 'Variantes', '*.md'))
+              if sans_date(f) != sans_date(os.path.join(
+                  ws, 'Etude-Formants', 'Instruments', 'Variantes', os.path.basename(f)))]
+    R.append(f'Statuts (`Validation/variantes.json`) : {"identiques" if same_v else "**différents**"} '
+             f'({len(a)} formants et zones). `formants-variantes.csv` : '
+             f'{"identique" if not (ga or gb) else f"**{len(ga)}/{len(gb)} lignes différentes**"}. '
+             f'Fiches `Variantes/` différentes : {", ".join(fiches) or "aucune"}.\n')
+    return ok and same_v and not (ga or gb) and not fiches
+
+
 def niveau_sol(ws, R, racine_sol):
     R.append('## Niveau 3 — SOL : WAV → spectres → méthode 8, contre les fiches\n')
     sys.path.insert(0, os.path.join(ws, 'Scripts', 'v7-formants-2026'))
@@ -242,6 +297,7 @@ def main():
          f'Commit du dépôt : `{commit}` · espace de travail : `{ws}`\n']
     ok = niveau_statut(ws, R, o.corriger_mib)
     ok &= niveau_corpus(ws, R)
+    ok &= niveau_variantes(ws, R)
     if o.sol:
         ok &= niveau_sol(ws, R, o.sol)
     else:

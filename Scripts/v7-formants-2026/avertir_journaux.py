@@ -6,7 +6,7 @@
 
 Idempotent : le bloc est délimité par des marqueurs et remplacé, jamais empilé.
 Exclus : le chapitre de synthèse (texte public, réécrit) et les rapports rédigés sous
-le protocole (PROTOCOLE.md, _PERMUTATION-5-CORPUS, _ROUTE-B-NUL, _MARGE-DETECTION).
+le protocole (PROTOCOLE.md, _PERMUTATION-5-CORPUS, _ROUTE-B-NUL, _MARGE-DETECTION, _SOURDINES-PUPITRES).
 
 Usage : python3 avertir_journaux.py --racine ETUDE [--ecrire]
 """
@@ -14,7 +14,7 @@ import argparse, glob, os, re
 
 DEBUT, FIN = '<!-- AVERTISSEMENT-JOURNAL -->', '<!-- /AVERTISSEMENT-JOURNAL -->'
 EXCLUS = {'_CHAPITRE-SYNTHESE.md', '_PERMUTATION-5-CORPUS.md', '_ROUTE-B-NUL.md',
-          '_MARGE-DETECTION.md'}
+          '_MARGE-DETECTION.md', '_SOURDINES-PUPITRES.md'}
 BLOC = (DEBUT + '\n> **Journal antérieur au protocole v1.2 ; statuts à jour dans la fiche.**\n'
         '> Les mots « établi », « unisson », « acquis » et les comptes de formants ci-dessous '
         'datent d\'avant les tests contre le hasard et la marge de détection : voir '
