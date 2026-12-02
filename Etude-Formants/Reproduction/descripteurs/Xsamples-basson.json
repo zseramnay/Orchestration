@@ -1,0 +1,32 @@
+{
+ "corpus": "Xsamples",
+ "racine": "/Volumes/Cicciottello 1T/Instrumental_formants sounds/Xsamples ",
+ "sortie": "Etude-Formants/Mesures/Xsamples",
+ "extensions": [
+  ".aif"
+ ],
+ "separateurs": [
+  "_"
+ ],
+ "dyn_alias": {
+  "forte": "f",
+  "piano": "p",
+  "mf": "mf"
+ },
+ "exclure": [
+  "NoPitch"
+ ],
+ "configurations": [
+  {
+   "nom": "Basson",
+   "technique": "ordinario",
+   "dossiers": [
+    "bassoon/forte",
+    "bassoon/mf",
+    "bassoon/piano"
+   ],
+   "dyn_depuis": "dossier"
+  }
+ ],
+ "_note": "Reconstruit le 2026-12-02 (phase 0). Basson seul. Redonne Mesures/Xsamples/Basson.spectres.txt au bit près (132 spectres)."
+}

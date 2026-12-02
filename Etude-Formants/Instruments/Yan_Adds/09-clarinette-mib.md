@@ -6,7 +6,7 @@ famille: bois
 sous_famille: clarinettes
 ordre: 9
 source_echantillons: Yan_Adds-Divers/Winds/Clarinet-Eb/ordinario
-provenance: IRCAM
+provenance: VSL
 technique: ordinario
 n_echantillons: 45
 tessiture_mesuree: G3–C#7
@@ -40,7 +40,7 @@ version_mesure: 2026-10-23-wav-v1
 
 > ## Statut des formants — révision du 26/10/2026
 >
-> Confrontation des **cinq corpus**. Provenance de ce corpus : **IRCAM (FullSOL2020)**.
+> Confrontation des **cinq corpus**. Provenance de ce corpus : **VSL / ConTimbre / perso (Yan_Adds)**.
 >
 > Aucun formant retenu. Si le résultat négatif est répliqué, c'est un acquis — voir `_CORPUS-CROISES.md`.
 

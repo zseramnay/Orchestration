@@ -46,7 +46,11 @@ def note_tempérée(hz):
 def slug(s):
     s = unicodedata.normalize('NFD', s)
     s = ''.join(c for c in s if unicodedata.category(c) != 'Mn').lower()
-    s = re.sub(r'\b(en)\s+(sib|mib|fa|ut)\b', '', s)
+    # « en Mib » est GARDÉ dans la clé : sans cela « Clarinette en Sib » et
+    # « Clarinette en Mib » donnaient la même clé et l'une écrasait l'autre
+    # (corrigé le 2026-12-02, voir Etude-Formants/Reproduction/PHASE-0.md).
+    s = re.sub(r'\ben\s+mib\b', 'mib', s)
+    s = re.sub(r'\b(en)\s+(sib|fa|ut)\b', '', s)
     return re.sub(r'[^a-z]+', '', s)
 
 
