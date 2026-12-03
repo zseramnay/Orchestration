@@ -1,13 +1,13 @@
 ---
 id: protocole
 titre: Protocole figé — mesure, réplication et statut des formants
-version: 1.3
+version: 1.3.1
 date: 2026-12-02
 commit_de_base: 9a6723e
 remplace: les critères dispersés dans 00-METHODE.md, _REPLICATION.md et _CORPUS-CROISES.md
 ---
 
-# Protocole figé — version 1.3 (2 décembre 2026)
+# Protocole figé — version 1.3.1 (3 décembre 2026)
 
 Ce fichier fixe **toutes** les règles qui produisent un chiffre ou un statut publié. Il fait
 foi en cas de désaccord avec un autre document. `00-METHODE.md` garde la justification des
@@ -190,7 +190,7 @@ Toute fréquence publiée s'accompagne de sa note tempérée, car la résolution
 
 ## 9. Sourdines et pupitres — famille séparée (v1.3)
 
-**Données.** 29 configurations mesurées depuis l'audio par
+**Données.** 30 configurations mesurées depuis l'audio par
 `Scripts/v7-formants-2026/mesurer_variantes.py`, avec la chaîne des § 2–3 sans aucun
 changement (correction d'accord de VO comprise) :
 
@@ -207,8 +207,10 @@ Correspondance des sourdines :
 - **piombo** = practice mute = hotel mute ;
 - **sourdine** de cordes = con sordino (caoutchouc au violoncelle de ZSamples).
 
-Pour le cor et le tuba de SOL, la sourdine non nommée est une sourdine sèche. Les sourdines
-écartées le 24/10 restent hors étude.
+Pour le cor et le tuba de SOL, la sourdine non nommée est une sourdine sèche. **Cor bouché**
+(v1.3.1) : à la main dans SOL (`Horn/stopped`) et Xsamples (`stopped`), sourdine de bouché
+fermée dans ZSamples (`stop_mute_closed`), seule disponible. Les autres sourdines écartées le
+24/10 restent hors étude.
 
 **Famille de tests séparée.** Les zones route A des variantes ne sont **pas** ajoutées à
 celles des 22 instruments. Elles sont testées entre elles par
@@ -234,7 +236,8 @@ S'y ajoute **non retrouvé**, réservé aux variantes. Un formant observé dans 
 retrouvé si les trois conditions suivantes sont réunies :
 
 1. il existe au moins un autre corpus pour cette variante ;
-2. aucun de ces corpus ne présente de valeur retenue à ≤ 1,05 demi-ton ;
+2. aucun de ces corpus ne présente de valeur retenue **ni fragile** (v1.3.1) à ≤ 1,05
+   demi-ton ;
 3. **chacun** détecte (`retenu-cr` à ≤ 1,05 demi-ton) un renforcement injecté au même
    endroit, selon § 6.3 :
    - gaussienne log-fréquence de 1/3 d'octave ;
@@ -256,18 +259,18 @@ disparus ou apparus.
 - `construire_site.py` publie les pages `variantes/` et la synthèse ;
 - le texte d'interprétation est dans `_SOURDINES-PUPITRES.md`.
 
-**Résultat à l'application** (02/12/2026) :
+**Résultat à l'application** (v1.3.1, 03/12/2026) :
 
 - 0 répliqué ;
 - **3 probables**, tous au trombone ténor : 1 244 Hz avec cup et avec sourdine sèche,
   2 091 Hz avec wah ouvert ;
-- **3 probables hors SOL** sous N2 ±12 seulement (q = 0,095) : trompette 2 792 Hz avec cup et
+- **3 probables hors SOL** sous N2 ±12 seulement (q = 0,097) : trompette 2 792 Hz avec cup et
   avec harmon, trombone 2 635 Hz avec cup ;
-- 44 observés ;
+- 47 observés ;
 - **8 non retrouvés**.
 
-Globalement, la famille ne dépasse pas le hasard : 7 zones contre 5,1 attendues
-(p = 0,22 sous N2 ±6 ; p = 0,13 sous ±12).
+Globalement, la famille ne dépasse pas le hasard : 7 zones contre 5,2 attendues
+(p = 0,25 sous N2 ±6 ; p = 0,13 sous ±12).
 
 ---
 
@@ -283,7 +286,7 @@ générée (v1.1).
 | Observé | tous les autres formants retenus |
 | Instruments sans formant dans SOL (v1.2) | petite flûte : **indéterminé** (SOL explore 4 demi-tons, ZSamples et VO aucun) · flûte basse et clarinette en Mi♭ : **observé hors SOL** · aucun « non détecté » |
 
-## Annexe B — empreintes (SHA-256, 16 premiers caractères), v1.3
+## Annexe B — empreintes (SHA-256, 16 premiers caractères), v1.3.1
 
 | Fichier | Empreinte | |
 |---|---|---|
@@ -299,9 +302,9 @@ générée (v1.1).
 | `Etude-Formants/Validation/route_b_nul.py` | `659cdc3e7c6bb924` | |
 | `Etude-Formants/Validation/marge_detection.py` | `521e16ec58ddc051` | nouveau (v1.2) |
 | `Etude-Formants/Reproduction/reproduire.py` | `dd14d7c282bb6209` | niveau 2b (v1.3) |
-| `Scripts/v7-formants-2026/mesurer_variantes.py` | `be82f06685218f16` | nouveau (v1.3) |
-| `Etude-Formants/Validation/variantes_validation.py` | `12415fa2eb4a038e` | nouveau (v1.3) |
-| `Scripts/v7-formants-2026/variantes_fiches.py` | `0003b2f67914f260` | nouveau (v1.3) |
+| `Scripts/v7-formants-2026/mesurer_variantes.py` | `908ccffe275af09e` | nouveau (v1.3) ; cor bouché (v1.3.1) |
+| `Etude-Formants/Validation/variantes_validation.py` | `49edf4b7a0b31c27` | nouveau (v1.3) ; règle du fragile (v1.3.1) |
+| `Scripts/v7-formants-2026/variantes_fiches.py` | `e3e973564cc6aca5` | nouveau (v1.3) |
 | `Scripts/v7-site/fig_variantes.py` | `e839fc6fc44145f3` | nouveau (v1.3) |
 
 **Ordre de la chaîne** : (`corpus.py` → mesures) → `Validation/permutation_5corpus.py`
@@ -311,7 +314,7 @@ des instruments sans formant dans SOL) → `statut_formants.py --tout --ecrire` 
 `figures.py` → `fig_simplifiee.py` → `construire_site.py`. Variantes (§ 9) : `mesurer_variantes.py`
 → `Validation/variantes_validation.py` → `variantes_fiches.py` → `fig_variantes.py` (après
 `figures.py`, qui réécrit `figures.json`) → `construire_site.py`. Contrôle :
-`Reproduction/reproduire.py` (rapport `reproduction-2026-12-02-1942.md` : **REPRODUIT**, niveau
+`Reproduction/reproduire.py` (rapport `reproduction-2026-12-03-0806.md` : **REPRODUIT**, niveau
 2b compris).
 
 ## Journal
@@ -361,3 +364,9 @@ des instruments sans formant dans SOL) → `statut_formants.py --tout --ecrire` 
     REPRODUIT.
   - **Archive.** Les anciennes mesures restent en place comme archive, hors de la chaîne :
     `Mesures/SOL/variantes-*.json` du 23/10 et `Mesures/ZSamples/*+*.json` du 24/10.
+- **1.3.1 — 2026-12-03.** Le **cor bouché** est ajouté au § 9, à la demande de Yan Maresz :
+  SOL, Xsamples (à la main) et ZSamples (sourdine de bouché). La règle « non retrouvé » est
+  resserrée : un candidat **fragile** au même point dans l'autre corpus l'interdit. Ce
+  resserrement ne change aucun des 8 cas de la v1.3 ; il concerne le 2 487 Hz du cor bouché,
+  qui reste observé. Famille relancée (30 variantes) : aucun statut existant ne change, les q
+  bougent au millième (BH sur une famille plus grande).

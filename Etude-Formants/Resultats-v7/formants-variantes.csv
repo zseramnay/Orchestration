@@ -1,27 +1,30 @@
 variante,instrument,groupe,hz,note,statut,route,corpus,q_d6,q_d12,residu_db,autre_exemplaire,fiche
-Trompette+cup,Trompette,sourdine,3517,La7,observé,1 corpus,SOL,,,6.0,ZSamples : non détecté · Xsamples : détecté,Variantes/trompette.md
+Trompette+cup,Trompette,sourdine,3517,La7,observé,1 corpus,SOL,,,6.0,candidat fragile au même endroit : ZSamples 3 517 · Xsamples 3 517,Variantes/trompette.md
 Trompette+cup,Trompette,sourdine,4974,Ré♯8,observé,1 corpus,SOL,,,4.48,ZSamples : non détecté · Xsamples : non détecté,Variantes/trompette.md
-Trompette+cup,Trompette,sourdine,2792,Fa7,probable hors SOL,route A,Xsamples + ZSamples,0.13129374125174964,0.09490101979604079,,,Variantes/trompette.md
+Trompette+cup,Trompette,sourdine,2792,Fa7,probable hors SOL,route A,Xsamples + ZSamples,0.12212557488502299,0.09704725721522361,,,Variantes/trompette.md
 Trompette+harmon,Trompette,sourdine,4695,Ré8,observé,indéterminé,SOL,,,5.3,voisin à ≤ 1 demi-ton : Xsamples 4 974,Variantes/trompette.md
 Trompette+harmon,Trompette,sourdine,3134,Sol7,non retrouvé,1 corpus,SOL,,,4.05,"absent de ZSamples et Xsamples, qui l'aurait vu à 4,0 dB",Variantes/trompette.md
-Trompette+harmon,Trompette,sourdine,2792,Fa7,probable hors SOL,route A,Xsamples + ZSamples,0.1362394187829101,0.09490101979604079,,,Variantes/trompette.md
+Trompette+harmon,Trompette,sourdine,2792,Fa7,probable hors SOL,route A,Xsamples + ZSamples,0.12387522495500901,0.09704725721522361,,,Variantes/trompette.md
 Trompette+sourdine sèche,Trompette,sourdine,5583,Fa8,non retrouvé,1 corpus,SOL,,,4.73,"absent de ZSamples et Xsamples, qui l'aurait vu à 4,7 dB",Variantes/trompette.md
 Trompette+wah fermé,Trompette,sourdine,5583,Fa8,non retrouvé,1 corpus,SOL,,,6.66,"absent de ZSamples, qui l'aurait vu à 6,7 dB",Variantes/trompette.md
 Trompette+wah fermé,Trompette,sourdine,3517,La7,observé,1 corpus,SOL,,,3.21,ZSamples : non détecté,Variantes/trompette.md
 Trompette+wah ouvert,Trompette,sourdine,2487,Ré♯7,observé,1 corpus,SOL,,,3.45,ZSamples : non détecté,Variantes/trompette.md
-Trombone ténor+cup,Trombone ténor,sourdine,1244,Ré♯6,probable,route A,SOL + Xsamples,0.00046657335199626744,0.09490101979604079,7.76,voisin à ≤ 1 demi-ton : Xsamples 1 244,Variantes/trombone-tenor.md
+Trombone ténor+cup,Trombone ténor,sourdine,1244,Ré♯6,probable,route A,SOL + Xsamples,0.00046657335199626744,0.09704725721522361,7.76,voisin à ≤ 1 demi-ton : Xsamples 1 244,Variantes/trombone-tenor.md
 Trombone ténor+cup,Trombone ténor,sourdine,2091,Do7,observé,1 corpus,SOL,,,7.63,ZSamples : non détecté · Xsamples : non détecté,Variantes/trombone-tenor.md
 Trombone ténor+cup,Trombone ténor,sourdine,4432,Do♯8,observé,1 corpus,SOL,,,3.03,ZSamples : non détecté · Xsamples : détecté,Variantes/trombone-tenor.md
-Trombone ténor+cup,Trombone ténor,sourdine,2635,Mi7,probable hors SOL,route A,Xsamples + ZSamples,0.13129374125174964,0.09490101979604079,,,Variantes/trombone-tenor.md
+Trombone ténor+cup,Trombone ténor,sourdine,2635,Mi7,probable hors SOL,route A,Xsamples + ZSamples,0.12387522495500901,0.09704725721522361,,,Variantes/trombone-tenor.md
 Trombone ténor+harmon,Trombone ténor,sourdine,1108,Do♯6,observé,1 corpus,SOL,,,13.31,ZSamples : non détecté,Variantes/trombone-tenor.md
 Trombone ténor+harmon,Trombone ténor,sourdine,3320,Sol♯7,observé,indéterminé,SOL,,,7.38,voisin à ≤ 1 demi-ton : ZSamples 3 517,Variantes/trombone-tenor.md
 Trombone ténor+sourdine sèche,Trombone ténor,sourdine,2348,Ré7,observé,1 corpus,SOL,,,6.18,ZSamples : non détecté,Variantes/trombone-tenor.md
-Trombone ténor+sourdine sèche,Trombone ténor,sourdine,1244,Ré♯6,probable,route A,SOL + ZSamples,0.00046657335199626744,0.09490101979604079,5.72,voisin à ≤ 1 demi-ton : ZSamples 1 244,Variantes/trombone-tenor.md
+Trombone ténor+sourdine sèche,Trombone ténor,sourdine,1244,Ré♯6,probable,route A,SOL + ZSamples,0.00046657335199626744,0.09704725721522361,5.72,voisin à ≤ 1 demi-ton : ZSamples 1 244,Variantes/trombone-tenor.md
 Trombone ténor+sourdine sèche,Trombone ténor,sourdine,3517,La7,observé,1 corpus,SOL,,,3.72,ZSamples : non détecté,Variantes/trombone-tenor.md
 Trombone ténor+wah fermé,Trombone ténor,sourdine,1660,Sol♯6,non retrouvé,1 corpus,SOL,,,7.71,"absent de ZSamples, qui l'aurait vu à 7,7 dB",Variantes/trombone-tenor.md
 Trombone ténor+wah ouvert,Trombone ténor,sourdine,1479,Fa♯6,non retrouvé,1 corpus,SOL,,,7.41,"absent de ZSamples, qui l'aurait vu à 7,4 dB",Variantes/trombone-tenor.md
-Trombone ténor+wah ouvert,Trombone ténor,sourdine,2091,Do7,probable,route A,SOL + ZSamples,0.00046657335199626744,0.1045124308471639,4.89,voisin à ≤ 1 demi-ton : ZSamples 2 091,Variantes/trombone-tenor.md
+Trombone ténor+wah ouvert,Trombone ténor,sourdine,2091,Do7,probable,route A,SOL + ZSamples,0.00046657335199626744,0.09704725721522361,4.89,voisin à ≤ 1 demi-ton : ZSamples 2 091,Variantes/trombone-tenor.md
 Trombone ténor+wah ouvert,Trombone ténor,sourdine,3948,Si7,observé,indéterminé,SOL,,,3.92,voisin à ≤ 1 demi-ton : ZSamples 3 726,Variantes/trombone-tenor.md
+Cor bouché,Cor,sourdine,2487,Ré♯7,observé,1 corpus,SOL,,,4.68,candidat fragile au même endroit : Xsamples 2 487,Variantes/cor.md
+Cor bouché,Cor,sourdine,1174,Ré6,observé,1 corpus,SOL,,,4.56,ZSamples : non détecté · Xsamples : hors domaine,Variantes/cor.md
+Cor bouché,Cor,sourdine,4695,Ré8,observé,1 corpus,SOL,,,2.4,ZSamples : non détecté · Xsamples : non détecté,Variantes/cor.md
 Cor+sourdine sèche,Cor,sourdine,1863,La♯6,observé,indéterminé,SOL,,,7.02,voisin à ≤ 1 demi-ton : ZSamples 1 759,Variantes/cor.md
 Cor+sourdine sèche,Cor,sourdine,1318,Mi6,observé,1 corpus,SOL,,,3.44,ZSamples : non détecté · Xsamples : non détecté,Variantes/cor.md
 Cor+sourdine sèche,Cor,sourdine,987,Si5,observé,indéterminé,SOL,,,3.42,voisin à ≤ 1 demi-ton : ZSamples 1 046,Variantes/cor.md
@@ -45,7 +48,7 @@ Violoncelle+piombo,Violoncelle,sourdine,1174,Ré6,non retrouvé,1 corpus,SOL,,,4
 Violoncelle+piombo,Violoncelle,sourdine,3948,Si7,observé,indéterminé,SOL,,,3.29,voisin à ≤ 1 demi-ton : VO 3 721,Variantes/violoncelle.md
 Violoncelle+piombo,Violoncelle,sourdine,5583,Fa8,observé,1 corpus,SOL,,,1.94,ZSamples : non détecté · VO : non détecté,Variantes/violoncelle.md
 Violoncelle+piombo,Violoncelle,sourdine,2348,Ré7,observé,1 corpus,SOL,,,1.66,ZSamples : non détecté · VO : détecté,Variantes/violoncelle.md
-Violoncelle+sourdine,Violoncelle,sourdine,2091,Do7,observé,route A,SOL + VO,0.1881623675264947,0.15856828634273143,6.61,voisin à ≤ 1 demi-ton : VO 2 085,Variantes/violoncelle.md
+Violoncelle+sourdine,Violoncelle,sourdine,2091,Do7,observé,route A,SOL + VO,0.19696060787842432,0.13897220555888823,6.61,voisin à ≤ 1 demi-ton : VO 2 085,Variantes/violoncelle.md
 Violoncelle+sourdine,Violoncelle,sourdine,587,Ré5,observé,1 corpus,SOL,,,5.38,ZSamples : hors domaine · VO : hors domaine,Variantes/violoncelle.md
 Violoncelle+sourdine,Violoncelle,sourdine,3948,Si7,observé,indéterminé,SOL,,,2.74,voisin à ≤ 1 demi-ton : ZSamples 3 726,Variantes/violoncelle.md
 Pupitre de violoncelles,Violoncelle,pupitre,2958,Fa♯7,observé,1 corpus,SOL,,,3.86,—,Variantes/violoncelle.md

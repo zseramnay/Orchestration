@@ -63,6 +63,9 @@ def ligne_exemplaire(l):
     if l.get('proches'):
         return 'voisin à ≤ 1 demi-ton : ' + ' · '.join(
             '%s %s' % (c, '/'.join(hz(x) for x in v)) for c, v in l['proches'].items())
+    if l.get('fragiles'):
+        return 'candidat fragile au même endroit : ' + ' · '.join(
+            '%s %s' % (c, '/'.join(hz(x) for x in v)) for c, v in l['fragiles'].items())
     if inj:
         return ' · '.join('%s : %s' % (c, v['resultat']) for c, v in inj.items())
     return '—'

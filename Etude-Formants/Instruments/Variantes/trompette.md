@@ -9,7 +9,7 @@ n_observe: 5
 n_non_retrouve: 3
 n_probable_hors_sol: 2
 genere_par: Scripts/v7-formants-2026/variantes_fiches.py
-source: Validation/variantes.json (2026-12-02, 5000 tirages)
+source: Validation/variantes.json (2026-12-03, 5000 tirages)
 ---
 
 # Trompette — sourdines
@@ -36,12 +36,12 @@ source: Validation/variantes.json (2026-12-02, 5000 tirages)
 
 | Formant (SOL) | Note | Statut | Corpus au même point | q N2 ±6 · ±12 | Autre exemplaire |
 |---|---|---|---|---|---|
-| **3 517 Hz** | La7 | observé | SOL | — · — | ZSamples : non détecté · Xsamples : détecté |
+| **3 517 Hz** | La7 | observé | SOL | — · — | candidat fragile au même endroit : ZSamples 3 517 · Xsamples 3 517 |
 | **4 974 Hz** | Ré♯8 | observé | SOL | — · — | ZSamples : non détecté · Xsamples : non détecté |
 
 | Zone hors SOL | Note | Statut | Corpus | q N2 ±6 · ±12 |
 |---|---|---|---|---|
-| **2 792 Hz** | Fa7 | probable | Xsamples + ZSamples | 0,131 · 0,095 |
+| **2 792 Hz** | Fa7 | probable | Xsamples + ZSamples | 0,122 · 0,097 |
 
 | Instrument nu | → variante |
 |---|---|
@@ -49,7 +49,7 @@ source: Validation/variantes.json (2026-12-02, 5000 tirages)
 | 2 792 Hz | disparu |
 | — | apparu : 3 517 Hz |
 
-**Lecture.** **2 792 Hz (Fa7)**, absent de SOL, est commun à Xsamples et ZSamples : **probable hors SOL** (q 0,131 / 0,095). Par rapport à l'instrument nu (fiche SOL : 2 792, 4 695) : 1 conservé, 1 disparu, 1 apparu.
+**Lecture.** **2 792 Hz (Fa7)**, absent de SOL, est commun à Xsamples et ZSamples : **probable hors SOL** (q 0,122 / 0,097). Par rapport à l'instrument nu (fiche SOL : 2 792, 4 695) : 1 conservé, 1 disparu, 1 apparu.
 
 ## Trompette + harmon
 
@@ -68,7 +68,7 @@ source: Validation/variantes.json (2026-12-02, 5000 tirages)
 
 | Zone hors SOL | Note | Statut | Corpus | q N2 ±6 · ±12 |
 |---|---|---|---|---|
-| **2 792 Hz** | Fa7 | probable | Xsamples + ZSamples | 0,136 · 0,095 |
+| **2 792 Hz** | Fa7 | probable | Xsamples + ZSamples | 0,124 · 0,097 |
 
 | Instrument nu | → variante |
 |---|---|
@@ -76,7 +76,7 @@ source: Validation/variantes.json (2026-12-02, 5000 tirages)
 | 2 792 Hz | disparu |
 | — | apparu : 3 134 Hz |
 
-**Lecture.** **2 792 Hz (Fa7)**, absent de SOL, est commun à Xsamples et ZSamples : **probable hors SOL** (q 0,136 / 0,095). 3 134 Hz : ce formant n'existe pas dans l'autre exemplaire enregistré, qui l'aurait pourtant montré. C'est une propriété de **cette** sourdine-là, pas du type de sourdine. Par rapport à l'instrument nu (fiche SOL : 2 792, 4 695) : 1 conservé, 1 disparu, 1 apparu.
+**Lecture.** **2 792 Hz (Fa7)**, absent de SOL, est commun à Xsamples et ZSamples : **probable hors SOL** (q 0,124 / 0,097). 3 134 Hz : ce formant n'existe pas dans l'autre exemplaire enregistré, qui l'aurait pourtant montré. C'est une propriété de **cette** sourdine-là, pas du type de sourdine. Par rapport à l'instrument nu (fiche SOL : 2 792, 4 695) : 1 conservé, 1 disparu, 1 apparu.
 
 ## Trompette + sourdine sèche
 
@@ -147,4 +147,4 @@ source: Validation/variantes.json (2026-12-02, 5000 tirages)
 ## Journal
 
 - **2026-10-23/24** — premières mesures (SOL, ZSamples) ; fiches suspendues (`_REPLICATION.md` § Sourdines : écart médian de 4 demi-tons entre corpus).
-- **2026-12-02** — mesures refaites depuis l'audio dans SOL, ZSamples, Xsamples et VO (`mesurer_variantes.py`), validation sous le protocole v1.3 § 9 (`Validation/variantes_validation.py`). Fiche générée.
+- **2026-12-03** — mesures refaites depuis l'audio dans SOL, ZSamples, Xsamples et VO (`mesurer_variantes.py`), validation sous le protocole v1.3 § 9 (`Validation/variantes_validation.py`). Fiche générée.

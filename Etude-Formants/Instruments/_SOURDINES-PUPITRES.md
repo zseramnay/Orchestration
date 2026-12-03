@@ -7,7 +7,7 @@
 
 ## Ce qui a été mesuré
 
-**29 configurations.** Elles ont toutes été remesurées depuis l'audio avec la méthode gelée
+**30 configurations.** Elles ont toutes été remesurées depuis l'audio avec la méthode gelée
 (`mesurer_variantes.py`). Seule une partie existe dans plus d'un corpus.
 
 | Groupe | Configurations | Corpus |
@@ -15,6 +15,7 @@
 | Sourdines de trompette | cup, harmon, sèche, wah ouvert, wah fermé | SOL, ZSamples ; Xsamples pour cup, harmon et sèche |
 | Sourdines de trombone ténor | cup, harmon, sèche, wah ouvert, wah fermé | SOL, ZSamples ; Xsamples pour cup |
 | Cor, tuba basse | sourdine sèche | SOL, ZSamples ; Xsamples pour le cor |
+| Cor bouché | bouché | SOL et Xsamples (à la main), ZSamples (sourdine de bouché fermée) |
 | Hautbois, basson | sourdine | SOL seul |
 | Violon, alto, violoncelle | sourdine, piombo | SOL, ZSamples, VO |
 | Contrebasse | sourdine (piombo : ZSamples seul) | SOL, ZSamples, VO |
@@ -27,8 +28,10 @@ Correspondance des noms entre banques :
 - **piombo** = *practice mute* (ZSamples) = *hotel mute* (VO).
 - Pour le violoncelle de ZSamples, on a pris la sourdine en caoutchouc.
 
-L'arbitrage du 24/10 reste en vigueur : bucket, whisper, cup fermé et cor bouché restent hors
-de l'étude.
+Le cor bouché a été ajouté le 03/12, à la demande de Yan Maresz. Dans ZSamples il n'existe qu'avec une
+sourdine de bouché (*stop mute* fermée) et non à la main : ce n'est donc pas tout à fait le
+même geste. Pour le reste, l'arbitrage du 24/10 reste en vigueur : bucket, whisper et cup
+fermé restent hors de l'étude.
 
 ## Le statut des formants
 
@@ -48,26 +51,26 @@ spectres, au même endroit, un renforcement de la force mesurée dans SOL.
 |---|---|---|
 | répliqué | 0 | — |
 | probable | **3** | **3** |
-| observé | 44 | — |
+| observé | 47 | — |
 | non retrouvé | **8** | — |
 
 **Les six résultats qui dépassent le hasard sont tous des cuivres :**
 
 | Variante | Zone | Corpus | q (N2 ±6 · ±12) |
 |---|---|---|---|
-| Trombone ténor + cup | **1 244 Hz** | SOL + Xsamples | < 0,001 · 0,095 |
-| Trombone ténor + sourdine sèche | **1 244 Hz** | SOL + ZSamples | < 0,001 · 0,095 |
-| Trombone ténor + wah ouvert | **2 091 Hz** | SOL + ZSamples | < 0,001 · 0,105 |
-| Trombone ténor + cup | 2 635 Hz, hors SOL | ZSamples + Xsamples | 0,131 · 0,095 |
-| Trompette + cup | 2 792 Hz, hors SOL | ZSamples + Xsamples | 0,131 · 0,095 |
-| Trompette + harmon | 2 792 Hz, hors SOL | ZSamples + Xsamples | 0,136 · 0,095 |
+| Trombone ténor + cup | **1 244 Hz** | SOL + Xsamples | < 0,001 · 0,097 |
+| Trombone ténor + sourdine sèche | **1 244 Hz** | SOL + ZSamples | < 0,001 · 0,097 |
+| Trombone ténor + wah ouvert | **2 091 Hz** | SOL + ZSamples | < 0,001 · 0,097 |
+| Trombone ténor + cup | 2 635 Hz, hors SOL | ZSamples + Xsamples | 0,124 · 0,097 |
+| Trompette + cup | 2 792 Hz, hors SOL | ZSamples + Xsamples | 0,122 · 0,097 |
+| Trompette + harmon | 2 792 Hz, hors SOL | ZSamples + Xsamples | 0,124 · 0,097 |
 
 Deux réserves s'appliquent à ce tableau.
 
 1. **Pris globalement, l'ensemble ne dépasse pas le hasard.** On compte 7 zones route A, pour
-   5,1 attendues sous N2 ±6 (p = 0,22) et 4,3 sous N2 ±12 (p = 0,13). Les succès sont
+   5,2 attendues sous N2 ±6 (p = 0,25) et 4,3 sous N2 ±12 (p = 0,13). Les succès sont
    localisés : le trombone, et dans une moindre mesure la trompette.
-2. **Les trois zones hors SOL ne passent que sous N2 ±12, et de justesse** (q = 0,095). Le
+2. **Les trois zones hors SOL ne passent que sous N2 ±12, et de justesse** (q = 0,097). Le
    protocole les dit probables, mais ce sont les plus fragiles du tableau.
 
 **Aucune sourdine de cordes, aucun bois et aucun pupitre** n'atteint « probable ». Le couple
@@ -119,6 +122,16 @@ disparaître : là encore, l'exemplaire compte.
 près pour le tuba (1 396 Hz contre 1 479 Hz pour l'instrument nu), et aucun n'est retrouvé
 ailleurs. Le 987 Hz et le 1 863 Hz du cor ont chacun un voisin dans ZSamples, à un demi-ton
 (1 046 et 1 759 Hz), mais aucun couple strict.
+
+**Cor bouché.** Aucun des trois formants du cor nu (739, 2 216 et 4 183 Hz) ne subsiste dans
+SOL. À leur place, trois nouveaux : 1 174, 2 487 et 4 695 Hz, tous observés, avec un ρ de 1,0,
+ce qui signifie que le pic suit entièrement la note. Le 2 487 Hz a un **candidat fragile au même
+point** dans Xsamples : c'est la seule trace d'accord. Le protocole ne la compte pas, mais elle
+interdit de dire que ce formant est propre à l'exemplaire. ZSamples, avec sa sourdine de bouché,
+donne autre chose (1 396 Hz). Les courbes de SOL et de ZSamples montrent aussi un fort relief
+vers 740–780 Hz, à l'endroit du formant du cor nu, que la méthode n'a pas retenu comme candidat.
+Hypothèse à tester à l'écoute : le bouché conserverait la région grave du cor et ajouterait une
+région vers 2,5 kHz.
 
 ### Cordes : la sourdine garde la caisse
 

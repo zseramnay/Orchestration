@@ -9,7 +9,7 @@ n_observe: 10
 n_non_retrouve: 1
 n_probable_hors_sol: 0
 genere_par: Scripts/v7-formants-2026/variantes_fiches.py
-source: Validation/variantes.json (2026-12-02, 5000 tirages)
+source: Validation/variantes.json (2026-12-03, 5000 tirages)
 ---
 
 # Violoncelle — sourdines et pupitres
@@ -63,7 +63,7 @@ source: Validation/variantes.json (2026-12-02, 5000 tirages)
 | Formant (SOL) | Note | Statut | Corpus au même point | q N2 ±6 · ±12 | Autre exemplaire |
 |---|---|---|---|---|---|
 | **587 Hz** | Ré5 | observé | SOL | — · — | ZSamples : hors domaine · VO : hors domaine |
-| **2 091 Hz** | Do7 | observé | SOL + VO | 0,188 · 0,159 | voisin à ≤ 1 demi-ton : VO 2 085 |
+| **2 091 Hz** | Do7 | observé | SOL + VO | 0,197 · 0,139 | voisin à ≤ 1 demi-ton : VO 2 085 |
 | **3 948 Hz** | Si7 | observé | SOL | — · — | voisin à ≤ 1 demi-ton : ZSamples 3 726 |
 
 | Instrument nu | → variante |
@@ -125,4 +125,4 @@ source: Validation/variantes.json (2026-12-02, 5000 tirages)
 ## Journal
 
 - **2026-10-23/24** — premières mesures (SOL, ZSamples) ; fiches suspendues (`_REPLICATION.md` § Sourdines : écart médian de 4 demi-tons entre corpus).
-- **2026-12-02** — mesures refaites depuis l'audio dans SOL, ZSamples, Xsamples et VO (`mesurer_variantes.py`), validation sous le protocole v1.3 § 9 (`Validation/variantes_validation.py`). Fiche générée.
+- **2026-12-03** — mesures refaites depuis l'audio dans SOL, ZSamples, Xsamples et VO (`mesurer_variantes.py`), validation sous le protocole v1.3 § 9 (`Validation/variantes_validation.py`). Fiche générée.

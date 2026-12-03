@@ -21,7 +21,10 @@ de clé d'appariement entre corpus (`statut_formants.cle`). Correspondances de s
   piombo = sordina_piombo (SOL) = practice_mute (ZSamples, métal au violoncelle)
          = hotel-mute (VO)
   sourdine (cordes) = con_sordino (ZSamples : caoutchouc au violoncelle ; VO con-sordino)
-Arbitrage du 24/10 conservé : bucket, whisper, cup fermé, bouché, etc. restent hors étude.
+  bouché = cor bouché : à la main dans SOL (Horn/stopped) et Xsamples (stopped) ; sourdine
+           de bouché fermée dans ZSamples (stop_mute_closed), seule disponible — ajouté le
+           03/12 à la demande de Yan Maresz
+Arbitrage du 24/10 conservé pour le reste : bucket, whisper, cup fermé, etc. restent hors étude.
 
 Sorties : Etude-Formants/Mesures/Variantes/<corpus>/<nom>.spectres.txt et <nom>.json
 
@@ -51,6 +54,9 @@ SOL = [
     ('Trombone ténor+wah ouvert',   'Trombone ténor', 'sourdine', B + '/Trombone+sordina_wah', 'ordinario_open'),
     ('Trombone ténor+wah fermé',    'Trombone ténor', 'sourdine', B + '/Trombone+sordina_wah', 'ordinario_closed'),
     ('Cor+sourdine sèche',          'Cor', 'sourdine', B + '/Horn+sordina', 'ordinario'),
+    # Cor bouché (main) : technique « stopped » du dossier Horn. Ajouté le 03/12 à la
+    # demande de Yan Maresz (levée de l'arbitrage du 24/10 pour le bouché seulement).
+    ('Cor bouché',                  'Cor', 'sourdine', B + '/Horn', 'stopped'),
     ('Tuba basse+sourdine sèche',   'Tuba basse', 'sourdine', B + '/Bass_Tuba+sordina', 'ordinario'),
     ('Hautbois+sourdine',           'Hautbois', 'sourdine', W + '/Oboe+sordina', 'ordinario'),
     ('Basson+sourdine',             'Basson', 'sourdine', W + '/Bassoon+sordina', 'ordinario'),
@@ -85,6 +91,8 @@ ZS = [  # (nom, base, dossier, techniques)
     ('Trombone ténor+wah ouvert', 'Trombone ténor', 'trombones/tenor_trombone', ['wahwah_stem_in_open']),
     ('Trombone ténor+wah fermé', 'Trombone ténor', 'trombones/tenor_trombone', ['wahwah_stem_in_closed']),
     ('Cor+sourdine sèche', 'Cor', 'horns/horn_in_f', ['straight_mute']),
+    # ZSamples n'a pas de bouché à la main : sourdine de bouché (stop mute) fermée.
+    ('Cor bouché', 'Cor', 'horns/horn_in_f', ['stop_mute_closed']),
     ('Tuba basse+sourdine sèche', 'Tuba basse', 'tubas/bass_tuba', STRAIGHT),
     ('Violon+sourdine', 'Violon', 'violin', ['con_sordino']),
     ('Violon+piombo', 'Violon', 'violin', ['practice_mute']),
@@ -105,6 +113,7 @@ XS = dict(corpus='Xsamples', sous='Xsamples ', extensions=['.aif'], separateurs=
               dict(nom='Trompette+sourdine sèche', base='Trompette', technique='straight', dossiers=['trumpet/straight_mute'], dyn_depuis='dossier'),
               dict(nom='Trombone ténor+cup', base='Trombone ténor', technique='cup', dossiers=['trombone/cup_open'], dyn_depuis='dossier'),
               dict(nom='Cor+sourdine sèche', base='Cor', technique='straight', dossiers=['french_horn/con_sord'], dyn_depuis='dossier'),
+              dict(nom='Cor bouché', base='Cor', technique='stopped', dossiers=['french_horn/stopped'], dyn_depuis='dossier'),
           ])
 VO = dict(corpus='VO', sous='VO', extensions=['.AIF', '.aif'], separateurs=['-'],
           dyn_alias={}, exclure=['NoPitch'], corriger_accord=True, configurations=[

@@ -9,7 +9,7 @@ n_observe: 4
 n_non_retrouve: 1
 n_probable_hors_sol: 0
 genere_par: Scripts/v7-formants-2026/variantes_fiches.py
-source: Validation/variantes.json (2026-12-02, 5000 tirages)
+source: Validation/variantes.json (2026-12-03, 5000 tirages)
 ---
 
 # Contrebasse — sourdines et pupitres
@@ -86,4 +86,4 @@ Formants retenus dans ZSamples (observés hors SOL, un seul corpus) : 783 Hz (So
 ## Journal
 
 - **2026-10-23/24** — premières mesures (SOL, ZSamples) ; fiches suspendues (`_REPLICATION.md` § Sourdines : écart médian de 4 demi-tons entre corpus).
-- **2026-12-02** — mesures refaites depuis l'audio dans SOL, ZSamples, Xsamples et VO (`mesurer_variantes.py`), validation sous le protocole v1.3 § 9 (`Validation/variantes_validation.py`). Fiche générée.
+- **2026-12-03** — mesures refaites depuis l'audio dans SOL, ZSamples, Xsamples et VO (`mesurer_variantes.py`), validation sous le protocole v1.3 § 9 (`Validation/variantes_validation.py`). Fiche générée.

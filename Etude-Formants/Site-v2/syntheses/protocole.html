@@ -9,7 +9,7 @@
 <body>
 <div class="bandeau"><h1>Le protocole figé</h1></div>
 <p class="fil"><a href="../index.html">Sommaire</a> › Synthèses</p>
-<h1>Protocole figé — version 1.3 (2 décembre 2026)</h1>
+<h1>Protocole figé — version 1.3.1 (3 décembre 2026)</h1>
 <p>Ce fichier fixe <strong>toutes</strong> les règles qui produisent un chiffre ou un statut publié. Il fait
 foi en cas de désaccord avec un autre document. <code>00-METHODE.md</code> garde la justification des
 choix ; ce fichier ne dit que <strong>ce qui est appliqué</strong>.</p>
@@ -290,7 +290,7 @@ et chiffres, générés), <strong>Interprétation acoustique</strong> (« compat
 validée). Les pourcentages de la méthode 12 s'écrivent <strong>« indice acoustique de fusion »</strong>.
 Toute fréquence publiée s'accompagne de sa note tempérée, car la résolution est d'un demi-ton.</p>
 <h2>9. Sourdines et pupitres — famille séparée (v1.3)</h2>
-<p><strong>Données.</strong> 29 configurations mesurées depuis l'audio par
+<p><strong>Données.</strong> 30 configurations mesurées depuis l'audio par
 <code>Scripts/v7-formants-2026/mesurer_variantes.py</code>, avec la chaîne des § 2–3 sans aucun
 changement (correction d'accord de VO comprise) :</p>
 <ul>
@@ -306,8 +306,10 @@ configuration (« Trompette+cup ») est la clé d'appariement entre corpus.</p>
 <li><strong>piombo</strong> = practice mute = hotel mute ;</li>
 <li><strong>sourdine</strong> de cordes = con sordino (caoutchouc au violoncelle de ZSamples).</li>
 </ul>
-<p>Pour le cor et le tuba de SOL, la sourdine non nommée est une sourdine sèche. Les sourdines
-écartées le 24/10 restent hors étude.</p>
+<p>Pour le cor et le tuba de SOL, la sourdine non nommée est une sourdine sèche. <strong>Cor bouché</strong>
+(v1.3.1) : à la main dans SOL (<code>Horn/stopped</code>) et Xsamples (<code>stopped</code>), sourdine de bouché
+fermée dans ZSamples (<code>stop_mute_closed</code>), seule disponible. Les autres sourdines écartées le
+24/10 restent hors étude.</p>
 <p><strong>Famille de tests séparée.</strong> Les zones route A des variantes ne sont <strong>pas</strong> ajoutées à
 celles des 22 instruments. Elles sont testées entre elles par
 <code>Validation/variantes_validation.py</code>, qui reprend <code>centres_etablis</code> et <code>statut</code> sans les
@@ -331,7 +333,8 @@ modifier :</p>
 retrouvé si les trois conditions suivantes sont réunies :</p>
 <ol>
 <li>il existe au moins un autre corpus pour cette variante ;</li>
-<li>aucun de ces corpus ne présente de valeur retenue à ≤ 1,05 demi-ton ;</li>
+<li>aucun de ces corpus ne présente de valeur retenue <strong>ni fragile</strong> (v1.3.1) à ≤ 1,05
+   demi-ton ;</li>
 <li><strong>chacun</strong> détecte (<code>retenu-cr</code> à ≤ 1,05 demi-ton) un renforcement injecté au même
    endroit, selon § 6.3 :
    - gaussienne log-fréquence de 1/3 d'octave ;
@@ -351,18 +354,18 @@ disparus ou apparus.</p>
 <li><code>construire_site.py</code> publie les pages <code>variantes/</code> et la synthèse ;</li>
 <li>le texte d'interprétation est dans <code>_SOURDINES-PUPITRES.md</code>.</li>
 </ul>
-<p><strong>Résultat à l'application</strong> (02/12/2026) :</p>
+<p><strong>Résultat à l'application</strong> (v1.3.1, 03/12/2026) :</p>
 <ul>
 <li>0 répliqué ;</li>
 <li><strong>3 probables</strong>, tous au trombone ténor : 1 244 Hz avec cup et avec sourdine sèche,
   2 091 Hz avec wah ouvert ;</li>
-<li><strong>3 probables hors SOL</strong> sous N2 ±12 seulement (q = 0,095) : trompette 2 792 Hz avec cup et
+<li><strong>3 probables hors SOL</strong> sous N2 ±12 seulement (q = 0,097) : trompette 2 792 Hz avec cup et
   avec harmon, trombone 2 635 Hz avec cup ;</li>
-<li>44 observés ;</li>
+<li>47 observés ;</li>
 <li><strong>8 non retrouvés</strong>.</li>
 </ul>
-<p>Globalement, la famille ne dépasse pas le hasard : 7 zones contre 5,1 attendues
-(p = 0,22 sous N2 ±6 ; p = 0,13 sous ±12).</p>
+<p>Globalement, la famille ne dépasse pas le hasard : 7 zones contre 5,2 attendues
+(p = 0,25 sous N2 ±6 ; p = 0,13 sous ±12).</p>
 <hr />
 <h2>Annexe A — état à l'application du § 5</h2>
 <p>Calculé le 02/12/2026 avant l'implémentation, puis <strong>retrouvé à l'identique</strong> par la chaîne
@@ -393,7 +396,7 @@ générée (v1.1).</p>
 </tr>
 </tbody>
 </table>
-<h2>Annexe B — empreintes (SHA-256, 16 premiers caractères), v1.3</h2>
+<h2>Annexe B — empreintes (SHA-256, 16 premiers caractères), v1.3.1</h2>
 <table>
 <thead>
 <tr>
@@ -465,17 +468,17 @@ générée (v1.1).</p>
 </tr>
 <tr>
 <td><code>Scripts/v7-formants-2026/mesurer_variantes.py</code></td>
-<td><code>be82f06685218f16</code></td>
-<td>nouveau (v1.3)</td>
+<td><code>908ccffe275af09e</code></td>
+<td>nouveau (v1.3) ; cor bouché (v1.3.1)</td>
 </tr>
 <tr>
 <td><code>Etude-Formants/Validation/variantes_validation.py</code></td>
-<td><code>12415fa2eb4a038e</code></td>
-<td>nouveau (v1.3)</td>
+<td><code>49edf4b7a0b31c27</code></td>
+<td>nouveau (v1.3) ; règle du fragile (v1.3.1)</td>
 </tr>
 <tr>
 <td><code>Scripts/v7-formants-2026/variantes_fiches.py</code></td>
-<td><code>0003b2f67914f260</code></td>
+<td><code>e3e973564cc6aca5</code></td>
 <td>nouveau (v1.3)</td>
 </tr>
 <tr>
@@ -492,7 +495,7 @@ des instruments sans formant dans SOL) → <code>statut_formants.py --tout --ecr
 <code>figures.py</code> → <code>fig_simplifiee.py</code> → <code>construire_site.py</code>. Variantes (§ 9) : <code>mesurer_variantes.py</code>
 → <code>Validation/variantes_validation.py</code> → <code>variantes_fiches.py</code> → <code>fig_variantes.py</code> (après
 <code>figures.py</code>, qui réécrit <code>figures.json</code>) → <code>construire_site.py</code>. Contrôle :
-<code>Reproduction/reproduire.py</code> (rapport <code>reproduction-2026-12-02-1942.md</code> : <strong>REPRODUIT</strong>, niveau
+<code>Reproduction/reproduire.py</code> (rapport <code>reproduction-2026-12-03-0806.md</code> : <strong>REPRODUIT</strong>, niveau
 2b compris).</p>
 <h2>Journal</h2>
 <ul>
@@ -541,6 +544,12 @@ des instruments sans formant dans SOL) → <code>statut_formants.py --tout --ecr
     REPRODUIT.</li>
 <li><strong>Archive.</strong> Les anciennes mesures restent en place comme archive, hors de la chaîne :
     <code>Mesures/SOL/variantes-*.json</code> du 23/10 et <code>Mesures/ZSamples/*+*.json</code> du 24/10.</li>
+<li><strong>1.3.1 — 2026-12-03.</strong> Le <strong>cor bouché</strong> est ajouté au § 9, à la demande de Yan Maresz :
+  SOL, Xsamples (à la main) et ZSamples (sourdine de bouché). La règle « non retrouvé » est
+  resserrée : un candidat <strong>fragile</strong> au même point dans l'autre corpus l'interdit. Ce
+  resserrement ne change aucun des 8 cas de la v1.3 ; il concerne le 2 487 Hz du cor bouché,
+  qui reste observé. Famille relancée (30 variantes) : aucun statut existant ne change, les q
+  bougent au millième (BH sur une famille plus grande).</li>
 </ul>
 <footer>Référence formantique de l'orchestre — Yan Maresz · page produite par <code>construire_site.py</code> depuis les fiches et <code>Resultats-v7/</code>.</footer>
 </body>

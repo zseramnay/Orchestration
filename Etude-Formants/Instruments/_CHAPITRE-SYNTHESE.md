@@ -423,7 +423,7 @@ second maximum est un effet de nuance : 67 % et 100 % des cellules au doux, 0 % 
 Le constat du 24/10 (dix-huit paires, écart médian de 4 demi-tons) est désormais **testé**
 (protocole § 9, `_SOURDINES-PUPITRES.md`) :
 
-- 29 sourdines et pupitres ont été remesurés dans quatre corpus ;
+- 30 sourdines et pupitres, cor bouché compris, ont été remesurés dans quatre corpus ;
 - **8 formants sont « non retrouvés »** : absents de l'autre exemplaire, qui les aurait pourtant
   montrés ;
 - prise globalement, la famille ne dépasse pas le hasard (7 zones contre 5 attendues).

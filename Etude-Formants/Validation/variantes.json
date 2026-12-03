@@ -1,5 +1,5 @@
 {
- "date": "2026-12-02",
+ "date": "2026-12-03",
  "graine": 20261202,
  "tirages": 5000,
  "seuil_q": 0.1,
@@ -14,8 +14,8 @@
    "fiche": 1244,
    "p_d6": 0.0001999600079984003,
    "q_d6": 0.00046657335199626744,
-   "p_d12": 0.04879024195160968,
-   "q_d12": 0.09490101979604079
+   "p_d12": 0.047390521895620874,
+   "q_d12": 0.09704725721522361
   },
   {
    "variante": "trombonetenorcup",
@@ -25,10 +25,10 @@
     "ZSamples"
    ],
    "fiche": null,
-   "p_d6": 0.09378124375124974,
-   "q_d6": 0.13129374125174964,
-   "p_d12": 0.0649870025994801,
-   "q_d12": 0.09490101979604079
+   "p_d6": 0.10617876424715057,
+   "q_d6": 0.12387522495500901,
+   "p_d12": 0.06938612277544491,
+   "q_d12": 0.09704725721522361
   },
   {
    "variante": "trombonetenorsourdineseche",
@@ -40,8 +40,8 @@
    "fiche": 1244,
    "p_d6": 0.0001999600079984003,
    "q_d6": 0.00046657335199626744,
-   "p_d12": 0.04879024195160968,
-   "q_d12": 0.09490101979604079
+   "p_d12": 0.05138972205558888,
+   "q_d12": 0.09704725721522361
   },
   {
    "variante": "trombonetenorwahouvert",
@@ -53,8 +53,8 @@
    "fiche": 2091,
    "p_d6": 0.0001999600079984003,
    "q_d6": 0.00046657335199626744,
-   "p_d12": 0.08958208358328335,
-   "q_d12": 0.1045124308471639
+   "p_d12": 0.08318336332733453,
+   "q_d12": 0.09704725721522361
   },
   {
    "variante": "trompettecup",
@@ -64,10 +64,10 @@
     "ZSamples"
    ],
    "fiche": null,
-   "p_d6": 0.07938412317536493,
-   "q_d6": 0.13129374125174964,
+   "p_d6": 0.06978604279144171,
+   "q_d6": 0.12212557488502299,
    "p_d12": 0.055188962207558485,
-   "q_d12": 0.09490101979604079
+   "q_d12": 0.09704725721522361
   },
   {
    "variante": "trompetteharmon",
@@ -77,10 +77,10 @@
     "ZSamples"
    ],
    "fiche": null,
-   "p_d6": 0.11677664467106579,
-   "q_d6": 0.1362394187829101,
-   "p_d12": 0.06778644271145771,
-   "q_d12": 0.09490101979604079
+   "p_d6": 0.10537892421515697,
+   "q_d6": 0.12387522495500901,
+   "p_d12": 0.0591881623675265,
+   "q_d12": 0.09704725721522361
   },
   {
    "variante": "violoncellesourdine",
@@ -90,30 +90,30 @@
     "VO"
    ],
    "fiche": 2091,
-   "p_d6": 0.1881623675264947,
-   "q_d6": 0.1881623675264947,
-   "p_d12": 0.15856828634273146,
-   "q_d12": 0.15856828634273143
+   "p_d6": 0.19696060787842432,
+   "q_d6": 0.19696060787842432,
+   "p_d12": 0.13897220555888823,
+   "q_d12": 0.13897220555888823
   }
  ],
  "tests": {
   "N2-d6": {
    "observe": 7,
-   "nul_moyenne": 5.0662,
+   "nul_moyenne": 5.1634,
    "nul_ic95": [
     2.0,
     9.0
    ],
-   "p": 0.22395520895820836
+   "p": 0.24495100979804038
   },
   "N2-d12": {
    "observe": 7,
-   "nul_moyenne": 4.258,
+   "nul_moyenne": 4.2894,
    "nul_ic95": [
     1.0,
     8.0
    ],
-   "p": 0.1261747650469906
+   "p": 0.13177364527094582
   }
  },
  "variantes": {
@@ -163,6 +163,7 @@
      "q_d6": null,
      "q_d12": null,
      "proches": {},
+     "fragiles": {},
      "injection": {}
     },
     {
@@ -178,6 +179,7 @@
      "q_d6": null,
      "q_d12": null,
      "proches": {},
+     "fragiles": {},
      "injection": {}
     }
    ],
@@ -238,6 +240,7 @@
      "q_d6": null,
      "q_d12": null,
      "proches": {},
+     "fragiles": {},
      "injection": {}
     }
    ],
@@ -466,6 +469,7 @@
      "q_d6": null,
      "q_d12": null,
      "proches": {},
+     "fragiles": {},
      "injection": {
       "ZSamples": {
        "resultat": "hors domaine",
@@ -496,6 +500,7 @@
      "q_d6": null,
      "q_d12": null,
      "proches": {},
+     "fragiles": {},
      "injection": {
       "ZSamples": {
        "resultat": "non détecté",
@@ -526,6 +531,7 @@
        2832
       ]
      },
+     "fragiles": {},
      "injection": {}
     },
     {
@@ -541,6 +547,7 @@
      "q_d6": null,
      "q_d12": null,
      "proches": {},
+     "fragiles": {},
      "injection": {
       "ZSamples": {
        "resultat": "non détecté",
@@ -629,6 +636,7 @@
      "q_d6": null,
      "q_d12": null,
      "proches": {},
+     "fragiles": {},
      "injection": {}
     }
    ],
@@ -706,6 +714,7 @@
      "q_d6": null,
      "q_d12": null,
      "proches": {},
+     "fragiles": {},
      "injection": {}
     },
     {
@@ -721,6 +730,7 @@
      "q_d6": null,
      "q_d12": null,
      "proches": {},
+     "fragiles": {},
      "injection": {}
     }
    ],
@@ -931,6 +941,7 @@
      "q_d6": null,
      "q_d12": null,
      "proches": {},
+     "fragiles": {},
      "injection": {
       "ZSamples": {
        "resultat": "détecté",
@@ -957,6 +968,7 @@
      "q_d6": null,
      "q_d12": null,
      "proches": {},
+     "fragiles": {},
      "injection": {
       "ZSamples": {
        "resultat": "détecté",
@@ -983,6 +995,7 @@
      "q_d6": null,
      "q_d12": null,
      "proches": {},
+     "fragiles": {},
      "injection": {
       "ZSamples": {
        "resultat": "détecté",
@@ -1022,6 +1035,178 @@
     ],
     "apparus": [
      1660
+    ]
+   },
+   "externes_seuls": {}
+  },
+  "corbouche": {
+   "nom": "Cor bouché",
+   "instrument": "Cor",
+   "groupe": "sourdine",
+   "corpus": {
+    "SOL": {
+     "n": 42,
+     "source": "FullSOL2020/Brass/Horn/stopped",
+     "rho": 1.0,
+     "pente": -11.3,
+     "formants": [
+      {
+       "hz": 2487,
+       "verdict": "retenu-cr",
+       "residu": 4.68,
+       "notes": 28
+      },
+      {
+       "hz": 1174,
+       "verdict": "retenu-cr",
+       "residu": 4.56,
+       "notes": 17
+      },
+      {
+       "hz": 4695,
+       "verdict": "retenu-cr",
+       "residu": 2.4,
+       "notes": 37
+      }
+     ]
+    },
+    "ZSamples": {
+     "n": 48,
+     "source": "horns/horn_in_f : stop_mute_closed",
+     "rho": 0.61,
+     "pente": -13.4,
+     "formants": [
+      {
+       "hz": 2958,
+       "verdict": "fragile-cr",
+       "residu": 5.41,
+       "notes": 17
+      },
+      {
+       "hz": 1396,
+       "verdict": "retenu-cr",
+       "residu": 3.75,
+       "notes": 11
+      }
+     ]
+    },
+    "Xsamples": {
+     "n": 24,
+     "source": "french_horn/stopped",
+     "rho": 0.61,
+     "pente": -6.3,
+     "formants": [
+      {
+       "hz": 2487,
+       "verdict": "fragile-cr",
+       "residu": 2.41,
+       "notes": 10
+      },
+      {
+       "hz": 4695,
+       "verdict": "rejeté",
+       "residu": 1.56,
+       "notes": 18
+      }
+     ]
+    }
+   },
+   "formants": [
+    {
+     "hz": 2487,
+     "residu": 4.68,
+     "notes": 28,
+     "route": "1 corpus",
+     "texte_route": "présent dans le seul corpus SOL",
+     "statut": "observé",
+     "corpus": [
+      "SOL"
+     ],
+     "q_d6": null,
+     "q_d12": null,
+     "proches": {},
+     "fragiles": {
+      "Xsamples": [
+       2487
+      ]
+     },
+     "injection": {}
+    },
+    {
+     "hz": 1174,
+     "residu": 4.56,
+     "notes": 17,
+     "route": "1 corpus",
+     "texte_route": "présent dans le seul corpus SOL",
+     "statut": "observé",
+     "corpus": [
+      "SOL"
+     ],
+     "q_d6": null,
+     "q_d12": null,
+     "proches": {},
+     "fragiles": {},
+     "injection": {
+      "ZSamples": {
+       "resultat": "non détecté",
+       "verdict": null,
+       "amplitude_db": 4.6
+      },
+      "Xsamples": {
+       "resultat": "hors domaine",
+       "domaine": [
+        2487,
+        5583
+       ]
+      }
+     }
+    },
+    {
+     "hz": 4695,
+     "residu": 2.4,
+     "notes": 37,
+     "route": "1 corpus",
+     "texte_route": "présent dans le seul corpus SOL",
+     "statut": "observé",
+     "corpus": [
+      "SOL"
+     ],
+     "q_d6": null,
+     "q_d12": null,
+     "proches": {},
+     "fragiles": {},
+     "injection": {
+      "ZSamples": {
+       "resultat": "non détecté",
+       "verdict": null,
+       "amplitude_db": 2.4
+      },
+      "Xsamples": {
+       "resultat": "non détecté",
+       "verdict": null,
+       "amplitude_db": 2.4
+      }
+     }
+    }
+   ],
+   "hors_sol": [],
+   "ordinario": {
+    "instrument": "Cor",
+    "formants_nu": [
+     739,
+     2216,
+     4183
+    ],
+    "conserves": [],
+    "disparus": [
+     739,
+     2216,
+     4183
+    ],
+    "apparus": [
+     2487,
+     1174,
+     4695
     ]
    },
    "externes_seuls": {}
@@ -1134,6 +1319,7 @@
        1759
       ]
      },
+     "fragiles": {},
      "injection": {}
     },
     {
@@ -1149,6 +1335,7 @@
      "q_d6": null,
      "q_d12": null,
      "proches": {},
+     "fragiles": {},
      "injection": {
       "ZSamples": {
        "resultat": "non détecté",
@@ -1179,6 +1366,7 @@
        1046
       ]
      },
+     "fragiles": {},
      "injection": {}
     }
    ],
@@ -1238,6 +1426,7 @@
      "q_d6": null,
      "q_d12": null,
      "proches": {},
+     "fragiles": {},
      "injection": {}
     }
    ],
@@ -1349,12 +1538,13 @@
       "Xsamples"
      ],
      "q_d6": 0.00046657335199626744,
-     "q_d12": 0.09490101979604079,
+     "q_d12": 0.09704725721522361,
      "proches": {
       "Xsamples": [
        1244
       ]
      },
+     "fragiles": {},
      "injection": {}
     },
     {
@@ -1370,6 +1560,7 @@
      "q_d6": null,
      "q_d12": null,
      "proches": {},
+     "fragiles": {},
      "injection": {
       "ZSamples": {
        "resultat": "non détecté",
@@ -1396,6 +1587,7 @@
      "q_d6": null,
      "q_d12": null,
      "proches": {},
+     "fragiles": {},
      "injection": {
       "ZSamples": {
        "resultat": "non détecté",
@@ -1417,8 +1609,8 @@
       "Xsamples",
       "ZSamples"
      ],
-     "q_d6": 0.13129374125174964,
-     "q_d12": 0.09490101979604079,
+     "q_d6": 0.12387522495500901,
+     "q_d12": 0.09704725721522361,
      "statut": "probable"
     }
    ],
@@ -1514,6 +1706,7 @@
      "q_d6": null,
      "q_d12": null,
      "proches": {},
+     "fragiles": {},
      "injection": {
       "ZSamples": {
        "resultat": "non détecté",
@@ -1539,6 +1732,7 @@
        3517
       ]
      },
+     "fragiles": {},
      "injection": {}
     }
    ],
@@ -1646,6 +1840,7 @@
      "q_d6": null,
      "q_d12": null,
      "proches": {},
+     "fragiles": {},
      "injection": {
       "ZSamples": {
        "resultat": "non détecté",
@@ -1666,12 +1861,13 @@
       "ZSamples"
      ],
      "q_d6": 0.00046657335199626744,
-     "q_d12": 0.09490101979604079,
+     "q_d12": 0.09704725721522361,
      "proches": {
       "ZSamples": [
        1244
       ]
      },
+     "fragiles": {},
      "injection": {}
     },
     {
@@ -1687,6 +1883,7 @@
      "q_d6": null,
      "q_d12": null,
      "proches": {},
+     "fragiles": {},
      "injection": {
       "ZSamples": {
        "resultat": "non détecté",
@@ -1798,6 +1995,7 @@
      "q_d6": null,
      "q_d12": null,
      "proches": {},
+     "fragiles": {},
      "injection": {
       "ZSamples": {
        "resultat": "détecté",
@@ -1909,6 +2107,7 @@
      "q_d6": null,
      "q_d12": null,
      "proches": {},
+     "fragiles": {},
      "injection": {
       "ZSamples": {
        "resultat": "détecté",
@@ -1929,12 +2128,13 @@
       "ZSamples"
      ],
      "q_d6": 0.00046657335199626744,
-     "q_d12": 0.1045124308471639,
+     "q_d12": 0.09704725721522361,
      "proches": {
       "ZSamples": [
        2091
       ]
      },
+     "fragiles": {},
      "injection": {}
     },
     {
@@ -1954,6 +2154,7 @@
        3726
       ]
      },
+     "fragiles": {},
      "injection": {}
     }
    ],
@@ -2072,18 +2273,15 @@
      "q_d6": null,
      "q_d12": null,
      "proches": {},
-     "injection": {
-      "ZSamples": {
-       "resultat": "non détecté",
-       "verdict": "fragile-cr",
-       "amplitude_db": 6.0
-      },
-      "Xsamples": {
-       "resultat": "détecté",
-       "verdict": "retenu-cr",
-       "amplitude_db": 6.0
-      }
-     }
+     "fragiles": {
+      "ZSamples": [
+       3517
+      ],
+      "Xsamples": [
+       3517
+      ]
+     },
+     "injection": {}
     },
     {
      "hz": 4974,
@@ -2098,6 +2296,7 @@
      "q_d6": null,
      "q_d12": null,
      "proches": {},
+     "fragiles": {},
      "injection": {
       "ZSamples": {
        "resultat": "non détecté",
@@ -2119,8 +2318,8 @@
       "Xsamples",
       "ZSamples"
      ],
-     "q_d6": 0.13129374125174964,
-     "q_d12": 0.09490101979604079,
+     "q_d6": 0.12212557488502299,
+     "q_d12": 0.09704725721522361,
      "statut": "probable"
     }
    ],
@@ -2241,6 +2440,7 @@
        4974
       ]
      },
+     "fragiles": {},
      "injection": {}
     },
     {
@@ -2256,6 +2456,7 @@
      "q_d6": null,
      "q_d12": null,
      "proches": {},
+     "fragiles": {},
      "injection": {
       "ZSamples": {
        "resultat": "détecté",
@@ -2277,8 +2478,8 @@
       "Xsamples",
       "ZSamples"
      ],
-     "q_d6": 0.1362394187829101,
-     "q_d12": 0.09490101979604079,
+     "q_d6": 0.12387522495500901,
+     "q_d12": 0.09704725721522361,
      "statut": "probable"
     }
    ],
@@ -2407,6 +2608,7 @@
      "q_d6": null,
      "q_d12": null,
      "proches": {},
+     "fragiles": {},
      "injection": {
       "ZSamples": {
        "resultat": "détecté",
@@ -2505,6 +2707,7 @@
      "q_d6": null,
      "q_d12": null,
      "proches": {},
+     "fragiles": {},
      "injection": {
       "ZSamples": {
        "resultat": "détecté",
@@ -2526,6 +2729,7 @@
      "q_d6": null,
      "q_d12": null,
      "proches": {},
+     "fragiles": {},
      "injection": {
       "ZSamples": {
        "resultat": "non détecté",
@@ -2608,6 +2812,7 @@
      "q_d6": null,
      "q_d12": null,
      "proches": {},
+     "fragiles": {},
      "injection": {
       "ZSamples": {
        "resultat": "non détecté",
@@ -2717,6 +2922,7 @@
        1318
       ]
      },
+     "fragiles": {},
      "injection": {}
     },
     {
@@ -2732,6 +2938,7 @@
      "q_d6": null,
      "q_d12": null,
      "proches": {},
+     "fragiles": {},
      "injection": {
       "ZSamples": {
        "resultat": "hors domaine",
@@ -2755,6 +2962,7 @@
      "q_d6": null,
      "q_d12": null,
      "proches": {},
+     "fragiles": {},
      "injection": {
       "ZSamples": {
        "resultat": "hors domaine",
@@ -2833,6 +3041,7 @@
      "q_d6": null,
      "q_d12": null,
      "proches": {},
+     "fragiles": {},
      "injection": {}
     },
     {
@@ -2848,6 +3057,7 @@
      "q_d6": null,
      "q_d12": null,
      "proches": {},
+     "fragiles": {},
      "injection": {}
     }
    ],
@@ -3091,6 +3301,7 @@
      "q_d6": null,
      "q_d12": null,
      "proches": {},
+     "fragiles": {},
      "injection": {
       "ZSamples": {
        "resultat": "détecté",
@@ -3117,6 +3328,7 @@
      "q_d6": null,
      "q_d12": null,
      "proches": {},
+     "fragiles": {},
      "injection": {
       "ZSamples": {
        "resultat": "hors domaine",
@@ -3209,6 +3421,7 @@
      "q_d6": null,
      "q_d12": null,
      "proches": {},
+     "fragiles": {},
      "injection": {}
     },
     {
@@ -3224,6 +3437,7 @@
      "q_d6": null,
      "q_d12": null,
      "proches": {},
+     "fragiles": {},
      "injection": {}
     }
    ],
@@ -3305,6 +3519,7 @@
      "q_d6": null,
      "q_d12": null,
      "proches": {},
+     "fragiles": {},
      "injection": {}
     },
     {
@@ -3320,6 +3535,7 @@
      "q_d6": null,
      "q_d12": null,
      "proches": {},
+     "fragiles": {},
      "injection": {}
     }
    ],
@@ -3462,6 +3678,7 @@
      "q_d6": null,
      "q_d12": null,
      "proches": {},
+     "fragiles": {},
      "injection": {
       "ZSamples": {
        "resultat": "détecté",
@@ -3492,6 +3709,7 @@
        3721
       ]
      },
+     "fragiles": {},
      "injection": {}
     },
     {
@@ -3507,6 +3725,7 @@
      "q_d6": null,
      "q_d12": null,
      "proches": {},
+     "fragiles": {},
      "injection": {
       "ZSamples": {
        "resultat": "non détecté",
@@ -3533,6 +3752,7 @@
      "q_d6": null,
      "q_d12": null,
      "proches": {},
+     "fragiles": {},
      "injection": {
       "ZSamples": {
        "resultat": "non détecté",
@@ -3693,13 +3913,14 @@
       "SOL",
       "VO"
      ],
-     "q_d6": 0.1881623675264947,
-     "q_d12": 0.15856828634273143,
+     "q_d6": 0.19696060787842432,
+     "q_d12": 0.13897220555888823,
      "proches": {
       "VO": [
        2085
       ]
      },
+     "fragiles": {},
      "injection": {}
     },
     {
@@ -3715,6 +3936,7 @@
      "q_d6": null,
      "q_d12": null,
      "proches": {},
+     "fragiles": {},
      "injection": {
       "ZSamples": {
        "resultat": "hors domaine",
@@ -3749,6 +3971,7 @@
        3726
       ]
      },
+     "fragiles": {},
      "injection": {}
     }
    ],

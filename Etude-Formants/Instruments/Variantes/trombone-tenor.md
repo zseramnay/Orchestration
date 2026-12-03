@@ -9,7 +9,7 @@ n_observe: 7
 n_non_retrouve: 2
 n_probable_hors_sol: 1
 genere_par: Scripts/v7-formants-2026/variantes_fiches.py
-source: Validation/variantes.json (2026-12-02, 5000 tirages)
+source: Validation/variantes.json (2026-12-03, 5000 tirages)
 ---
 
 # Trombone ténor — sourdines
@@ -36,13 +36,13 @@ source: Validation/variantes.json (2026-12-02, 5000 tirages)
 
 | Formant (SOL) | Note | Statut | Corpus au même point | q N2 ±6 · ±12 | Autre exemplaire |
 |---|---|---|---|---|---|
-| **1 244 Hz** | Ré♯6 | probable | SOL + Xsamples | < 0,001 · 0,095 | voisin à ≤ 1 demi-ton : Xsamples 1 244 |
+| **1 244 Hz** | Ré♯6 | probable | SOL + Xsamples | < 0,001 · 0,097 | voisin à ≤ 1 demi-ton : Xsamples 1 244 |
 | **2 091 Hz** | Do7 | observé | SOL | — · — | ZSamples : non détecté · Xsamples : non détecté |
 | **4 432 Hz** | Do♯8 | observé | SOL | — · — | ZSamples : non détecté · Xsamples : détecté |
 
 | Zone hors SOL | Note | Statut | Corpus | q N2 ±6 · ±12 |
 |---|---|---|---|---|
-| **2 635 Hz** | Mi7 | probable | Xsamples + ZSamples | 0,131 · 0,095 |
+| **2 635 Hz** | Mi7 | probable | Xsamples + ZSamples | 0,124 · 0,097 |
 
 | Instrument nu | → variante |
 |---|---|
@@ -53,7 +53,7 @@ source: Validation/variantes.json (2026-12-02, 5000 tirages)
 | — | apparu : 1 244 Hz |
 | — | apparu : 4 432 Hz |
 
-**Lecture.** **1 244 Hz (Ré♯6)** est retrouvé dans Xsamples au même point de grille et dépasse le hasard (q < 0,001 sous N2 ±6, 0,095 sous ±12) : **probable**. **2 635 Hz (Mi7)**, absent de SOL, est commun à Xsamples et ZSamples : **probable hors SOL** (q 0,131 / 0,095). Par rapport à l'instrument nu (fiche SOL : 830, 1 567, 2 091, 3 134) : 1 conservé, 3 disparus, 2 apparus.
+**Lecture.** **1 244 Hz (Ré♯6)** est retrouvé dans Xsamples au même point de grille et dépasse le hasard (q < 0,001 sous N2 ±6, 0,097 sous ±12) : **probable**. **2 635 Hz (Mi7)**, absent de SOL, est commun à Xsamples et ZSamples : **probable hors SOL** (q 0,124 / 0,097). Par rapport à l'instrument nu (fiche SOL : 830, 1 567, 2 091, 3 134) : 1 conservé, 3 disparus, 2 apparus.
 
 ## Trombone ténor + harmon
 
@@ -90,7 +90,7 @@ source: Validation/variantes.json (2026-12-02, 5000 tirages)
 
 | Formant (SOL) | Note | Statut | Corpus au même point | q N2 ±6 · ±12 | Autre exemplaire |
 |---|---|---|---|---|---|
-| **1 244 Hz** | Ré♯6 | probable | SOL + ZSamples | < 0,001 · 0,095 | voisin à ≤ 1 demi-ton : ZSamples 1 244 |
+| **1 244 Hz** | Ré♯6 | probable | SOL + ZSamples | < 0,001 · 0,097 | voisin à ≤ 1 demi-ton : ZSamples 1 244 |
 | **2 348 Hz** | Ré7 | observé | SOL | — · — | ZSamples : non détecté |
 | **3 517 Hz** | La7 | observé | SOL | — · — | ZSamples : non détecté |
 
@@ -104,7 +104,7 @@ source: Validation/variantes.json (2026-12-02, 5000 tirages)
 | — | apparu : 1 244 Hz |
 | — | apparu : 3 517 Hz |
 
-**Lecture.** **1 244 Hz (Ré♯6)** est retrouvé dans ZSamples au même point de grille et dépasse le hasard (q < 0,001 sous N2 ±6, 0,095 sous ±12) : **probable**. Par rapport à l'instrument nu (fiche SOL : 830, 1 567, 2 091, 3 134) : 0 conservé, 4 disparus, 3 apparus.
+**Lecture.** **1 244 Hz (Ré♯6)** est retrouvé dans ZSamples au même point de grille et dépasse le hasard (q < 0,001 sous N2 ±6, 0,097 sous ±12) : **probable**. Par rapport à l'instrument nu (fiche SOL : 830, 1 567, 2 091, 3 134) : 0 conservé, 4 disparus, 3 apparus.
 
 ## Trombone ténor + wah fermé
 
@@ -140,7 +140,7 @@ source: Validation/variantes.json (2026-12-02, 5000 tirages)
 | Formant (SOL) | Note | Statut | Corpus au même point | q N2 ±6 · ±12 | Autre exemplaire |
 |---|---|---|---|---|---|
 | **1 479 Hz** | Fa♯6 | non retrouvé | SOL | — · — | absent de ZSamples, qui l'aurait vu à 7,4 dB |
-| **2 091 Hz** | Do7 | probable | SOL + ZSamples | < 0,001 · 0,105 | voisin à ≤ 1 demi-ton : ZSamples 2 091 |
+| **2 091 Hz** | Do7 | probable | SOL + ZSamples | < 0,001 · 0,097 | voisin à ≤ 1 demi-ton : ZSamples 2 091 |
 | **3 948 Hz** | Si7 | observé | SOL | — · — | voisin à ≤ 1 demi-ton : ZSamples 3 726 |
 
 | Instrument nu | → variante |
@@ -151,9 +151,9 @@ source: Validation/variantes.json (2026-12-02, 5000 tirages)
 | 3 134 Hz | disparu |
 | — | apparu : 3 948 Hz |
 
-**Lecture.** **2 091 Hz (Do7)** est retrouvé dans ZSamples au même point de grille et dépasse le hasard (q < 0,001 sous N2 ±6, 0,105 sous ±12) : **probable**. 1 479 Hz : ce formant n'existe pas dans l'autre exemplaire enregistré, qui l'aurait pourtant montré. C'est une propriété de **cette** sourdine-là, pas du type de sourdine. Par rapport à l'instrument nu (fiche SOL : 830, 1 567, 2 091, 3 134) : 2 conservés, 2 disparus, 1 apparu.
+**Lecture.** **2 091 Hz (Do7)** est retrouvé dans ZSamples au même point de grille et dépasse le hasard (q < 0,001 sous N2 ±6, 0,097 sous ±12) : **probable**. 1 479 Hz : ce formant n'existe pas dans l'autre exemplaire enregistré, qui l'aurait pourtant montré. C'est une propriété de **cette** sourdine-là, pas du type de sourdine. Par rapport à l'instrument nu (fiche SOL : 830, 1 567, 2 091, 3 134) : 2 conservés, 2 disparus, 1 apparu.
 
 ## Journal
 
 - **2026-10-23/24** — premières mesures (SOL, ZSamples) ; fiches suspendues (`_REPLICATION.md` § Sourdines : écart médian de 4 demi-tons entre corpus).
-- **2026-12-02** — mesures refaites depuis l'audio dans SOL, ZSamples, Xsamples et VO (`mesurer_variantes.py`), validation sous le protocole v1.3 § 9 (`Validation/variantes_validation.py`). Fiche générée.
+- **2026-12-03** — mesures refaites depuis l'audio dans SOL, ZSamples, Xsamples et VO (`mesurer_variantes.py`), validation sous le protocole v1.3 § 9 (`Validation/variantes_validation.py`). Fiche générée.

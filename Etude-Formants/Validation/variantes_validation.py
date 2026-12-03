@@ -16,8 +16,8 @@ Pour chaque formant retenu d'une variante SOL :
      des zones route A des variantes (portées par SOL ou hors SOL), comme
      `permutation_5corpus.py` ;
   3. statut — répliqué (≥ 3 corpus) / probable (q ≤ 0,10 sous N2 ±6 ou ±12) / observé ;
-  4. « non retrouvé » — formant observé, AUCUNE valeur à ≤ 1,05 demi-ton dans les
-     autres corpus qui ont enregistré la même sourdine, ALORS QUE chacun d'eux aurait
+  4. « non retrouvé » — formant observé, AUCUNE valeur retenue ni fragile (v1.3.1) à
+     ≤ 1,05 demi-ton dans les autres corpus qui ont enregistré la même sourdine, ALORS QUE chacun d'eux aurait
      détecté un renforcement de même force au même endroit : injection d'une gaussienne
      de 1/3 d'octave d'amplitude égale au résidu mesuré dans SOL (min. 2 dB), chaîne
      inchangée (`marge_detection.injecter/detecte`). C'est le constat du 24/10
@@ -219,8 +219,14 @@ def main():
             else:
                 st = 'observé'
             proches = {c: [g for g in C[c].get(k, []) if dt(g, f0) <= TOL] for c in ext}
+            # v1.3.1 : un candidat FRAGILE au même endroit dans l'autre corpus interdit
+            # « non retrouvé » (l'autre exemplaire montre quelque chose là, sous le seuil).
+            fragiles = {c: [x['hz'] for x in m['corpus'][c]['formants']
+                            if str(x['verdict']).startswith('fragile') and dt(x['hz'], f0) <= TOL]
+                        for c in ext}
             inj = {}
-            if st == 'observé' and ext and not any(proches.values()) and not o.sans_injection:
+            if (st == 'observé' and ext and not any(proches.values())
+                    and not any(fragiles.values()) and not o.sans_injection):
                 amp = max(AMP_MIN, round(float(f.get('residu') or 0), 1))
                 for c in ext:
                     inj[c] = injection(meta, k, c, f0, amp)
@@ -231,6 +237,7 @@ def main():
                                corpus=z['corpus'] if z else ['SOL'],
                                q_d6=z['q_d6'] if z else None, q_d12=z['q_d12'] if z else None,
                                proches={c: v for c, v in proches.items() if v},
+                               fragiles={c: v for c, v in fragiles.items() if v},
                                injection=inj))
         hors = [dict(hz=x['hz'], corpus=x['corpus'], q_d6=x['q_d6'], q_d12=x['q_d12'],
                      statut='probable' if min(x['q_d6'], x['q_d12']) <= SP.SEUIL_Q
