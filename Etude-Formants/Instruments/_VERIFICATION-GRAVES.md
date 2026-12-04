@@ -211,7 +211,7 @@ Les quatre tests sont des scripts courts sur données déjà présentes, sans re
 
 | Test | Entrée |
 |---|---|
-| Quantification en bins | `Etude-Formants/Resultats/formants_*_v3.csv` |
+| Quantification en bins | `Historique/v1-v6/Etude-Formants/Resultats/formants_*_v3.csv` |
 | ρ(cep-160, f0) par instrument | `Etude-Formants/Analyses_formants-mai26/*_formant_results.csv` |
 | Croisement des quatre sources | les deux ci-dessus + front matter des fiches |
 | Corroboration LPC / cepstre-80 | idem |

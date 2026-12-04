@@ -51,7 +51,7 @@ RACINE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file_
 ETUDE = os.path.join(RACINE, 'Etude-Formants')
 SORTIE = os.path.join(ETUDE, 'Site-v2', 'figures')
 
-# ─── zones vocaliques de la V1 (Scripts/v6-html-docx/common.py) ─────────────
+# ─── zones vocaliques de la V1 (Historique/v1-v6/Scripts/v6-html-docx/common.py) ─────────────
 ZONES = [(100, 400, '#DCEEFB', 'u (oo)', 'Profondeur'),
          (400, 600, '#D5ECD5', 'o (oh)', 'Plénitude'),
          (600, 800, '#FDE8CE', 'å (aw)', 'Transition'),

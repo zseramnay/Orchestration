@@ -304,7 +304,7 @@ générée (v1.1).
 | `Scripts/v7-formants-2026/exporter_csv.py` | `1eeba39030526ab5` | |
 | `Scripts/v7-site/construire_site.py` | `95f4fd93a5f83ba0` | pages `variantes/` (v1.3) ; page de revérification (v1.3.2, suite) |
 | `Scripts/v7-site/figures.py` | `9c1d77f7d07f548b` | |
-| `Scripts/v7-site/fig_simplifiee.py` | `fac77aa7b65d4fa6` | |
+| `Scripts/v7-site/fig_simplifiee.py` | `09a194ef77d289a7` | commentaire de chemin (rangement 04/12) |
 | `Etude-Formants/Validation/permutation_5corpus.py` | `113e4e23f094d247` | |
 | `Etude-Formants/Validation/route_b_nul.py` | `659cdc3e7c6bb924` | |
 | `Etude-Formants/Validation/marge_detection.py` | `521e16ec58ddc051` | nouveau (v1.2) |
@@ -325,7 +325,7 @@ des instruments sans formant dans SOL) → `statut_formants.py --tout --ecrire` 
 `figures.py` → `fig_simplifiee.py` → `construire_site.py`. Variantes (§ 9) : `mesurer_variantes.py`
 → `Validation/variantes_validation.py` → `variantes_fiches.py` → `fig_variantes.py` (après
 `figures.py`, qui réécrit `figures.json`) → `construire_site.py`. Contrôle :
-`Reproduction/reproduire.py` (rapport `reproduction-2026-12-04-1639.md` : **REPRODUIT**, niveau
+`Reproduction/reproduire.py` (rapport `reproduction-2026-12-04-1654.md` : **REPRODUIT**, niveau
 2b compris ; seul écart, un arrondi de 1 Hz déjà connu sur VO / trombone basse). Les fiches des
 22 instruments passent ensuite par `propager_fiches.py`.
 
@@ -410,3 +410,8 @@ des instruments sans formant dans SOL) → `statut_formants.py --tout --ecrire` 
     ZSamples retient 783, 1 759 et 2 487 Hz, et non « aucun ».
   - **Site.** Page « Trois conclusions de l'ancienne étude, revérifiées » ajoutée, site
     reconstruit.
+- **Rangement — 2026-12-04.** Les dossiers de l'étude antérieure (v1 à v6, « travail fall
+  2026 », audits, conversations) sont déplacés dans `Historique/` (voir son `LISEZMOI.md`).
+  Aucun n'était lu par la chaîne. L'Action manuelle `build.yml`, qui reconstruisait le docx v6,
+  y est rangée aussi. Chemins mis à jour dans les textes ; seul un commentaire change dans
+  `fig_simplifiee.py`.

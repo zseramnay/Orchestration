@@ -24,7 +24,7 @@ donnees: Etude-Formants/Mesures/Reverification-anciennes/
 
 ### Ce qui était affirmé
 
-L'ancienne synthèse (`Scripts/v4-html-docx-enriched/build_synthese_html_docx.py`) plaçait le
+L'ancienne synthèse (`Historique/v1-v6/Scripts/v4-html-docx-enriched/build_synthese_html_docx.py`) plaçait le
 F1 de onze instruments dans 377–506 Hz et y voyait « la base acoustique des doublures les plus
 admises ». Les membres nommés : cor 388, saxophone alto 398, cor anglais 452, clarinette en Si♭
 463, basson 495, violon 506 Hz. Le saxophone n'est pas dans l'étude actuelle.
@@ -89,7 +89,7 @@ une « voyelle commune » mesurée.
 
 ### Ce qui était affirmé
 
-L'audit de juin 2026 (`Audits and resume/260601-AUDIT_et_MISES_A_JOUR.md`) notait :
+L'audit de juin 2026 (`Historique/audits/Audits and resume/260601-AUDIT_et_MISES_A_JOUR.md`) notait :
 LPC-F1 = 1 126 Hz ≈ Fp = 1 134 Hz, « cas unique de convergence des trois métriques ». Le
 troisième chiffre de ce même audit, le cepstre (Cep-80), valait **1 443 Hz**, soit 4,4 demi-tons
 plus haut. Il n'y avait donc que **deux** valeurs concordantes. La convergence vraiment triple

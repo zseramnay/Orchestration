@@ -16,7 +16,7 @@ et du 23–25 octobre 2026, où la méthode a été refondue, corrigée, puis é
 ## Ne pas repartir de la transcription
 
 Une transcription complète de ces sessions existe, dans
-`Etude-Formants/Conversations/`. **Elle ne doit pas servir d'amorce** : 673 Ko pour la version
+`Historique/conversations/Conversations/`. **Elle ne doit pas servir d'amorce** : 673 Ko pour la version
 lisible, et surtout elle est chronologique, donc elle contient toutes les conclusions
 intermédiaires qui ont ensuite été réfutées. Elle sert à l'archéologie — retrouver *pourquoi*
 une décision a été prise — jamais à transmettre l'état du travail.
@@ -269,6 +269,6 @@ l'étude, les fichiers « NoPitch », et les sourdines qui n'y figurent pas déj
 | `Documents/Instrumental_formants/VO` | 1 938 `.AIF` | corpus 5 |
 | `Documents/Instrumental_formants/VN` | 1 034 `.wav` + extraits `/Volumes/Samps/VSL/` | corpus 6, **VSL** |
 | `Etude-Formants/Analyses_formants-mai26` | 45 CSV **par note** : LPC, cepstre 40/80/160 | route B ; proxy exact de l'ancien pipeline |
-| `Etude-Formants/Resultats/formants_*_v3.csv` | l'ancien pipeline | archive ; toutes les valeurs sont des centres de bin |
+| `Historique/v1-v6/Etude-Formants/Resultats/formants_*_v3.csv` | l'ancien pipeline | archive ; toutes les valeurs sont des centres de bin |
 | `Etude-Formants/Formants-Francais/` | voyelles Calliope (Tubach 1989) | carte vocalique. **F1 code l'aperture et presque rien d'autre** — 308 Hz pour /i/, 315 pour /u/, 684 pour /a/ chez l'homme. Il faut le couple (F1, F2) et le seuil de 3,5 Bark |
-| `Etude-Formants/Conversations/` | transcriptions, export par `Scripts/exporter_conversation.py` | archéologie **seulement** — ne pas utiliser comme amorce |
+| `Historique/conversations/Conversations/` | transcriptions, export par `Historique/v1-v6/Scripts/exporter_conversation.py` | archéologie **seulement** — ne pas utiliser comme amorce |

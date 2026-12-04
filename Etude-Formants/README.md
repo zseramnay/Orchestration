@@ -45,10 +45,14 @@ Etude-Formants/
 │
 ├── Analyses_formants-mai26/     45 CSV par note : LPC, cepstre 40/80/160
 ├── Formants-Francais/           voyelles Calliope (Tubach 1989)
-├── Resultats/ · Resultats-anciens/   l'ancien pipeline — archive
-├── Versions-html-and-docx/      les versions publiées, v1 à v6
-├── Conversations/               transcriptions — archéologie, pas amorce
-└── Archives/                    périmé, à supprimer quand vous voulez
+├── Mesures/Variantes/ · Instruments/Variantes/   sourdines et pupitres (protocole § 9)
+├── Validation/ · Reproduction/  tests contre le hasard ; contrôle de la chaîne
+├── Resultats-v7/ · Site-v2/     CSV publiés ; site publié par GitHub Pages
+└── Archives/                    états intermédiaires de l'étude actuelle
+
+L'ancien pipeline (Resultats/, Resultats-anciens/, Versions-html-and-docx/ v1 à v6, scripts
+v1 à v6), la première étude (« travail fall 2026 »), les audits et les conversations sont
+rangés depuis le 04/12/2026 dans `../Historique/`.
 ```
 
 ## La règle de provenance — pourquoi `Instruments/` est scindé en deux
@@ -92,7 +96,8 @@ Tous dans `../Scripts/v7-formants-2026/` :
 | `largeurs_enveloppe.py` | largeurs à −3 dB sur l'enveloppe vraie |
 | `mesurer.py` | mesure d'une configuration unique |
 
-Ne pas utiliser les versions v1 à v6, ni `extract_formants_all_techniques_*.py` : elles
+Ne pas utiliser les versions v1 à v6, ni `extract_formants_all_techniques_*.py` (rangés dans
+`../Historique/v1-v6/`) : elles
 reposent sur les `specenv` d'Orchidea et sur le Fp par centroïde, tous deux invalides.
 
 **Un piège à connaître** : dans un descripteur `corpus.py`, le champ `techniques` est

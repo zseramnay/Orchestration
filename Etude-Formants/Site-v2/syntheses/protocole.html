@@ -449,8 +449,8 @@ générée (v1.1).</p>
 </tr>
 <tr>
 <td><code>Scripts/v7-site/fig_simplifiee.py</code></td>
-<td><code>fac77aa7b65d4fa6</code></td>
-<td></td>
+<td><code>09a194ef77d289a7</code></td>
+<td>commentaire de chemin (rangement 04/12)</td>
 </tr>
 <tr>
 <td><code>Etude-Formants/Validation/permutation_5corpus.py</code></td>
@@ -521,7 +521,7 @@ des instruments sans formant dans SOL) → <code>statut_formants.py --tout --ecr
 <code>figures.py</code> → <code>fig_simplifiee.py</code> → <code>construire_site.py</code>. Variantes (§ 9) : <code>mesurer_variantes.py</code>
 → <code>Validation/variantes_validation.py</code> → <code>variantes_fiches.py</code> → <code>fig_variantes.py</code> (après
 <code>figures.py</code>, qui réécrit <code>figures.json</code>) → <code>construire_site.py</code>. Contrôle :
-<code>Reproduction/reproduire.py</code> (rapport <code>reproduction-2026-12-04-1639.md</code> : <strong>REPRODUIT</strong>, niveau
+<code>Reproduction/reproduire.py</code> (rapport <code>reproduction-2026-12-04-1654.md</code> : <strong>REPRODUIT</strong>, niveau
 2b compris ; seul écart, un arrondi de 1 Hz déjà connu sur VO / trombone basse). Les fiches des
 22 instruments passent ensuite par <code>propager_fiches.py</code>.</p>
 <h2>Journal</h2>
@@ -605,6 +605,11 @@ des instruments sans formant dans SOL) → <code>statut_formants.py --tout --ecr
     ZSamples retient 783, 1 759 et 2 487 Hz, et non « aucun ».</li>
 <li><strong>Site.</strong> Page « Trois conclusions de l'ancienne étude, revérifiées » ajoutée, site
     reconstruit.</li>
+<li><strong>Rangement — 2026-12-04.</strong> Les dossiers de l'étude antérieure (v1 à v6, « travail fall
+  2026 », audits, conversations) sont déplacés dans <code>Historique/</code> (voir son <code>LISEZMOI.md</code>).
+  Aucun n'était lu par la chaîne. L'Action manuelle <code>build.yml</code>, qui reconstruisait le docx v6,
+  y est rangée aussi. Chemins mis à jour dans les textes ; seul un commentaire change dans
+  <code>fig_simplifiee.py</code>.</li>
 </ul>
 <footer>Référence formantique de l'orchestre — Yan Maresz · page produite par <code>construire_site.py</code> depuis les fiches et <code>Resultats-v7/</code>.</footer>
 </body>
