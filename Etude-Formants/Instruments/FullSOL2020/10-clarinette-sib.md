@@ -38,7 +38,7 @@ version_mesure: 2026-10-23-wav-v1
 
 # Clarinette en Sib
 
-> ## Statut des formants — protocole v1.2 (PROTOCOLE.md § 5)
+> ## Statut des formants — protocole v1.3.2 (PROTOCOLE.md § 5)
 >
 > Cinq corpus confrontés. Provenance de ce corpus : **IRCAM (FullSOL2020)**.
 >
@@ -93,9 +93,9 @@ Le LPC note à note place 3 517 Hz au 74e centile de son propre spectre et 1 567
 B5. Les formants n'ont pas été mesurés registre par registre.
 
 <!-- DEBUT-TRAVAUX-27-10 -->
-## Lignes de preuve complémentaires (générées depuis les travaux des 27–28/10/2026)
+### Lignes de preuve complémentaires (générées depuis les travaux des 27–28/10/2026)
 
-### Corroboration par le LPC, note par note
+#### Corroboration par le LPC, note par note
 
 Rang du formant dans son propre spectre : 50 % signifie que les deux méthodes ne s'accordent pas mieux là qu'ailleurs. Voir `../_APPARIEMENT-LPC.md`.
 
@@ -104,7 +104,7 @@ Rang du formant dans son propre spectre : 50 % signifie que les deux méthodes n
 | 1567 Hz | probable | 29,4 % |
 | 3517 Hz | observé | 73,5 % |
 
-### Effet de la nuance sur la localisation
+#### Effet de la nuance sur la localisation
 
 Part de pics **non localisables** — l'enveloppe n'y redescend pas de 3 dB des deux côtés, donc le formant n'a pas de largeur mesurable. Voir `../_LARGEUR-PAR-REGISTRE.md`.
 
@@ -114,13 +114,13 @@ Part de pics **non localisables** — l'enveloppe n'y redescend pas de 3 dB des 
 
 **Effet doux → fort : +15 points.** La localisation s'améliore en jeu fort.
 
-### La carte vocalique corrobore-t-elle les formants ?
+#### La carte vocalique corrobore-t-elle les formants ?
 
 **Non.** F2 6,7 % contre 5,7 % au témoin — soit le hasard, ou moins. Les deux méthodes ne mesurent pas la même région du spectre : F1 se situe en médiane à 15,5 demi-tons du formant retenu le plus proche, parce que la méthode 8 ne mesure rien sous 3,2 à 5,7 fois f0_min.
 
 Témoin : les propres formants de l'instrument transposés de ±2 à ±6 demi-tons, ce qui conserve leur nombre et leur espacement. Voir `../_COINCIDENCES-F2.md`.
 
-### Dans la table des mélanges
+#### Dans la table des mélanges
 
 21 paires calculées. **Indice acoustique de fusion moyen (méthode 12) : 18 %.** Indices calculés, sans validation par l'écoute. Voir `../_MELANGES.md`.
 
@@ -177,3 +177,4 @@ dominance impaire du chalumeau.
   3 517 Hz observé (accord à deux corpus non distinguable du hasard). Les accords
   « excellents » avec la littérature deviennent des compatibilités chiffrées. Version
   antérieure : commit `14d82d7`.
+- **2026-12-04** — L'ancienne « triple convergence » LPC/Fp/cepstre vers 1,1 kHz est revérifiée et écartée : le candidat de 1 108 Hz est un effet de hauteur, et l'audit de juin ne donnait que deux valeurs concordantes (`../_REVERIFICATION-ANCIENNES.md`).

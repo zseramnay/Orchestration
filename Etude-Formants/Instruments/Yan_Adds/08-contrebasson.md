@@ -39,7 +39,7 @@ version_mesure: 2026-10-23-wav-v1
 
 # Contrebasson
 
-> ## Statut des formants — protocole v1.2 (PROTOCOLE.md § 5)
+> ## Statut des formants — protocole v1.3.2 (PROTOCOLE.md § 5)
 >
 > Cinq corpus confrontés. Provenance de ce corpus : **VSL / ConTimbre / perso (Yan_Adds)**.
 >
@@ -96,9 +96,9 @@ est écartée. ZSamples retient 783 et 1 863 Hz, Xsamples 739, 987 et 1 660 Hz. 
 Non définis dans `Data/registres.md`.
 
 <!-- DEBUT-TRAVAUX-27-10 -->
-## Lignes de preuve complémentaires (générées depuis les travaux des 27–28/10/2026)
+### Lignes de preuve complémentaires (générées depuis les travaux des 27–28/10/2026)
 
-### Dans la table des mélanges
+#### Dans la table des mélanges
 
 17 paires calculées. **Indice acoustique de fusion moyen (méthode 12) : 17 %.** Indices calculés, sans validation par l'écoute. Voir `../_MELANGES.md`.
 

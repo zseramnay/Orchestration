@@ -40,7 +40,7 @@ version_mesure: 2026-10-23-wav-v1
 
 # Trompette en Ut
 
-> ## Statut des formants — protocole v1.2 (PROTOCOLE.md § 5)
+> ## Statut des formants — protocole v1.3.2 (PROTOCOLE.md § 5)
 >
 > Cinq corpus confrontés. Provenance de ce corpus : **IRCAM (FullSOL2020)**.
 >
@@ -93,9 +93,9 @@ C3–G4 · aigu G4–C5 · suraigu au-dessus. Les formants n'ont pas été mesur
 par nuance.
 
 <!-- DEBUT-TRAVAUX-27-10 -->
-## Lignes de preuve complémentaires (générées depuis les travaux des 27–28/10/2026)
+### Lignes de preuve complémentaires (générées depuis les travaux des 27–28/10/2026)
 
-### Corroboration par le LPC, note par note
+#### Corroboration par le LPC, note par note
 
 Rang du formant dans son propre spectre : 50 % signifie que les deux méthodes ne s'accordent pas mieux là qu'ailleurs. Voir `../_APPARIEMENT-LPC.md`.
 
@@ -104,7 +104,7 @@ Rang du formant dans son propre spectre : 50 % signifie que les deux méthodes n
 | 2792 Hz | observé | 23,1 % |
 | 4695 Hz | probable | 0,0 % |
 
-### Effet de la nuance sur la localisation
+#### Effet de la nuance sur la localisation
 
 Part de pics **non localisables** — l'enveloppe n'y redescend pas de 3 dB des deux côtés, donc le formant n'a pas de largeur mesurable. Voir `../_LARGEUR-PAR-REGISTRE.md`.
 
@@ -117,7 +117,7 @@ Part de pics **non localisables** — l'enveloppe n'y redescend pas de 3 dB des 
 
 **Effet doux → fort : +31 points.** La localisation s'améliore en jeu fort.
 
-### La couleur dépend de la nuance, et ne se lit que jusqu'au médium
+#### La couleur dépend de la nuance, et ne se lit que jusqu'au médium
 
 F1 du motif d'excitation, notes **pédale + grave + médium** réunies : au-dessus du médium la mesure donne la fondamentale et non une couleur (F1/f0 = 1,0, pente contre f0 de 1,03 au suraigu). Voir `../_REGISTRES-PEDALE.md`.
 
@@ -131,7 +131,7 @@ F1 du motif d'excitation, notes **pédale + grave + médium** réunies : au-dess
 
 - **doux** : SOL 653 Hz / VN 658 Hz — **0,12 demi-ton**, pentes contre f0 -0,19 et -0,18
 
-### Dans la table des mélanges
+#### Dans la table des mélanges
 
 21 paires calculées. **Indice acoustique de fusion moyen (méthode 12) : 36 %.** Indices calculés, sans validation par l'écoute. Voir `../_MELANGES.md`.
 

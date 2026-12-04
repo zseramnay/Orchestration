@@ -1,0 +1,22 @@
+instrument,registre,dynamique,F1_hz,F2_hz,voyelle,F1_egal_f0,corpus,voyelles_par_corpus,meme_voyelle_partout
+Flûte,grave,moyen,502,1468,œ,,SOL seul,œ,
+Flûte basse,médium,toutes,434,1147,ɔ,,SOL ZSamples VO,ɔ o,False
+Cor,grave,fort,439,1775,ɛ,,SOL Xsamples,ɛ œ,False
+Cor,médium,fort,439,1755,ɛ,,SOL Xsamples VN,ɛ ɛ ɛ,True
+Cor,aigu,moyen,490,1147,ɔ,oui,SOL Xsamples VN,ɔ ɔ,True
+Cor,aigu,fort,490,1617,ɛ,oui,SOL Xsamples VN,ɛ œ ɔ,False
+Trombone ténor,aigu,doux,490,973,ɔ,,SOL ZSamples Xsamples,ɔ a a,False
+Violon,grave,doux,451,2014,e,,SOL ZSamples VN,e ɔ ɛ,False
+Violon,grave,moyen,460,1659,ɛ,,SOL VN,ɛ e,False
+Violon,grave,fort,476,2209,e,,SOL ZSamples VN,e ø ɛ,False
+Alto,grave,moyen,381,1609,ø,,SOL VN,ø e,False
+Alto,médium,doux,399,1467,ø,,SOL ZSamples VO VN,ø e ɛ o,False
+Alto,médium,moyen,428,1658,ɛ,,SOL VO VN,ɛ ɛ ø,False
+Alto,médium,fort,474,1619,ɛ,,SOL ZSamples VO VN,ɛ e ø ɛ,False
+Violoncelle,aigu,doux,422,1112,ɔ,oui,SOL ZSamples VO VN,ɔ ø ɛ ɔ,False
+Violoncelle,aigu,moyen,462,1360,œ,,SOL VO VN,œ ɛ ɛ,False
+Violoncelle,aigu,fort,457,1409,œ,,SOL ZSamples VO VN,œ ø ɛ œ,False
+Contrebasse,suraigu,doux,493,1297,œ,,SOL ZSamples VO,œ œ,True
+Contrebasse,suraigu,moyen,496,1716,ɛ,,SOL VO,ɛ ø,False
+Cor anglais,grave,moyen,448,1108,ɔ,,SOL seul,ɔ,
+Cor anglais,grave,fort,440,1147,ɔ,,SOL ZSamples Xsamples VN,ɔ ɛ u a,False

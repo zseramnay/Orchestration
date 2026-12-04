@@ -2,12 +2,16 @@
 # -*- coding: utf-8 -*-
 """
 variantes_fiches.py — fiches et CSV des sourdines et des pupitres, ENTIÈREMENT générés
-depuis `Validation/variantes.json` (variantes_validation.py). PROTOCOLE.md § 9.
+depuis `Validation/variantes.json` (variantes_validation.py). PROTOCOLE.md § 8 et § 9.
 
 Une fiche par instrument de base (`Instruments/Variantes/<instrument>.md`), une section
-par variante. Rien n'y est écrit à la main : l'interprétation d'ensemble est dans
-`Instruments/_SOURDINES-PUPITRES.md`. Les marqueurs `<!-- FIGURE nom -->` reçoivent les
-figures de `fig_variantes.py` sur le site.
+par variante, en trois niveaux (PROTOCOLE.md § 8) :
+  ### Mesure                    générée (statuts, tables, descripteurs, lecture)
+  ### Interprétation acoustique  lue dans `textes_variantes.md` (rédigée)
+  ### Hypothèse d'orchestration  lue dans `textes_variantes.md` (rédigée)
+Une variante absente de `textes_variantes.md` reçoit un texte par défaut. L'interprétation
+d'ensemble est dans `Instruments/_SOURDINES-PUPITRES.md`. Les marqueurs
+`<!-- FIGURE nom -->` reçoivent les figures de `fig_variantes.py` sur le site.
 
 Sorties
     Instruments/Variantes/<slug>.md
@@ -20,6 +24,29 @@ ICI = os.path.dirname(os.path.abspath(__file__))
 ETUDE = os.path.join(os.path.dirname(os.path.dirname(ICI)), 'Etude-Formants')
 sys.path.insert(0, ICI)
 import statut_formants as SF   # noqa: E402
+import descripteurs_variantes as DV   # noqa: E402
+
+TEXTES_DEFAUT = {
+    'Interprétation acoustique': 'Pas d\'interprétation propre à cette variante. Voir '
+                                 '[`_SOURDINES-PUPITRES.md`](../_SOURDINES-PUPITRES.md).',
+    'Hypothèse d\'orchestration': 'Aucune hypothèse propre à cette variante.',
+}
+
+
+def lire_textes():
+    """{nom de variante: {'Interprétation acoustique': str, "Hypothèse d'orchestration": str}}"""
+    p = os.path.join(ICI, 'textes_variantes.md')
+    if not os.path.exists(p):
+        return {}
+    T = {}
+    for bloc in re.split(r'^## ', open(p, encoding='utf-8').read(), flags=re.M)[1:]:
+        nom, _, reste = bloc.partition('\n')
+        parts = re.split(r'^### (.+)$', reste, flags=re.M)
+        T[nom.strip()] = {parts[i].strip(): parts[i + 1].strip() for i in range(1, len(parts) - 1, 2)}
+    return T
+
+
+TEXTES = lire_textes()
 
 ORDRE_INST = ['Trompette', 'Trombone ténor', 'Cor', 'Tuba basse', 'Hautbois', 'Basson',
               'Violon', 'Alto', 'Violoncelle', 'Contrebasse']
@@ -101,8 +128,7 @@ def lecture(v):
                                      fq(h['q_d6']), fq(h['q_d12'])))
     if nr:
         out.append('%s : %s n\'existe pas dans l\'autre exemplaire enregistré, qui l\'aurait '
-                   'pourtant montré. C\'est une propriété de **cette** sourdine-là, pas du type '
-                   'de sourdine.' % (', '.join('%s Hz' % hz(l['hz']) for l in nr),
+                   'pourtant montré.' % (', '.join('%s Hz' % hz(l['hz']) for l in nr),
                                      'ce formant' if len(nr) == 1 else 'aucun de ces formants'))
     o = v['ordinario']
     if v['corpus'].get('SOL') and o['formants_nu'] is not None:
@@ -121,8 +147,34 @@ def lecture(v):
     return out
 
 
+def fl(x, n=2):
+    return ('%.*f' % (n, x)).replace('.', ',')
+
+
+def bloc_descripteurs(v):
+    """Déplacement des descripteurs globaux, nu (ou soliste) → variante, par corpus."""
+    lignes = []
+    for c in CORPUS:
+        if c not in v['corpus']:
+            continue
+        d = DV.deplacement(c, v['instrument'], v['nom'])
+        if d:
+            lignes.append('| %s | %d | %s → %s Hz | %s → %s | %s → %s |' % (
+                c, d['notes'], hz(round(d['centroide'][0])), hz(round(d['centroide'][1])),
+                fl(d['etendue'][0]), fl(d['etendue'][1]), fl(d['sous_1k'][0]), fl(d['sous_1k'][1])))
+    if not lignes:
+        return []
+    ref = 'nu' if v['groupe'] == 'sourdine' else 'soliste'
+    return (['Descripteurs globaux, instrument %s → variante, médianes sur les notes communes '
+             '(spectres sans attaque, `descripteurs_variantes.py`). Le centroïde est sensible au '
+             'bruit de fond quand la variante est beaucoup plus faible que l\'instrument %s.' % (ref, ref),
+             '', '| Corpus | Notes communes | Centroïde | Étendue / centroïde | Part sous 1 kHz |',
+             '|---|---|---|---|---|'] + lignes + [''])
+
+
 def section(k, v):
-    L = ['## %s' % v['nom'].replace('+', ' + '), '', '<!-- FIGURE variante-%s -->' % slug(v['nom']), '']
+    L = ['## %s' % v['nom'].replace('+', ' + '), '', '<!-- FIGURE variante-%s -->' % slug(v['nom']), '',
+         '### Mesure', '']
     L += ['| Corpus | Source | Notes | ρ | Formants retenus |', '|---|---|---|---|---|']
     for c in CORPUS:
         if c in v['corpus']:
@@ -162,7 +214,11 @@ def section(k, v):
         for w in o['apparus']:
             L.append('| — | apparu : %s Hz |' % hz(w))
         L.append('')
+    L += bloc_descripteurs(v)
     L += ['**Lecture.** ' + ' '.join(lecture(v)), '']
+    textes = TEXTES.get(v['nom'], {})
+    for titre in ('Interprétation acoustique', 'Hypothèse d\'orchestration'):
+        L += ['### ' + titre, '', textes.get(titre) or TEXTES_DEFAUT[titre], '']
     return L
 
 
@@ -199,6 +255,9 @@ def main():
              '**non retrouvé** — formant absent de l\'autre exemplaire enregistré alors que '
              'celui-ci l\'aurait montré à la même force. Les variantes forment une famille de '
              'tests séparée : les statuts de la fiche de l\'instrument ne sont pas touchés. '
+             'Chaque variante suit les trois niveaux du § 8 : la **mesure** est générée, '
+             'l\'**interprétation acoustique** et l\'**hypothèse d\'orchestration** sont rédigées '
+             '(`Scripts/v7-formants-2026/textes_variantes.md`). '
              'Interprétation d\'ensemble : [`_SOURDINES-PUPITRES.md`](../_SOURDINES-PUPITRES.md).',
              '',
              '| Variante | Corpus | Formants SOL | Hors SOL |', '|---|---|---|---|']
@@ -238,7 +297,13 @@ def main():
               '(`_REPLICATION.md` § Sourdines : écart médian de 4 demi-tons entre corpus).',
               '- **%s** — mesures refaites depuis l\'audio dans SOL, ZSamples, Xsamples et VO '
               '(`mesurer_variantes.py`), validation sous le protocole v1.3 § 9 '
-              '(`Validation/variantes_validation.py`). Fiche générée.' % date, '']
+              '(`Validation/variantes_validation.py`). Fiche générée.' % date,
+              '- **2026-12-04** — Fiche mise en trois niveaux (PROTOCOLE.md v1.3.2, § 8) ; '
+              'descripteurs globaux nu → variante ajoutés à la mesure'
+              + (' ; harmon et wah fermée revues dans `../_REVERIFICATION-ANCIENNES.md`'
+                 if inst == 'Trombone ténor' else
+                 ' ; harmon revue dans `../_REVERIFICATION-ANCIENNES.md`'
+                 if inst == 'Trompette' else '') + '.', '']
         open(os.path.join(dossier, slug(inst) + '.md'), 'w', encoding='utf-8').write('\n'.join(Y + B))
         print('  Variantes/%s.md  %d variantes' % (slug(inst), len(vs)), n, 'hors SOL probables', nh)
     res = os.path.join(ETUDE, 'Resultats-v7', 'formants-variantes.csv')

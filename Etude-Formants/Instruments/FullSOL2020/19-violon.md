@@ -35,7 +35,7 @@ version_mesure: 2026-10-23-wav-v1
 
 # Violon
 
-> ## Statut des formants — protocole v1.2 (PROTOCOLE.md § 5)
+> ## Statut des formants — protocole v1.3.2 (PROTOCOLE.md § 5)
 >
 > Cinq corpus confrontés. Provenance de ce corpus : **IRCAM (FullSOL2020)**.
 >
@@ -93,9 +93,9 @@ formants n'ont pas été mesurés par registre. Au suraigu, la méthode 12 est i
 un IQR de 8,6 Bark dans ZSamples).
 
 <!-- DEBUT-TRAVAUX-27-10 -->
-## Lignes de preuve complémentaires (générées depuis les travaux des 27–28/10/2026)
+### Lignes de preuve complémentaires (générées depuis les travaux des 27–28/10/2026)
 
-### Corroboration par le LPC, note par note
+#### Corroboration par le LPC, note par note
 
 Rang du formant dans son propre spectre : 50 % signifie que les deux méthodes ne s'accordent pas mieux là qu'ailleurs. Voir `../_APPARIEMENT-LPC.md`.
 
@@ -104,7 +104,7 @@ Rang du formant dans son propre spectre : 50 % signifie que les deux méthodes n
 | 2348 Hz | observé | 70,8 % |
 | 3959 Hz | observé | 79,2 % |
 
-### Effet de la nuance sur la localisation
+#### Effet de la nuance sur la localisation
 
 Part de pics **non localisables** — l'enveloppe n'y redescend pas de 3 dB des deux côtés, donc le formant n'a pas de largeur mesurable. Voir `../_LARGEUR-PAR-REGISTRE.md`.
 
@@ -118,13 +118,13 @@ Part de pics **non localisables** — l'enveloppe n'y redescend pas de 3 dB des 
 
 **Effet doux → fort : +3 points.** Effet négligeable.
 
-### La carte vocalique corrobore-t-elle les formants ?
+#### La carte vocalique corrobore-t-elle les formants ?
 
 **Non.** F1 0,0 % contre 0,0 % au témoin · F2 7,3 % contre 5,4 % au témoin — soit le hasard, ou moins. Les deux méthodes ne mesurent pas la même région du spectre : F1 se situe en médiane à 15,5 demi-tons du formant retenu le plus proche, parce que la méthode 8 ne mesure rien sous 3,2 à 5,7 fois f0_min.
 
 Témoin : les propres formants de l'instrument transposés de ±2 à ±6 demi-tons, ce qui conserve leur nombre et leur espacement. Voir `../_COINCIDENCES-F2.md`.
 
-### Dans la table des mélanges
+#### Dans la table des mélanges
 
 21 paires calculées. **Indice acoustique de fusion moyen (méthode 12) : 28 %.** Indices calculés, sans validation par l'écoute. Voir `../_MELANGES.md`.
 

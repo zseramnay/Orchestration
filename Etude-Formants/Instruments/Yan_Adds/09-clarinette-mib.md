@@ -38,7 +38,7 @@ version_mesure: 2026-10-23-wav-v1
 
 # Clarinette en Mib
 
-> ## Statut des formants — protocole v1.2 (PROTOCOLE.md § 5)
+> ## Statut des formants — protocole v1.3.2 (PROTOCOLE.md § 5)
 >
 > Cinq corpus confrontés. Provenance de ce corpus : **VSL / ConTimbre / perso (Yan_Adds)**.
 >
@@ -86,9 +86,9 @@ ni avec SOL. Statut de l'instrument : **observé hors SOL**.
 gorge D#4–G#4 · clairon A4–A#5 · suraigu à partir de B5). Ils sont à transposer pour la Mi♭.
 
 <!-- DEBUT-TRAVAUX-27-10 -->
-## Lignes de preuve complémentaires (générées depuis les travaux des 27–28/10/2026)
+### Lignes de preuve complémentaires (générées depuis les travaux des 27–28/10/2026)
 
-### Dans la table des mélanges
+#### Dans la table des mélanges
 
 19 paires calculées. **Indice acoustique de fusion moyen (méthode 12) : 20 %.** Indices calculés, sans validation par l'écoute. Voir `../_MELANGES.md`.
 

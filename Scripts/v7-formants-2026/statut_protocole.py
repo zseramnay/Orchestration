@@ -26,7 +26,7 @@ import statut_formants as SF
 SEUIL_REPLIQUE = 3
 SEUIL_Q = 0.10
 SEUIL_MARGE_DB = 6.0      # § 6.3 : « non détecté » exige une marge ≤ 6 dB partout
-VERSION = '1.2'
+VERSION = '1.3.2'   # version de PROTOCOLE.md affichée dans l'en-tête des fiches
 
 
 class ValidationPerimee(RuntimeError):

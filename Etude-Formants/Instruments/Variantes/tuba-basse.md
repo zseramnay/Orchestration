@@ -14,7 +14,7 @@ source: Validation/variantes.json (2026-12-03, 5000 tirages)
 
 # Tuba basse — sourdines
 
-> Fiche **générée** depuis `Validation/variantes.json` selon le [protocole](../PROTOCOLE.md) § 9 : mêmes statuts que pour les instruments (**répliqué** ≥ 3 corpus ; **probable** q ≤ 0,10 sous N2 ; **observé**), plus **non retrouvé** — formant absent de l'autre exemplaire enregistré alors que celui-ci l'aurait montré à la même force. Les variantes forment une famille de tests séparée : les statuts de la fiche de l'instrument ne sont pas touchés. Interprétation d'ensemble : [`_SOURDINES-PUPITRES.md`](../_SOURDINES-PUPITRES.md).
+> Fiche **générée** depuis `Validation/variantes.json` selon le [protocole](../PROTOCOLE.md) § 9 : mêmes statuts que pour les instruments (**répliqué** ≥ 3 corpus ; **probable** q ≤ 0,10 sous N2 ; **observé**), plus **non retrouvé** — formant absent de l'autre exemplaire enregistré alors que celui-ci l'aurait montré à la même force. Les variantes forment une famille de tests séparée : les statuts de la fiche de l'instrument ne sont pas touchés. Chaque variante suit les trois niveaux du § 8 : la **mesure** est générée, l'**interprétation acoustique** et l'**hypothèse d'orchestration** sont rédigées (`Scripts/v7-formants-2026/textes_variantes.md`). Interprétation d'ensemble : [`_SOURDINES-PUPITRES.md`](../_SOURDINES-PUPITRES.md).
 
 | Variante | Corpus | Formants SOL | Hors SOL |
 |---|---|---|---|
@@ -23,6 +23,8 @@ source: Validation/variantes.json (2026-12-03, 5000 tirages)
 ## Tuba basse + sourdine sèche
 
 <!-- FIGURE variante-tuba-basse-sourdine-seche -->
+
+### Mesure
 
 | Corpus | Source | Notes | ρ | Formants retenus |
 |---|---|---|---|---|
@@ -44,9 +46,27 @@ source: Validation/variantes.json (2026-12-03, 5000 tirages)
 | — | apparu : 554 Hz |
 | — | apparu : 311 Hz |
 
+Descripteurs globaux, instrument nu → variante, médianes sur les notes communes (spectres sans attaque, `descripteurs_variantes.py`). Le centroïde est sensible au bruit de fond quand la variante est beaucoup plus faible que l'instrument nu.
+
+| Corpus | Notes communes | Centroïde | Étendue / centroïde | Part sous 1 kHz |
+|---|---|---|---|---|
+| SOL | 36 | 443 → 764 Hz | 1,43 → 1,27 | 0,93 → 0,78 |
+| ZSamples | 18 | 400 → 469 Hz | 0,90 → 1,14 | 0,97 → 0,94 |
+
 **Lecture.** Par rapport à l'instrument nu (fiche SOL : 466, 659, 987, 1 479) : 1 conservé, 3 disparus, 2 apparus.
+
+### Interprétation acoustique
+
+Un seul formant proche de l'instrument nu (1 396 Hz contre 1 479 Hz) ; les autres sont nouveaux, et
+aucun n'est retrouvé dans ZSamples. Dans SOL, le centroïde monte de 443 à 764 Hz et la part sous
+1 kHz baisse : la sourdine y amincit le son ; ZSamples ne le confirme pas.
+
+### Hypothèse d'orchestration
+
+Aucune hypothèse propre à cette variante.
 
 ## Journal
 
 - **2026-10-23/24** — premières mesures (SOL, ZSamples) ; fiches suspendues (`_REPLICATION.md` § Sourdines : écart médian de 4 demi-tons entre corpus).
 - **2026-12-03** — mesures refaites depuis l'audio dans SOL, ZSamples, Xsamples et VO (`mesurer_variantes.py`), validation sous le protocole v1.3 § 9 (`Validation/variantes_validation.py`). Fiche générée.
+- **2026-12-04** — Fiche mise en trois niveaux (PROTOCOLE.md v1.3.2, § 8) ; descripteurs globaux nu → variante ajoutés à la mesure.

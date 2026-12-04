@@ -14,7 +14,7 @@ source: Validation/variantes.json (2026-12-03, 5000 tirages)
 
 # Hautbois — sourdines
 
-> Fiche **générée** depuis `Validation/variantes.json` selon le [protocole](../PROTOCOLE.md) § 9 : mêmes statuts que pour les instruments (**répliqué** ≥ 3 corpus ; **probable** q ≤ 0,10 sous N2 ; **observé**), plus **non retrouvé** — formant absent de l'autre exemplaire enregistré alors que celui-ci l'aurait montré à la même force. Les variantes forment une famille de tests séparée : les statuts de la fiche de l'instrument ne sont pas touchés. Interprétation d'ensemble : [`_SOURDINES-PUPITRES.md`](../_SOURDINES-PUPITRES.md).
+> Fiche **générée** depuis `Validation/variantes.json` selon le [protocole](../PROTOCOLE.md) § 9 : mêmes statuts que pour les instruments (**répliqué** ≥ 3 corpus ; **probable** q ≤ 0,10 sous N2 ; **observé**), plus **non retrouvé** — formant absent de l'autre exemplaire enregistré alors que celui-ci l'aurait montré à la même force. Les variantes forment une famille de tests séparée : les statuts de la fiche de l'instrument ne sont pas touchés. Chaque variante suit les trois niveaux du § 8 : la **mesure** est générée, l'**interprétation acoustique** et l'**hypothèse d'orchestration** sont rédigées (`Scripts/v7-formants-2026/textes_variantes.md`). Interprétation d'ensemble : [`_SOURDINES-PUPITRES.md`](../_SOURDINES-PUPITRES.md).
 
 | Variante | Corpus | Formants SOL | Hors SOL |
 |---|---|---|---|
@@ -23,6 +23,8 @@ source: Validation/variantes.json (2026-12-03, 5000 tirages)
 ## Hautbois + sourdine
 
 <!-- FIGURE variante-hautbois-sourdine -->
+
+### Mesure
 
 | Corpus | Source | Notes | ρ | Formants retenus |
 |---|---|---|---|---|
@@ -36,9 +38,26 @@ source: Validation/variantes.json (2026-12-03, 5000 tirages)
 |---|---|
 | 4 183 Hz | conservé (3 948 Hz, -1,0 demi-ton) |
 
+Descripteurs globaux, instrument nu → variante, médianes sur les notes communes (spectres sans attaque, `descripteurs_variantes.py`). Le centroïde est sensible au bruit de fond quand la variante est beaucoup plus faible que l'instrument nu.
+
+| Corpus | Notes communes | Centroïde | Étendue / centroïde | Part sous 1 kHz |
+|---|---|---|---|---|
+| SOL | 36 | 1 747 → 1 501 Hz | 0,74 → 0,71 | 0,25 → 0,30 |
+
 **Lecture.** Aucun autre corpus ne contient cette sourdine : statut « observé » au mieux. Par rapport à l'instrument nu (fiche SOL : 4 183) : 1 conservé, 0 disparu, 0 apparu.
+
+### Interprétation acoustique
+
+Le hautbois garde 3 948 Hz, à un demi-ton de son 4 183 Hz. La sourdine des bois agit sur le
+pavillon, la colonne ne change pas : on s'attend à ce qu'elle ne déplace pas les formants, et
+c'est ce que l'on observe. Un seul corpus.
+
+### Hypothèse d'orchestration
+
+La sourdine du hautbois atténuerait sans changer la couleur. Hypothèse testable à l'écoute.
 
 ## Journal
 
 - **2026-10-23/24** — premières mesures (SOL, ZSamples) ; fiches suspendues (`_REPLICATION.md` § Sourdines : écart médian de 4 demi-tons entre corpus).
 - **2026-12-03** — mesures refaites depuis l'audio dans SOL, ZSamples, Xsamples et VO (`mesurer_variantes.py`), validation sous le protocole v1.3 § 9 (`Validation/variantes_validation.py`). Fiche générée.
+- **2026-12-04** — Fiche mise en trois niveaux (PROTOCOLE.md v1.3.2, § 8) ; descripteurs globaux nu → variante ajoutés à la mesure.

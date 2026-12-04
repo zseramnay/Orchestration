@@ -39,7 +39,7 @@ version_mesure: 2026-10-23-wav-v1
 
 # Basson
 
-> ## Statut des formants — protocole v1.2 (PROTOCOLE.md § 5)
+> ## Statut des formants — protocole v1.3.2 (PROTOCOLE.md § 5)
 >
 > Cinq corpus confrontés. Provenance de ce corpus : **IRCAM (FullSOL2020)**.
 >
@@ -100,9 +100,9 @@ les notes les plus graves : la résonance y semble moins marquée.
 de A#4. Les formants n'ont pas été mesurés registre par registre.
 
 <!-- DEBUT-TRAVAUX-27-10 -->
-## Lignes de preuve complémentaires (générées depuis les travaux des 27–28/10/2026)
+### Lignes de preuve complémentaires (générées depuis les travaux des 27–28/10/2026)
 
-### Corroboration par le LPC, note par note
+#### Corroboration par le LPC, note par note
 
 Rang du formant dans son propre spectre : 50 % signifie que les deux méthodes ne s'accordent pas mieux là qu'ailleurs. Voir `../_APPARIEMENT-LPC.md`.
 
@@ -115,7 +115,7 @@ Rang du formant dans son propre spectre : 50 % signifie que les deux méthodes n
 
 > **Cet instrument est une anche double, et le LPC y échoue par construction** : il suppose une source filtrée par une cavité séparable, alors que l'anche et la perce sont couplées et que la résonance de l'anche fait partie de la source. Les six formants des anches doubles sont tous sous la médiane. **Ses formants ne peuvent pas revendiquer de corroboration LPC** : leur statut repose sur la seule réplication entre corpus.
 
-### Effet de la nuance sur la localisation
+#### Effet de la nuance sur la localisation
 
 Part de pics **non localisables** — l'enveloppe n'y redescend pas de 3 dB des deux côtés, donc le formant n'a pas de largeur mesurable. Voir `../_LARGEUR-PAR-REGISTRE.md`.
 
@@ -129,7 +129,7 @@ Part de pics **non localisables** — l'enveloppe n'y redescend pas de 3 dB des 
 
 **Effet doux → fort : +1 point.** Effet négligeable.
 
-### La carte vocalique corrobore-t-elle les formants ?
+#### La carte vocalique corrobore-t-elle les formants ?
 
 **Oui, et c'est le seul cas de l'étude.** Rapport mesure / témoin :
 
@@ -148,7 +148,7 @@ Les cellules concernées, formant par formant :
 
 Témoin : les propres formants de l'instrument transposés de ±2 à ±6 demi-tons, ce qui conserve leur nombre et leur espacement. Voir `../_COINCIDENCES-F2.md`.
 
-### Dans la table des mélanges
+#### Dans la table des mélanges
 
 20 paires calculées. **Indice acoustique de fusion moyen (méthode 12) : 31 %.** Indices calculés, sans validation par l'écoute. Voir `../_MELANGES.md`.
 

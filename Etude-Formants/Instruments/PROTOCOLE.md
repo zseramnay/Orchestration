@@ -1,13 +1,13 @@
 ---
 id: protocole
 titre: Protocole figé — mesure, réplication et statut des formants
-version: 1.3.1
-date: 2026-12-02
+version: 1.3.2
+date: 2026-12-04
 commit_de_base: 9a6723e
 remplace: les critères dispersés dans 00-METHODE.md, _REPLICATION.md et _CORPUS-CROISES.md
 ---
 
-# Protocole figé — version 1.3.1 (3 décembre 2026)
+# Protocole figé — version 1.3.2 (4 décembre 2026)
 
 Ce fichier fixe **toutes** les règles qui produisent un chiffre ou un statut publié. Il fait
 foi en cas de désaccord avec un autre document. `00-METHODE.md` garde la justification des
@@ -21,8 +21,9 @@ données neuves (§ 7).
 
 Le § 1 à § 4 décrivent la chaîne de mesure et de confrontation, constatée dans le code.
 Le § 5 (statuts) est **implémenté depuis la v1.1** (`statut_protocole.py`), la marge de
-détection (§ 6.3) depuis la v1.2, les sourdines et pupitres (§ 9) depuis la v1.3. Restent à faire : la confirmation sur un corpus neuf (§ 7)
-et la séparation des trois niveaux de texte dans les fiches (§ 8).
+détection (§ 6.3) depuis la v1.2, les sourdines et pupitres (§ 9) depuis la v1.3. La séparation
+des trois niveaux de texte (§ 8) est appliquée aux 22 fiches depuis la v1.2 et aux fiches de
+variantes depuis la v1.3.2. Reste à faire : la confirmation sur un corpus neuf (§ 7).
 
 ---
 
@@ -188,6 +189,12 @@ et chiffres, générés), **Interprétation acoustique** (« compatible avec »,
 validée). Les pourcentages de la méthode 12 s'écrivent **« indice acoustique de fusion »**.
 Toute fréquence publiée s'accompagne de sa note tempérée, car la résolution est d'un demi-ton.
 
+Tout ce qui est mesuré appartient au niveau **Mesure**, y compris les lignes de preuve
+complémentaires (LPC, nuance, carte vocalique, mélanges), qui en sont une sous-partie (v1.3.2).
+Dans les fiches de variantes (§ 9), la mesure est générée et les deux autres niveaux sont lus
+dans `Scripts/v7-formants-2026/textes_variantes.md`, rédigé ; une variante sans texte reçoit un
+renvoi à `_SOURDINES-PUPITRES.md`.
+
 ## 9. Sourdines et pupitres — famille séparée (v1.3)
 
 **Données.** 30 configurations mesurées depuis l'audio par
@@ -286,14 +293,14 @@ générée (v1.1).
 | Observé | tous les autres formants retenus |
 | Instruments sans formant dans SOL (v1.2) | petite flûte : **indéterminé** (SOL explore 4 demi-tons, ZSamples et VO aucun) · flûte basse et clarinette en Mi♭ : **observé hors SOL** · aucun « non détecté » |
 
-## Annexe B — empreintes (SHA-256, 16 premiers caractères), v1.3.1
+## Annexe B — empreintes (SHA-256, 16 premiers caractères), v1.3.2
 
 | Fichier | Empreinte | |
 |---|---|---|
 | `Scripts/v7-formants-2026/formants_lib.py` | `934a84dd061bf4a9` | gelé, inchangé depuis 1.0 |
 | `Scripts/v7-formants-2026/corpus.py` | `9ef723acdaa84da9` | gelé, inchangé depuis 1.0 |
 | `Scripts/v7-formants-2026/statut_formants.py` | `40a40077851e24a3` | |
-| `Scripts/v7-formants-2026/statut_protocole.py` | `4c38367592cd58a3` | nouveau |
+| `Scripts/v7-formants-2026/statut_protocole.py` | `f90a88c6add1e717` | version affichée 1.3.2 (v1.3.2) |
 | `Scripts/v7-formants-2026/exporter_csv.py` | `1eeba39030526ab5` | |
 | `Scripts/v7-site/construire_site.py` | `967156e0f490e224` | pages `variantes/` (v1.3) |
 | `Scripts/v7-site/figures.py` | `9c1d77f7d07f548b` | |
@@ -304,7 +311,11 @@ générée (v1.1).
 | `Etude-Formants/Reproduction/reproduire.py` | `dd14d7c282bb6209` | niveau 2b (v1.3) |
 | `Scripts/v7-formants-2026/mesurer_variantes.py` | `908ccffe275af09e` | nouveau (v1.3) ; cor bouché (v1.3.1) |
 | `Etude-Formants/Validation/variantes_validation.py` | `49edf4b7a0b31c27` | nouveau (v1.3) ; règle du fragile (v1.3.1) |
-| `Scripts/v7-formants-2026/variantes_fiches.py` | `e3e973564cc6aca5` | nouveau (v1.3) |
+| `Scripts/v7-formants-2026/variantes_fiches.py` | `f3e4cc810e46f9df` | nouveau (v1.3) ; trois niveaux et descripteurs (v1.3.2) |
+| `Scripts/v7-formants-2026/textes_variantes.md` | `f0a296d4a1c0bc35` | nouveau (v1.3.2) : textes rédigés des variantes |
+| `Scripts/v7-formants-2026/descripteurs_variantes.py` | `3974bd792107693c` | nouveau (v1.3.2) |
+| `Scripts/v7-formants-2026/propager_fiches.py` | `2150ac86e1bd6d74` | lignes de preuve sous « Mesure » (v1.3.2) |
+| `Scripts/v7-formants-2026/reverifier_anciennes.py` | `f93895f3c9b6c85c` | nouveau (v1.3.2), hors chaîne des statuts |
 | `Scripts/v7-site/fig_variantes.py` | `e839fc6fc44145f3` | nouveau (v1.3) |
 
 **Ordre de la chaîne** : (`corpus.py` → mesures) → `Validation/permutation_5corpus.py`
@@ -314,8 +325,9 @@ des instruments sans formant dans SOL) → `statut_formants.py --tout --ecrire` 
 `figures.py` → `fig_simplifiee.py` → `construire_site.py`. Variantes (§ 9) : `mesurer_variantes.py`
 → `Validation/variantes_validation.py` → `variantes_fiches.py` → `fig_variantes.py` (après
 `figures.py`, qui réécrit `figures.json`) → `construire_site.py`. Contrôle :
-`Reproduction/reproduire.py` (rapport `reproduction-2026-12-03-0806.md` : **REPRODUIT**, niveau
-2b compris).
+`Reproduction/reproduire.py` (rapport `reproduction-2026-12-04-1617.md` : **REPRODUIT**, niveau
+2b compris ; seul écart, un arrondi de 1 Hz déjà connu sur VO / trombone basse). Les fiches des
+22 instruments passent ensuite par `propager_fiches.py`.
 
 ## Journal
 
@@ -370,3 +382,16 @@ des instruments sans formant dans SOL) → `statut_formants.py --tout --ecrire` 
   resserrement ne change aucun des 8 cas de la v1.3 ; il concerne le 2 487 Hz du cor bouché,
   qui reste observé. Famille relancée (30 variantes) : aucun statut existant ne change, les q
   bougent au millième (BH sur une famille plus grande).
+- **1.3.2 — 2026-12-04.** Rédaction (§ 8) achevée, à la demande de Yan Maresz. **Aucune règle de
+  mesure ni de statut ne change** : `formants-variantes.csv`, `formants-v7.csv` et
+  `instruments-v7.csv` sont identiques.
+  - **22 fiches.** Le bloc « Lignes de preuve complémentaires » était un quatrième titre `##`
+    entre la mesure et l'interprétation. Il devient une sous-partie de « Mesure »
+    (`propager_fiches.py`). L'en-tête de statut affiche la version courante du protocole.
+  - **Fiches de variantes.** Chaque variante a désormais ses trois niveaux. La mesure gagne un
+    tableau de descripteurs globaux, nu → variante (`descripteurs_variantes.py`). La phrase
+    interprétative qui suivait les formants « non retrouvés » quitte la mesure. Interprétation
+    et hypothèse : `textes_variantes.md`.
+  - **Revérification** de trois conclusions de l'ancienne étude (zone /o/–/ɑ/, « triple
+    convergence » de la clarinette, harmon du trombone) : `_REVERIFICATION-ANCIENNES.md`,
+    `reverifier_anciennes.py`. Hors chaîne des statuts.

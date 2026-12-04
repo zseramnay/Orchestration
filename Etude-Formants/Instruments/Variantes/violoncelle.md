@@ -14,7 +14,7 @@ source: Validation/variantes.json (2026-12-03, 5000 tirages)
 
 # Violoncelle — sourdines et pupitres
 
-> Fiche **générée** depuis `Validation/variantes.json` selon le [protocole](../PROTOCOLE.md) § 9 : mêmes statuts que pour les instruments (**répliqué** ≥ 3 corpus ; **probable** q ≤ 0,10 sous N2 ; **observé**), plus **non retrouvé** — formant absent de l'autre exemplaire enregistré alors que celui-ci l'aurait montré à la même force. Les variantes forment une famille de tests séparée : les statuts de la fiche de l'instrument ne sont pas touchés. Interprétation d'ensemble : [`_SOURDINES-PUPITRES.md`](../_SOURDINES-PUPITRES.md).
+> Fiche **générée** depuis `Validation/variantes.json` selon le [protocole](../PROTOCOLE.md) § 9 : mêmes statuts que pour les instruments (**répliqué** ≥ 3 corpus ; **probable** q ≤ 0,10 sous N2 ; **observé**), plus **non retrouvé** — formant absent de l'autre exemplaire enregistré alors que celui-ci l'aurait montré à la même force. Les variantes forment une famille de tests séparée : les statuts de la fiche de l'instrument ne sont pas touchés. Chaque variante suit les trois niveaux du § 8 : la **mesure** est générée, l'**interprétation acoustique** et l'**hypothèse d'orchestration** sont rédigées (`Scripts/v7-formants-2026/textes_variantes.md`). Interprétation d'ensemble : [`_SOURDINES-PUPITRES.md`](../_SOURDINES-PUPITRES.md).
 
 | Variante | Corpus | Formants SOL | Hors SOL |
 |---|---|---|---|
@@ -26,6 +26,8 @@ source: Validation/variantes.json (2026-12-03, 5000 tirages)
 ## Violoncelle + piombo
 
 <!-- FIGURE variante-violoncelle-piombo -->
+
+### Mesure
 
 | Corpus | Source | Notes | ρ | Formants retenus |
 |---|---|---|---|---|
@@ -48,11 +50,32 @@ source: Validation/variantes.json (2026-12-03, 5000 tirages)
 | 554 Hz | disparu |
 | — | apparu : 5 583 Hz |
 
-**Lecture.** 1 174 Hz : ce formant n'existe pas dans l'autre exemplaire enregistré, qui l'aurait pourtant montré. C'est une propriété de **cette** sourdine-là, pas du type de sourdine. Par rapport à l'instrument nu (fiche SOL : 554, 1 108, 2 216, 3 948) : 3 conservés, 1 disparu, 1 apparu.
+Descripteurs globaux, instrument nu → variante, médianes sur les notes communes (spectres sans attaque, `descripteurs_variantes.py`). Le centroïde est sensible au bruit de fond quand la variante est beaucoup plus faible que l'instrument nu.
+
+| Corpus | Notes communes | Centroïde | Étendue / centroïde | Part sous 1 kHz |
+|---|---|---|---|---|
+| SOL | 46 | 1 737 → 2 505 Hz | 1,14 → 1,14 | 0,50 → 0,49 |
+| ZSamples | 25 | 1 348 → 1 982 Hz | 1,32 → 1,25 | 0,67 → 0,56 |
+| VO | 46 | 1 485 → 1 620 Hz | 1,23 → 1,43 | 0,59 → 0,62 |
+
+**Lecture.** 1 174 Hz : ce formant n'existe pas dans l'autre exemplaire enregistré, qui l'aurait pourtant montré. Par rapport à l'instrument nu (fiche SOL : 554, 1 108, 2 216, 3 948) : 3 conservés, 1 disparu, 1 apparu.
+
+### Interprétation acoustique
+
+Comme avec la sourdine, le violoncelle garde trois de ses formants (1 174, 2 348 et 3 948 Hz,
+voisins ou égaux), mais le 1 174 Hz est absent des deux autres exemplaires qui l'auraient montré.
+ρ vaut 0,95 dans SOL : le pic suit la note plus qu'une résonance fixe.
+
+### Hypothèse d'orchestration
+
+Le piombo garderait la couleur du violoncelle à un niveau plus faible que la sourdine. Hypothèse
+testable à l'écoute.
 
 ## Violoncelle + sourdine
 
 <!-- FIGURE variante-violoncelle-sourdine -->
+
+### Mesure
 
 | Corpus | Source | Notes | ρ | Formants retenus |
 |---|---|---|---|---|
@@ -73,11 +96,32 @@ source: Validation/variantes.json (2026-12-03, 5000 tirages)
 | 3 948 Hz | conservé (3 948 Hz, +0,0 demi-ton) |
 | 1 108 Hz | disparu |
 
+Descripteurs globaux, instrument nu → variante, médianes sur les notes communes (spectres sans attaque, `descripteurs_variantes.py`). Le centroïde est sensible au bruit de fond quand la variante est beaucoup plus faible que l'instrument nu.
+
+| Corpus | Notes communes | Centroïde | Étendue / centroïde | Part sous 1 kHz |
+|---|---|---|---|---|
+| SOL | 46 | 1 737 → 1 917 Hz | 1,14 → 1,24 | 0,50 → 0,56 |
+| ZSamples | 25 | 1 348 → 1 442 Hz | 1,32 → 1,32 | 0,67 → 0,62 |
+| VO | 46 | 1 485 → 1 417 Hz | 1,23 → 1,54 | 0,59 → 0,69 |
+
 **Lecture.** Par rapport à l'instrument nu (fiche SOL : 554, 1 108, 2 216, 3 948) : 3 conservés, 1 disparu, 0 apparu.
+
+### Interprétation acoustique
+
+Le violoncelle garde 3 de ses 4 formants (587, 2 091 et 3 948 Hz, voisins ou égaux de ceux du
+violoncelle nu). La sourdine charge le chevalet et atténue, mais les modes de caisse restent en
+place. SOL + VO coïncident à 2 091 Hz, sans dépasser le hasard (q = 0,19).
+
+### Hypothèse d'orchestration
+
+La sourdine du violoncelle garderait la couleur de l'instrument et l'atténuerait. Hypothèse
+testable à l'écoute.
 
 ## Pupitre de violoncelles
 
 <!-- FIGURE variante-pupitre-de-violoncelles -->
+
+### Mesure
 
 | Corpus | Source | Notes | ρ | Formants retenus |
 |---|---|---|---|---|
@@ -96,11 +140,28 @@ source: Validation/variantes.json (2026-12-03, 5000 tirages)
 | 3 948 Hz | disparu |
 | — | apparu : 2 958 Hz |
 
+Descripteurs globaux, instrument soliste → variante, médianes sur les notes communes (spectres sans attaque, `descripteurs_variantes.py`). Le centroïde est sensible au bruit de fond quand la variante est beaucoup plus faible que l'instrument soliste.
+
+| Corpus | Notes communes | Centroïde | Étendue / centroïde | Part sous 1 kHz |
+|---|---|---|---|---|
+| SOL | 37 | 1 352 → 1 199 Hz | 1,25 → 1,28 | 0,56 → 0,63 |
+
 **Lecture.** Aucun autre corpus ne contient ce pupitre : ses formants restent « observés ». La comparaison au soliste ci-dessous est descriptive : le pupitre (VSL) et le soliste (IRCAM) ne sont pas le même enregistrement. Par rapport à l'instrument soliste (fiche SOL : 554, 1 108, 2 216, 3 948) : 1 conservé, 3 disparus, 1 apparu.
+
+### Interprétation acoustique
+
+1 046 Hz est voisin du 1 108 Hz du soliste, 2 958 Hz est nouveau. La part sous 1 kHz monte un peu.
+Soliste IRCAM, pupitre VSL : comparaison indicative, un seul corpus.
+
+### Hypothèse d'orchestration
+
+Aucune hypothèse propre à cette variante.
 
 ## Pupitre de violoncelles + sourdine
 
 <!-- FIGURE variante-pupitre-de-violoncelles-sourdine -->
+
+### Mesure
 
 | Corpus | Source | Notes | ρ | Formants retenus |
 |---|---|---|---|---|
@@ -120,9 +181,25 @@ source: Validation/variantes.json (2026-12-03, 5000 tirages)
 | — | apparu : 1 479 Hz |
 | — | apparu : 3 134 Hz |
 
+Descripteurs globaux, instrument soliste → variante, médianes sur les notes communes (spectres sans attaque, `descripteurs_variantes.py`). Le centroïde est sensible au bruit de fond quand la variante est beaucoup plus faible que l'instrument soliste.
+
+| Corpus | Notes communes | Centroïde | Étendue / centroïde | Part sous 1 kHz |
+|---|---|---|---|---|
+| SOL | 19 | 1 352 → 1 530 Hz | 1,25 → 1,39 | 0,57 → 0,65 |
+
 **Lecture.** Aucun autre corpus ne contient ce pupitre : ses formants restent « observés ». La comparaison au soliste ci-dessous est descriptive : le pupitre (VSL) et le soliste (IRCAM) ne sont pas le même enregistrement. Par rapport à l'instrument soliste (fiche SOL : 554, 1 108, 2 216, 3 948) : 0 conservé, 4 disparus, 2 apparus.
+
+### Interprétation acoustique
+
+Le pupitre passe à 1 479 et 3 134 Hz, sans formant commun avec le pupitre sans sourdine. Un seul
+corpus, 19 notes communes avec le soliste.
+
+### Hypothèse d'orchestration
+
+Aucune hypothèse propre à cette variante.
 
 ## Journal
 
 - **2026-10-23/24** — premières mesures (SOL, ZSamples) ; fiches suspendues (`_REPLICATION.md` § Sourdines : écart médian de 4 demi-tons entre corpus).
 - **2026-12-03** — mesures refaites depuis l'audio dans SOL, ZSamples, Xsamples et VO (`mesurer_variantes.py`), validation sous le protocole v1.3 § 9 (`Validation/variantes_validation.py`). Fiche générée.
+- **2026-12-04** — Fiche mise en trois niveaux (PROTOCOLE.md v1.3.2, § 8) ; descripteurs globaux nu → variante ajoutés à la mesure.

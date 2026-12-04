@@ -39,7 +39,7 @@ version_mesure: 2026-10-23-wav-v1
 
 # Clarinette basse en Sib
 
-> ## Statut des formants — protocole v1.2 (PROTOCOLE.md § 5)
+> ## Statut des formants — protocole v1.3.2 (PROTOCOLE.md § 5)
 >
 > Cinq corpus confrontés. Provenance de ce corpus : **VSL / ConTimbre / perso (Yan_Adds)**.
 >
@@ -99,9 +99,9 @@ Le LPC note à note place 1 244 Hz au 76e centile de son propre spectre
 formants n'ont pas été mesurés registre par registre.
 
 <!-- DEBUT-TRAVAUX-27-10 -->
-## Lignes de preuve complémentaires (générées depuis les travaux des 27–28/10/2026)
+### Lignes de preuve complémentaires (générées depuis les travaux des 27–28/10/2026)
 
-### Corroboration par le LPC, note par note
+#### Corroboration par le LPC, note par note
 
 Rang du formant dans son propre spectre : 50 % signifie que les deux méthodes ne s'accordent pas mieux là qu'ailleurs. Voir `../_APPARIEMENT-LPC.md`.
 
@@ -111,7 +111,7 @@ Rang du formant dans son propre spectre : 50 % signifie que les deux méthodes n
 | 2225 Hz | observé | 86,7 % |
 | 2487 Hz | observé | 82,2 % |
 
-### Effet de la nuance sur la localisation
+#### Effet de la nuance sur la localisation
 
 Part de pics **non localisables** — l'enveloppe n'y redescend pas de 3 dB des deux côtés, donc le formant n'a pas de largeur mesurable. Voir `../_LARGEUR-PAR-REGISTRE.md`.
 
@@ -125,7 +125,7 @@ Part de pics **non localisables** — l'enveloppe n'y redescend pas de 3 dB des 
 
 **Effet doux → fort : +10 points.** La localisation s'améliore en jeu fort.
 
-### Dans la table des mélanges
+#### Dans la table des mélanges
 
 21 paires calculées. **Indice acoustique de fusion moyen (méthode 12) : 20 %.** Indices calculés, sans validation par l'écoute. Voir `../_MELANGES.md`.
 

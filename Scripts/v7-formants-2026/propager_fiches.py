@@ -249,7 +249,11 @@ def main():
                              bloc_coincidence(nom), bloc_mel(nom)) if b]
         if not blocs:
             print('  — {:30s} aucune donnée'.format(nom)); continue
-        section = (DEBUT + '\n## Lignes de preuve complémentaires (générées depuis les '
+        # PROTOCOLE.md § 8 : ces lignes de preuve sont des mesures. Elles forment une
+        # sous-partie de « ## Mesure » (titre ###, blocs ####), et non un quatrième niveau
+        # entre la mesure et l'interprétation (corrigé le 04/12/2026).
+        blocs = [re.sub(r'^### ', '#### ', b, flags=re.M) for b in blocs]
+        section = (DEBUT + '\n### Lignes de preuve complémentaires (générées depuis les '
                    'travaux des 27–28/10/2026)\n\n'
                    + '\n\n'.join(blocs) + '\n\n' + FIN + '\n\n')
         if DEBUT in t:
@@ -263,7 +267,7 @@ def main():
         io.open(p, 'w', encoding='utf-8').write(t)
         n += 1
         print('  + {:30s} {}'.format(nom, ' · '.join(
-            b.split('\n')[0].replace('### ', '') for b in blocs)))
+            b.split('\n')[0].replace('#### ', '') for b in blocs)))
     print('\n%d fiches sur %d mises à jour' % (n, len(fiches)))
 
 if __name__ == '__main__':

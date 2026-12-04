@@ -40,7 +40,7 @@ version_mesure: 2026-10-23-wav-v1
 
 # Cor en Fa
 
-> ## Statut des formants — protocole v1.2 (PROTOCOLE.md § 5)
+> ## Statut des formants — protocole v1.3.2 (PROTOCOLE.md § 5)
 >
 > Cinq corpus confrontés. Provenance de ce corpus : **IRCAM (FullSOL2020)**.
 >
@@ -93,9 +93,9 @@ Le 739 Hz est le mieux circonscrit (résidu de 554 à 1 174 Hz). Le LPC note à 
 partir de F#5. Les formants n'ont pas été mesurés par registre ni par nuance.
 
 <!-- DEBUT-TRAVAUX-27-10 -->
-## Lignes de preuve complémentaires (générées depuis les travaux des 27–28/10/2026)
+### Lignes de preuve complémentaires (générées depuis les travaux des 27–28/10/2026)
 
-### Corroboration par le LPC, note par note
+#### Corroboration par le LPC, note par note
 
 Rang du formant dans son propre spectre : 50 % signifie que les deux méthodes ne s'accordent pas mieux là qu'ailleurs. Voir `../_APPARIEMENT-LPC.md`.
 
@@ -105,7 +105,7 @@ Rang du formant dans son propre spectre : 50 % signifie que les deux méthodes n
 | 2216 Hz | observé | 30,8 % |
 | 4183 Hz | observé | 0,0 % |
 
-### Effet de la nuance sur la localisation
+#### Effet de la nuance sur la localisation
 
 Part de pics **non localisables** — l'enveloppe n'y redescend pas de 3 dB des deux côtés, donc le formant n'a pas de largeur mesurable. Voir `../_LARGEUR-PAR-REGISTRE.md`.
 
@@ -119,7 +119,7 @@ Part de pics **non localisables** — l'enveloppe n'y redescend pas de 3 dB des 
 
 **Effet doux → fort : -8 points.** Elle se dégrade en jeu fort — comportement inverse de celui des trombones et de la trompette.
 
-### La couleur dépend de la nuance, et ne se lit que jusqu'au médium
+#### La couleur dépend de la nuance, et ne se lit que jusqu'au médium
 
 F1 du motif d'excitation, notes **pédale + grave + médium** réunies : au-dessus du médium la mesure donne la fondamentale et non une couleur (F1/f0 = 1,0, pente contre f0 de 1,03 au suraigu). Voir `../_REGISTRES-PEDALE.md`.
 
@@ -131,7 +131,7 @@ F1 du motif d'excitation, notes **pédale + grave + médium** réunies : au-dess
 
 **Aucune paire de corpus ne s'accorde à moins d'un demi-ton**, à aucune nuance. La couleur de cet instrument n'est pas répliquée.
 
-### Dans la table des mélanges
+#### Dans la table des mélanges
 
 21 paires calculées. **Indice acoustique de fusion moyen (méthode 12) : 17 %.** Indices calculés, sans validation par l'écoute. Voir `../_MELANGES.md`.
 

@@ -36,7 +36,7 @@ version_mesure: 2026-10-23-wav-v1
 
 # Tuba basse
 
-> ## Statut des formants — protocole v1.2 (PROTOCOLE.md § 5)
+> ## Statut des formants — protocole v1.3.2 (PROTOCOLE.md § 5)
 >
 > Cinq corpus confrontés. Provenance de ce corpus : **IRCAM (FullSOL2020)**.
 >
@@ -97,9 +97,9 @@ F2–F3 · aigu F3–D4 · suraigu au-dessus de D#4. Les formants n'ont pas ét�
 registre ni par nuance.
 
 <!-- DEBUT-TRAVAUX-27-10 -->
-## Lignes de preuve complémentaires (générées depuis les travaux des 27–28/10/2026)
+### Lignes de preuve complémentaires (générées depuis les travaux des 27–28/10/2026)
 
-### Corroboration par le LPC, note par note
+#### Corroboration par le LPC, note par note
 
 Rang du formant dans son propre spectre : 50 % signifie que les deux méthodes ne s'accordent pas mieux là qu'ailleurs. Voir `../_APPARIEMENT-LPC.md`.
 
@@ -111,7 +111,7 @@ Rang du formant dans son propre spectre : 50 % signifie que les deux méthodes n
 | 1244 Hz | observé | 74,2 % |
 | 1479 Hz | observé | 71,0 % |
 
-### Effet de la nuance sur la localisation
+#### Effet de la nuance sur la localisation
 
 Part de pics **non localisables** — l'enveloppe n'y redescend pas de 3 dB des deux côtés, donc le formant n'a pas de largeur mesurable. Voir `../_LARGEUR-PAR-REGISTRE.md`.
 
@@ -124,7 +124,7 @@ Part de pics **non localisables** — l'enveloppe n'y redescend pas de 3 dB des 
 
 **Effet doux → fort : -9 points.** Elle se dégrade en jeu fort — comportement inverse de celui des trombones et de la trompette.
 
-### La couleur dépend de la nuance, et ne se lit que jusqu'au médium
+#### La couleur dépend de la nuance, et ne se lit que jusqu'au médium
 
 F1 du motif d'excitation, notes **pédale + grave + médium** réunies : au-dessus du médium la mesure donne la fondamentale et non une couleur (F1/f0 = 1,0, pente contre f0 de 1,03 au suraigu). Voir `../_REGISTRES-PEDALE.md`.
 
@@ -139,13 +139,13 @@ F1 du motif d'excitation, notes **pédale + grave + médium** réunies : au-dess
 
 - **doux** : SOL 149 Hz / VO 147 Hz — **0,3 demi-ton**, pentes contre f0 -0,20 et -0,25
 
-### La carte vocalique corrobore-t-elle les formants ?
+#### La carte vocalique corrobore-t-elle les formants ?
 
 **Non.** F1 0,0 % contre 3,2 % au témoin — soit le hasard, ou moins. Les deux méthodes ne mesurent pas la même région du spectre : F1 se situe en médiane à 15,5 demi-tons du formant retenu le plus proche, parce que la méthode 8 ne mesure rien sous 3,2 à 5,7 fois f0_min.
 
 Témoin : les propres formants de l'instrument transposés de ±2 à ±6 demi-tons, ce qui conserve leur nombre et leur espacement. Voir `../_COINCIDENCES-F2.md`.
 
-### Dans la table des mélanges
+#### Dans la table des mélanges
 
 20 paires calculées. **Indice acoustique de fusion moyen (méthode 12) : 24 %.** Indices calculés, sans validation par l'écoute. Voir `../_MELANGES.md`.
 

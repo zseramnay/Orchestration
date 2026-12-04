@@ -35,7 +35,7 @@ version_mesure: 2026-10-23-wav-v1
 
 # Tuba contrebasse
 
-> ## Statut des formants — protocole v1.2 (PROTOCOLE.md § 5)
+> ## Statut des formants — protocole v1.3.2 (PROTOCOLE.md § 5)
 >
 > Cinq corpus confrontés. Provenance de ce corpus : **VSL / ConTimbre / perso (Yan_Adds)**.
 >
@@ -93,9 +93,9 @@ L'entrée « tubas » de `Data/registres.md` est inadaptée : la tessiture mesur
 monte à C#5. Elle est à redéfinir.
 
 <!-- DEBUT-TRAVAUX-27-10 -->
-## Lignes de preuve complémentaires (générées depuis les travaux des 27–28/10/2026)
+### Lignes de preuve complémentaires (générées depuis les travaux des 27–28/10/2026)
 
-### La couleur dépend de la nuance, et ne se lit que jusqu'au médium
+#### La couleur dépend de la nuance, et ne se lit que jusqu'au médium
 
 F1 du motif d'excitation, notes **pédale + grave + médium** réunies : au-dessus du médium la mesure donne la fondamentale et non une couleur (F1/f0 = 1,0, pente contre f0 de 1,03 au suraigu). Voir `../_REGISTRES-PEDALE.md`.
 
@@ -106,7 +106,7 @@ F1 du motif d'excitation, notes **pédale + grave + médium** réunies : au-dess
 
 **Aucune paire utilisable.** Les deux seuls corpus de cet instrument, SOL (`Yan_Adds-Divers`) et VN, sont **la même bibliothèque** — même nombre d'échantillons au sample près, corrélation 0,996. Ils s'accordent de fait à 0,06 demi-ton sur la tessiture basse, et **cela ne compte pas** : c'est la même source comparée à elle-même. Voir la règle de provenance dans `../_CORPUS-CROISES.md`. La couleur de cet instrument reste **non répliquée**, faute de second corpus.
 
-### Dans la table des mélanges
+#### Dans la table des mélanges
 
 20 paires calculées. **Indice acoustique de fusion moyen (méthode 12) : 20 %.** Indices calculés, sans validation par l'écoute. Voir `../_MELANGES.md`.
 

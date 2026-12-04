@@ -36,7 +36,7 @@ version_mesure: 2026-10-23-wav-v1
 
 # Flûte basse
 
-> ## Statut des formants — protocole v1.2 (PROTOCOLE.md § 5)
+> ## Statut des formants — protocole v1.3.2 (PROTOCOLE.md § 5)
 >
 > Cinq corpus confrontés. Provenance de ce corpus : **VSL / ConTimbre / perso (Yan_Adds)**.
 >
@@ -88,9 +88,9 @@ Statut de l'instrument : **observé hors SOL**.
 Non définis dans `Data/registres.md`.
 
 <!-- DEBUT-TRAVAUX-27-10 -->
-## Lignes de preuve complémentaires (générées depuis les travaux des 27–28/10/2026)
+### Lignes de preuve complémentaires (générées depuis les travaux des 27–28/10/2026)
 
-### Dans la table des mélanges
+#### Dans la table des mélanges
 
 18 paires calculées. **Indice acoustique de fusion moyen (méthode 12) : 15 %.** Indices calculés, sans validation par l'écoute. Voir `../_MELANGES.md`.
 
