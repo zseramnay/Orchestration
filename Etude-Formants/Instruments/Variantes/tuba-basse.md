@@ -46,20 +46,19 @@ source: Validation/variantes.json (2026-12-03, 5000 tirages)
 | — | apparu : 554 Hz |
 | — | apparu : 311 Hz |
 
-Descripteurs globaux, instrument nu → variante, médianes sur les notes communes (spectres sans attaque, `descripteurs_variantes.py`). Le centroïde est sensible au bruit de fond quand la variante est beaucoup plus faible que l'instrument nu.
+Descripteurs globaux, instrument nu → variante, médianes sur les couples note × nuance communs, à nuance égale (spectres sans attaque, `descripteurs_variantes.py`). Un corpus absent du tableau n'a pas assez de couples communs. Le centroïde est sensible au bruit de fond quand la variante est beaucoup plus faible que l'instrument nu.
 
-| Corpus | Notes communes | Centroïde | Étendue / centroïde | Part sous 1 kHz |
+| Corpus | Couples note × nuance | Centroïde | Étendue / centroïde | Part sous 1 kHz |
 |---|---|---|---|---|
-| SOL | 36 | 443 → 764 Hz | 1,43 → 1,27 | 0,93 → 0,78 |
-| ZSamples | 18 | 400 → 469 Hz | 0,90 → 1,14 | 0,97 → 0,94 |
+| ZSamples | 30 | 425 → 489 Hz | 0,91 → 1,09 | 0,99 → 0,98 |
 
 **Lecture.** Par rapport à l'instrument nu (fiche SOL : 466, 659, 987, 1 479) : 1 conservé, 3 disparus, 2 apparus.
 
 ### Interprétation acoustique
 
 Un seul formant proche de l'instrument nu (1 396 Hz contre 1 479 Hz) ; les autres sont nouveaux, et
-aucun n'est retrouvé dans ZSamples. Dans SOL, le centroïde monte de 443 à 764 Hz et la part sous
-1 kHz baisse : la sourdine y amincit le son ; ZSamples ne le confirme pas.
+aucun n'est retrouvé dans ZSamples. Dans SOL, les sons avec sourdine sont enregistrés aux nuances p et f, absentes de l'instrument nu (pp, mf, ff) : à nuance égale, les descripteurs ne sont pas comparables.
+Dans ZSamples, le centroïde monte un peu (425 → 489 Hz) et la part sous 1 kHz ne change pas.
 
 ### Hypothèse d'orchestration
 

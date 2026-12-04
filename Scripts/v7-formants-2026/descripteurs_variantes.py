@@ -8,7 +8,8 @@ Lit uniquement les spectres moyens sans attaque déjà conservés dans `Mesures/
     Mesures/<corpus>/<instrument>.spectres.txt       instrument nu, autres corpus
     Mesures/Variantes/<corpus>/<variante>.spectres.txt
 
-Pour chaque note présente des deux côtés (nuances moyennées), on calcule sur le spectre
+Pour chaque couple (note, nuance) présent des deux côtés — à nuance ÉGALE, depuis le
+04/12/2026 —, on calcule sur le spectre
 d'amplitude : centroïde, étendue / centroïde, part d'amplitude sous 1 kHz. On rapporte les
 médianes sur les notes communes. Ce sont les deux composantes spectrales de l'ancien indice
 de volume (Etude-Volume, V1 et V2), recalculées sans attaque.
@@ -46,8 +47,11 @@ def lire_spectres(p):
         if len(parts) < 100:
             continue
         nom = parts[0].split('/')[-1]
-        m = re.search(r'-([A-G]#?\d)-', nom)
-        d.setdefault(m.group(1) if m else nom, []).append(np.array(parts[1:], float))
+        # Clé = (note, nuance). Corrigé le 04/12/2026 : la clé était la note seule, si bien
+        # que l'instrument nu (pp, mf et ff moyennés, en amplitude : le ff domine) était
+        # comparé à une variante souvent enregistrée en mf seulement.
+        m = re.search(r'-([A-G]#?\d)-([a-z]+)(?:-|\.)', nom)
+        d.setdefault((m.group(1), m.group(2)) if m else nom, []).append(np.array(parts[1:], float))
     _cache[p] = {k: np.mean(v, axis=0) for k, v in d.items()}
     return _cache[p]
 

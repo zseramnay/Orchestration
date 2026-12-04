@@ -73,6 +73,8 @@ SYNTHESES = [
     ('reference-feminine', 'Voix d\'homme ou voix de femme ?', '_REFERENCE-FEMININE.md'),
     ('verification-vocalique', 'La carte, corpus contre corpus', '_VERIFICATION-VOCALIQUE.md'),
     ('heritage', "L'ancienne étude, et pourquoi", '_VERIFICATION-GRAVES.md'),
+    ('reverification-anciennes', "Trois conclusions de l'ancienne étude, revérifiées",
+     '_REVERIFICATION-ANCIENNES.md'),
 ]
 
 # Les figures sont produites par figures.py, qui écrit aussi figures.json :

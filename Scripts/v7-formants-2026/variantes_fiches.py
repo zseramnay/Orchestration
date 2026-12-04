@@ -165,10 +165,11 @@ def bloc_descripteurs(v):
     if not lignes:
         return []
     ref = 'nu' if v['groupe'] == 'sourdine' else 'soliste'
-    return (['Descripteurs globaux, instrument %s → variante, médianes sur les notes communes '
-             '(spectres sans attaque, `descripteurs_variantes.py`). Le centroïde est sensible au '
+    return (['Descripteurs globaux, instrument %s → variante, médianes sur les couples note × '
+             'nuance communs, à nuance égale (spectres sans attaque, `descripteurs_variantes.py`). '
+             'Un corpus absent du tableau n\'a pas assez de couples communs. Le centroïde est sensible au '
              'bruit de fond quand la variante est beaucoup plus faible que l\'instrument %s.' % (ref, ref),
-             '', '| Corpus | Notes communes | Centroïde | Étendue / centroïde | Part sous 1 kHz |',
+             '', '| Corpus | Couples note × nuance | Centroïde | Étendue / centroïde | Part sous 1 kHz |',
              '|---|---|---|---|---|'] + lignes + [''])
 
 

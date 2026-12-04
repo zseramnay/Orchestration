@@ -10,7 +10,7 @@
 <div class="bandeau"><h1>Trombone ténor — sourdines</h1><p>5 variante(s) · statuts selon le protocole § 9</p></div>
 <p class="fil"><a href="../index.html">Sommaire</a> › Sourdines et pupitres</p>
 <blockquote>
-<p>Fiche <strong>générée</strong> depuis <code>Validation/variantes.json</code> selon le <a href="../syntheses/protocole.html">protocole</a> § 9 : mêmes statuts que pour les instruments (<strong>répliqué</strong> ≥ 3 corpus ; <strong>probable</strong> q ≤ 0,10 sous N2 ; <strong>observé</strong>), plus <strong>non retrouvé</strong> — formant absent de l'autre exemplaire enregistré alors que celui-ci l'aurait montré à la même force. Les variantes forment une famille de tests séparée : les statuts de la fiche de l'instrument ne sont pas touchés. Interprétation d'ensemble : <a href="../syntheses/sourdines-pupitres.html"><code>_SOURDINES-PUPITRES.md</code></a>.</p>
+<p>Fiche <strong>générée</strong> depuis <code>Validation/variantes.json</code> selon le <a href="../syntheses/protocole.html">protocole</a> § 9 : mêmes statuts que pour les instruments (<strong>répliqué</strong> ≥ 3 corpus ; <strong>probable</strong> q ≤ 0,10 sous N2 ; <strong>observé</strong>), plus <strong>non retrouvé</strong> — formant absent de l'autre exemplaire enregistré alors que celui-ci l'aurait montré à la même force. Les variantes forment une famille de tests séparée : les statuts de la fiche de l'instrument ne sont pas touchés. Chaque variante suit les trois niveaux du § 8 : la <strong>mesure</strong> est générée, l'<strong>interprétation acoustique</strong> et l'<strong>hypothèse d'orchestration</strong> sont rédigées (<code>Scripts/v7-formants-2026/textes_variantes.md</code>). Interprétation d'ensemble : <a href="../syntheses/sourdines-pupitres.html"><code>_SOURDINES-PUPITRES.md</code></a>.</p>
 </blockquote>
 <table>
 <thead>
@@ -57,6 +57,7 @@
 <h2 id="trombone-tenor-cup">Trombone ténor + cup</h2>
 <figure><img src="../figures/variante-trombone-tenor-cup.png" alt="Résidu local médian. Gris : l&#x27;instrument sans sourdine (ou le soliste) dans SOL ; couleurs : la variante, corpus par cor" loading="lazy"><figcaption>Résidu local médian. Gris : l&#x27;instrument sans sourdine (ou le soliste) dans SOL ; couleurs : la variante, corpus par corpus. Traits : formants de la variante dans SOL — plein foncé répliqué, plein clair probable, tireté observé, pointillé rouge non retrouvé. ◆ : zone probable hors SOL.</figcaption></figure>
 
+<h3 id="mesure">Mesure</h3>
 <table>
 <thead>
 <tr>
@@ -183,10 +184,55 @@
 </tr>
 </tbody>
 </table>
+<p>Descripteurs globaux, instrument nu → variante, médianes sur les couples note × nuance communs, à nuance égale (spectres sans attaque, <code>descripteurs_variantes.py</code>). Un corpus absent du tableau n'a pas assez de couples communs. Le centroïde est sensible au bruit de fond quand la variante est beaucoup plus faible que l'instrument nu.</p>
+<table>
+<thead>
+<tr>
+<th>Corpus</th>
+<th>Couples note × nuance</th>
+<th>Centroïde</th>
+<th>Étendue / centroïde</th>
+<th>Part sous 1 kHz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SOL</td>
+<td>31</td>
+<td>806 → 1 018 Hz</td>
+<td>1,03 → 0,99</td>
+<td>0,79 → 0,69</td>
+</tr>
+<tr>
+<td>ZSamples</td>
+<td>33</td>
+<td>1 051 → 951 Hz</td>
+<td>0,92 → 1,06</td>
+<td>0,62 → 0,76</td>
+</tr>
+<tr>
+<td>Xsamples</td>
+<td>33</td>
+<td>1 185 → 2 408 Hz</td>
+<td>0,76 → 0,90</td>
+<td>0,55 → 0,36</td>
+</tr>
+</tbody>
+</table>
 <p><strong>Lecture.</strong> <strong>1 244 Hz (Ré♯6)</strong> est retrouvé dans Xsamples au même point de grille et dépasse le hasard (q &lt; 0,001 sous N2 ±6, 0,097 sous ±12) : <strong>probable</strong>. <strong>2 635 Hz (Mi7)</strong>, absent de SOL, est commun à Xsamples et ZSamples : <strong>probable hors SOL</strong> (q 0,124 / 0,097). Par rapport à l'instrument nu (fiche SOL : 830, 1 567, 2 091, 3 134) : 1 conservé, 3 disparus, 2 apparus.</p>
+<h3 id="interpretation-acoustique">Interprétation acoustique</h3>
+<p>Le formant répliqué du trombone nu, 830 Hz, disparaît ; le 2 091 Hz est conservé. Une région vers
+1 244 Hz apparaît, probable (SOL + Xsamples), et elle est aussi probable avec la sourdine sèche.
+ZSamples et Xsamples partagent en outre 2 635 Hz (probable hors SOL, de justesse). C'est
+compatible avec une résonance propre au volume de la cup, voisine de celle de la sèche.</p>
+<h3 id="hypothese-dorchestration">Hypothèse d'orchestration</h3>
+<p>Avec cup ou sèche, la couleur du trombone se déplacerait de la région de 830 Hz vers celle de
+1,2 kHz. Hypothèse testable : comparer à l'écoute les deux sourdines et l'instrument nu sur une
+même phrase.</p>
 <h2 id="trombone-tenor-harmon">Trombone ténor + harmon</h2>
 <figure><img src="../figures/variante-trombone-tenor-harmon.png" alt="Résidu local médian. Gris : l&#x27;instrument sans sourdine (ou le soliste) dans SOL ; couleurs : la variante, corpus par cor" loading="lazy"><figcaption>Résidu local médian. Gris : l&#x27;instrument sans sourdine (ou le soliste) dans SOL ; couleurs : la variante, corpus par corpus. Traits : formants de la variante dans SOL — plein foncé répliqué, plein clair probable, tireté observé, pointillé rouge non retrouvé. ◆ : zone probable hors SOL.</figcaption></figure>
 
+<h3 id="mesure_1">Mesure</h3>
 <table>
 <thead>
 <tr>
@@ -274,10 +320,49 @@
 </tr>
 </tbody>
 </table>
+<p>Descripteurs globaux, instrument nu → variante, médianes sur les couples note × nuance communs, à nuance égale (spectres sans attaque, <code>descripteurs_variantes.py</code>). Un corpus absent du tableau n'a pas assez de couples communs. Le centroïde est sensible au bruit de fond quand la variante est beaucoup plus faible que l'instrument nu.</p>
+<table>
+<thead>
+<tr>
+<th>Corpus</th>
+<th>Couples note × nuance</th>
+<th>Centroïde</th>
+<th>Étendue / centroïde</th>
+<th>Part sous 1 kHz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SOL</td>
+<td>35</td>
+<td>797 → 667 Hz</td>
+<td>1,03 → 1,96</td>
+<td>0,80 → 0,83</td>
+</tr>
+<tr>
+<td>ZSamples</td>
+<td>34</td>
+<td>1 047 → 697 Hz</td>
+<td>1,01 → 1,55</td>
+<td>0,63 → 0,89</td>
+</tr>
+</tbody>
+</table>
 <p><strong>Lecture.</strong> Par rapport à l'instrument nu (fiche SOL : 830, 1 567, 2 091, 3 134) : 1 conservé, 3 disparus, 1 apparu.</p>
+<h3 id="interpretation-acoustique_1">Interprétation acoustique</h3>
+<p>Le 830 Hz du trombone nu disparaît, et les deux formants de SOL sont observés seulement. ρ vaut
+0,96 dans SOL : le pic suit la note plus qu'une résonance fixe. Les descripteurs, eux, vont dans
+le même sens dans les deux corpus : spectre plus large et part sous 1 kHz plus forte. La wah
+fermée fait de même (<code>../_REVERIFICATION-ANCIENNES.md</code>). C'est compatible avec une sourdine dont la
+cavité est presque fermée sur l'axe du pavillon.</p>
+<h3 id="hypothese-dorchestration_1">Hypothèse d'orchestration</h3>
+<p>La harmon, comme la wah fermée, donnerait au trombone un son plus « large » au sens de Koechlin
+que l'instrument nu. Hypothèse testable : écoute comparée des deux sourdines et de l'instrument nu,
+note à note.</p>
 <h2 id="trombone-tenor-sourdine-seche">Trombone ténor + sourdine sèche</h2>
 <figure><img src="../figures/variante-trombone-tenor-sourdine-seche.png" alt="Résidu local médian. Gris : l&#x27;instrument sans sourdine (ou le soliste) dans SOL ; couleurs : la variante, corpus par cor" loading="lazy"><figcaption>Résidu local médian. Gris : l&#x27;instrument sans sourdine (ou le soliste) dans SOL ; couleurs : la variante, corpus par corpus. Traits : formants de la variante dans SOL — plein foncé répliqué, plein clair probable, tireté observé, pointillé rouge non retrouvé. ◆ : zone probable hors SOL.</figcaption></figure>
 
+<h3 id="mesure_2">Mesure</h3>
 <table>
 <thead>
 <tr>
@@ -381,10 +466,46 @@
 </tr>
 </tbody>
 </table>
+<p>Descripteurs globaux, instrument nu → variante, médianes sur les couples note × nuance communs, à nuance égale (spectres sans attaque, <code>descripteurs_variantes.py</code>). Un corpus absent du tableau n'a pas assez de couples communs. Le centroïde est sensible au bruit de fond quand la variante est beaucoup plus faible que l'instrument nu.</p>
+<table>
+<thead>
+<tr>
+<th>Corpus</th>
+<th>Couples note × nuance</th>
+<th>Centroïde</th>
+<th>Étendue / centroïde</th>
+<th>Part sous 1 kHz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SOL</td>
+<td>31</td>
+<td>806 → 790 Hz</td>
+<td>1,03 → 1,06</td>
+<td>0,79 → 0,83</td>
+</tr>
+<tr>
+<td>ZSamples</td>
+<td>34</td>
+<td>1 047 → 1 254 Hz</td>
+<td>1,12 → 0,88</td>
+<td>0,63 → 0,46</td>
+</tr>
+</tbody>
+</table>
 <p><strong>Lecture.</strong> <strong>1 244 Hz (Ré♯6)</strong> est retrouvé dans ZSamples au même point de grille et dépasse le hasard (q &lt; 0,001 sous N2 ±6, 0,097 sous ±12) : <strong>probable</strong>. Par rapport à l'instrument nu (fiche SOL : 830, 1 567, 2 091, 3 134) : 0 conservé, 4 disparus, 3 apparus.</p>
+<h3 id="interpretation-acoustique_2">Interprétation acoustique</h3>
+<p>Aucun formant du trombone nu ne subsiste. La région de 1 244 Hz est probable (SOL + ZSamples),
+comme avec la cup. Les deux corpus déplacent les descripteurs en sens opposés : la part sous
+1 kHz monte dans SOL et chute dans ZSamples. Le formant se réplique, la balance globale non.</p>
+<h3 id="hypothese-dorchestration_2">Hypothèse d'orchestration</h3>
+<p>Voir la cup : la région de 1,2 kHz serait la couleur commune des deux sourdines, à vérifier à
+l'écoute.</p>
 <h2 id="trombone-tenor-wah-ferme">Trombone ténor + wah fermé</h2>
 <figure><img src="../figures/variante-trombone-tenor-wah-ferme.png" alt="Résidu local médian. Gris : l&#x27;instrument sans sourdine (ou le soliste) dans SOL ; couleurs : la variante, corpus par cor" loading="lazy"><figcaption>Résidu local médian. Gris : l&#x27;instrument sans sourdine (ou le soliste) dans SOL ; couleurs : la variante, corpus par corpus. Traits : formants de la variante dans SOL — plein foncé répliqué, plein clair probable, tireté observé, pointillé rouge non retrouvé. ◆ : zone probable hors SOL.</figcaption></figure>
 
+<h3 id="mesure_3">Mesure</h3>
 <table>
 <thead>
 <tr>
@@ -460,10 +581,45 @@
 </tr>
 </tbody>
 </table>
-<p><strong>Lecture.</strong> 1 660 Hz : ce formant n'existe pas dans l'autre exemplaire enregistré, qui l'aurait pourtant montré. C'est une propriété de <strong>cette</strong> sourdine-là, pas du type de sourdine. Par rapport à l'instrument nu (fiche SOL : 830, 1 567, 2 091, 3 134) : 1 conservé, 3 disparus, 0 apparu.</p>
+<p>Descripteurs globaux, instrument nu → variante, médianes sur les couples note × nuance communs, à nuance égale (spectres sans attaque, <code>descripteurs_variantes.py</code>). Un corpus absent du tableau n'a pas assez de couples communs. Le centroïde est sensible au bruit de fond quand la variante est beaucoup plus faible que l'instrument nu.</p>
+<table>
+<thead>
+<tr>
+<th>Corpus</th>
+<th>Couples note × nuance</th>
+<th>Centroïde</th>
+<th>Étendue / centroïde</th>
+<th>Part sous 1 kHz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SOL</td>
+<td>31</td>
+<td>806 → 850 Hz</td>
+<td>1,03 → 1,59</td>
+<td>0,79 → 0,83</td>
+</tr>
+<tr>
+<td>ZSamples</td>
+<td>33</td>
+<td>1 051 → 847 Hz</td>
+<td>0,92 → 1,30</td>
+<td>0,62 → 0,80</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Lecture.</strong> 1 660 Hz : ce formant n'existe pas dans l'autre exemplaire enregistré, qui l'aurait pourtant montré. Par rapport à l'instrument nu (fiche SOL : 830, 1 567, 2 091, 3 134) : 1 conservé, 3 disparus, 0 apparu.</p>
+<h3 id="interpretation-acoustique_3">Interprétation acoustique</h3>
+<p>Le seul formant de SOL, 1 660 Hz (voisin du 1 567 Hz de l'instrument nu), est absent de ZSamples,
+qui l'aurait montré. Les descripteurs se répliquent en revanche : spectre plus large, part sous
+1 kHz plus forte, dans les deux corpus, comme avec la harmon.</p>
+<h3 id="hypothese-dorchestration_3">Hypothèse d'orchestration</h3>
+<p>Voir la harmon : les deux sourdines élargiraient le son du trombone. Hypothèse testable à l'écoute.</p>
 <h2 id="trombone-tenor-wah-ouvert">Trombone ténor + wah ouvert</h2>
 <figure><img src="../figures/variante-trombone-tenor-wah-ouvert.png" alt="Résidu local médian. Gris : l&#x27;instrument sans sourdine (ou le soliste) dans SOL ; couleurs : la variante, corpus par cor" loading="lazy"><figcaption>Résidu local médian. Gris : l&#x27;instrument sans sourdine (ou le soliste) dans SOL ; couleurs : la variante, corpus par corpus. Traits : formants de la variante dans SOL — plein foncé répliqué, plein clair probable, tireté observé, pointillé rouge non retrouvé. ◆ : zone probable hors SOL.</figcaption></figure>
 
+<h3 id="mesure_4">Mesure</h3>
 <table>
 <thead>
 <tr>
@@ -559,11 +715,47 @@
 </tr>
 </tbody>
 </table>
-<p><strong>Lecture.</strong> <strong>2 091 Hz (Do7)</strong> est retrouvé dans ZSamples au même point de grille et dépasse le hasard (q &lt; 0,001 sous N2 ±6, 0,097 sous ±12) : <strong>probable</strong>. 1 479 Hz : ce formant n'existe pas dans l'autre exemplaire enregistré, qui l'aurait pourtant montré. C'est une propriété de <strong>cette</strong> sourdine-là, pas du type de sourdine. Par rapport à l'instrument nu (fiche SOL : 830, 1 567, 2 091, 3 134) : 2 conservés, 2 disparus, 1 apparu.</p>
+<p>Descripteurs globaux, instrument nu → variante, médianes sur les couples note × nuance communs, à nuance égale (spectres sans attaque, <code>descripteurs_variantes.py</code>). Un corpus absent du tableau n'a pas assez de couples communs. Le centroïde est sensible au bruit de fond quand la variante est beaucoup plus faible que l'instrument nu.</p>
+<table>
+<thead>
+<tr>
+<th>Corpus</th>
+<th>Couples note × nuance</th>
+<th>Centroïde</th>
+<th>Étendue / centroïde</th>
+<th>Part sous 1 kHz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SOL</td>
+<td>31</td>
+<td>806 → 865 Hz</td>
+<td>1,03 → 0,96</td>
+<td>0,79 → 0,74</td>
+</tr>
+<tr>
+<td>ZSamples</td>
+<td>31</td>
+<td>1 422 → 1 246 Hz</td>
+<td>0,90 → 0,90</td>
+<td>0,49 → 0,42</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Lecture.</strong> <strong>2 091 Hz (Do7)</strong> est retrouvé dans ZSamples au même point de grille et dépasse le hasard (q &lt; 0,001 sous N2 ±6, 0,097 sous ±12) : <strong>probable</strong>. 1 479 Hz : ce formant n'existe pas dans l'autre exemplaire enregistré, qui l'aurait pourtant montré. Par rapport à l'instrument nu (fiche SOL : 830, 1 567, 2 091, 3 134) : 2 conservés, 2 disparus, 1 apparu.</p>
+<h3 id="interpretation-acoustique_4">Interprétation acoustique</h3>
+<p>La wah ouverte est la seule sourdine qui conserve un formant du trombone nu, 2 091 Hz, et il y est
+probable (SOL + ZSamples). Le 1 479 Hz de SOL n'est pas retrouvé dans ZSamples. À nuance égale,
+l'étendue relative du spectre baisse dans SOL et ne bouge pas dans ZSamples.</p>
+<h3 id="hypothese-dorchestration_4">Hypothèse d'orchestration</h3>
+<p>La wah ouverte garderait une part de la couleur du trombone nu, au contraire des autres sourdines.
+Hypothèse testable : écoute comparée de la wah ouverte, de la wah fermée et de l'instrument nu.</p>
 <h2 id="journal">Journal</h2>
 <ul>
 <li><strong>2026-10-23/24</strong> — premières mesures (SOL, ZSamples) ; fiches suspendues (<code>_REPLICATION.md</code> § Sourdines : écart médian de 4 demi-tons entre corpus).</li>
 <li><strong>2026-12-03</strong> — mesures refaites depuis l'audio dans SOL, ZSamples, Xsamples et VO (<code>mesurer_variantes.py</code>), validation sous le protocole v1.3 § 9 (<code>Validation/variantes_validation.py</code>). Fiche générée.</li>
+<li><strong>2026-12-04</strong> — Fiche mise en trois niveaux (PROTOCOLE.md v1.3.2, § 8) ; descripteurs globaux nu → variante ajoutés à la mesure ; harmon et wah fermée revues dans <code>../_REVERIFICATION-ANCIENNES.md</code>.</li>
 </ul>
 <footer>Référence formantique de l'orchestre — Yan Maresz · page produite par <code>construire_site.py</code> depuis les fiches et <code>Resultats-v7/</code>.</footer>
 </body>

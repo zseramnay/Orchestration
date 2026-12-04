@@ -9,7 +9,7 @@
 <body>
 <div class="bandeau"><h1>Le protocole figé</h1></div>
 <p class="fil"><a href="../index.html">Sommaire</a> › Synthèses</p>
-<h1>Protocole figé — version 1.3.1 (3 décembre 2026)</h1>
+<h1>Protocole figé — version 1.3.2 (4 décembre 2026)</h1>
 <p>Ce fichier fixe <strong>toutes</strong> les règles qui produisent un chiffre ou un statut publié. Il fait
 foi en cas de désaccord avec un autre document. <code>00-METHODE.md</code> garde la justification des
 choix ; ce fichier ne dit que <strong>ce qui est appliqué</strong>.</p>
@@ -20,8 +20,9 @@ rend <strong>exploratoire</strong> tout résultat obtenu sur ces données-là : 
 données neuves (§ 7).</p>
 <p>Le § 1 à § 4 décrivent la chaîne de mesure et de confrontation, constatée dans le code.
 Le § 5 (statuts) est <strong>implémenté depuis la v1.1</strong> (<code>statut_protocole.py</code>), la marge de
-détection (§ 6.3) depuis la v1.2, les sourdines et pupitres (§ 9) depuis la v1.3. Restent à faire : la confirmation sur un corpus neuf (§ 7)
-et la séparation des trois niveaux de texte dans les fiches (§ 8).</p>
+détection (§ 6.3) depuis la v1.2, les sourdines et pupitres (§ 9) depuis la v1.3. La séparation
+des trois niveaux de texte (§ 8) est appliquée aux 22 fiches depuis la v1.2 et aux fiches de
+variantes depuis la v1.3.2. Reste à faire : la confirmation sur un corpus neuf (§ 7).</p>
 <hr />
 <h2>1. Corpus</h2>
 <table>
@@ -289,6 +290,11 @@ et chiffres, générés), <strong>Interprétation acoustique</strong> (« compat
 <strong>Hypothèse d'orchestration</strong> (« hypothèse testable » tant qu'aucune écoute contrôlée ne l'a
 validée). Les pourcentages de la méthode 12 s'écrivent <strong>« indice acoustique de fusion »</strong>.
 Toute fréquence publiée s'accompagne de sa note tempérée, car la résolution est d'un demi-ton.</p>
+<p>Tout ce qui est mesuré appartient au niveau <strong>Mesure</strong>, y compris les lignes de preuve
+complémentaires (LPC, nuance, carte vocalique, mélanges), qui en sont une sous-partie (v1.3.2).
+Dans les fiches de variantes (§ 9), la mesure est générée et les deux autres niveaux sont lus
+dans <code>Scripts/v7-formants-2026/textes_variantes.md</code>, rédigé ; une variante sans texte reçoit un
+renvoi à <code>_SOURDINES-PUPITRES.md</code>.</p>
 <h2>9. Sourdines et pupitres — famille séparée (v1.3)</h2>
 <p><strong>Données.</strong> 30 configurations mesurées depuis l'audio par
 <code>Scripts/v7-formants-2026/mesurer_variantes.py</code>, avec la chaîne des § 2–3 sans aucun
@@ -396,7 +402,7 @@ générée (v1.1).</p>
 </tr>
 </tbody>
 </table>
-<h2>Annexe B — empreintes (SHA-256, 16 premiers caractères), v1.3.1</h2>
+<h2>Annexe B — empreintes (SHA-256, 16 premiers caractères), v1.3.2</h2>
 <table>
 <thead>
 <tr>
@@ -423,8 +429,8 @@ générée (v1.1).</p>
 </tr>
 <tr>
 <td><code>Scripts/v7-formants-2026/statut_protocole.py</code></td>
-<td><code>4c38367592cd58a3</code></td>
-<td>nouveau</td>
+<td><code>f90a88c6add1e717</code></td>
+<td>version affichée 1.3.2 (v1.3.2)</td>
 </tr>
 <tr>
 <td><code>Scripts/v7-formants-2026/exporter_csv.py</code></td>
@@ -433,8 +439,8 @@ générée (v1.1).</p>
 </tr>
 <tr>
 <td><code>Scripts/v7-site/construire_site.py</code></td>
-<td><code>967156e0f490e224</code></td>
-<td>pages <code>variantes/</code> (v1.3)</td>
+<td><code>95f4fd93a5f83ba0</code></td>
+<td>pages <code>variantes/</code> (v1.3) ; page de revérification (v1.3.2, suite)</td>
 </tr>
 <tr>
 <td><code>Scripts/v7-site/figures.py</code></td>
@@ -478,8 +484,28 @@ générée (v1.1).</p>
 </tr>
 <tr>
 <td><code>Scripts/v7-formants-2026/variantes_fiches.py</code></td>
-<td><code>e3e973564cc6aca5</code></td>
-<td>nouveau (v1.3)</td>
+<td><code>569907163fc18e38</code></td>
+<td>nouveau (v1.3) ; trois niveaux et descripteurs (v1.3.2) ; libellé du tableau (v1.3.2, suite)</td>
+</tr>
+<tr>
+<td><code>Scripts/v7-formants-2026/textes_variantes.md</code></td>
+<td><code>4caa13b3fe2a5120</code></td>
+<td>nouveau (v1.3.2) : textes rédigés des variantes ; corrigé (v1.3.2, suite)</td>
+</tr>
+<tr>
+<td><code>Scripts/v7-formants-2026/descripteurs_variantes.py</code></td>
+<td><code>ad481a92e58e988d</code></td>
+<td>nouveau (v1.3.2) ; à nuance égale (v1.3.2, suite)</td>
+</tr>
+<tr>
+<td><code>Scripts/v7-formants-2026/propager_fiches.py</code></td>
+<td><code>2150ac86e1bd6d74</code></td>
+<td>lignes de preuve sous « Mesure » (v1.3.2)</td>
+</tr>
+<tr>
+<td><code>Scripts/v7-formants-2026/reverifier_anciennes.py</code></td>
+<td><code>f93895f3c9b6c85c</code></td>
+<td>nouveau (v1.3.2), hors chaîne des statuts</td>
 </tr>
 <tr>
 <td><code>Scripts/v7-site/fig_variantes.py</code></td>
@@ -495,8 +521,9 @@ des instruments sans formant dans SOL) → <code>statut_formants.py --tout --ecr
 <code>figures.py</code> → <code>fig_simplifiee.py</code> → <code>construire_site.py</code>. Variantes (§ 9) : <code>mesurer_variantes.py</code>
 → <code>Validation/variantes_validation.py</code> → <code>variantes_fiches.py</code> → <code>fig_variantes.py</code> (après
 <code>figures.py</code>, qui réécrit <code>figures.json</code>) → <code>construire_site.py</code>. Contrôle :
-<code>Reproduction/reproduire.py</code> (rapport <code>reproduction-2026-12-03-0806.md</code> : <strong>REPRODUIT</strong>, niveau
-2b compris).</p>
+<code>Reproduction/reproduire.py</code> (rapport <code>reproduction-2026-12-04-1639.md</code> : <strong>REPRODUIT</strong>, niveau
+2b compris ; seul écart, un arrondi de 1 Hz déjà connu sur VO / trombone basse). Les fiches des
+22 instruments passent ensuite par <code>propager_fiches.py</code>.</p>
 <h2>Journal</h2>
 <ul>
 <li><strong>1.0 — 2026-12-02.</strong> Première version. Rassemble les règles en vigueur (§ 1–4, constatées
@@ -550,6 +577,34 @@ des instruments sans formant dans SOL) → <code>statut_formants.py --tout --ecr
   resserrement ne change aucun des 8 cas de la v1.3 ; il concerne le 2 487 Hz du cor bouché,
   qui reste observé. Famille relancée (30 variantes) : aucun statut existant ne change, les q
   bougent au millième (BH sur une famille plus grande).</li>
+<li><strong>1.3.2 — 2026-12-04.</strong> Rédaction (§ 8) achevée, à la demande de Yan Maresz. <strong>Aucune règle de
+  mesure ni de statut ne change</strong> : <code>formants-variantes.csv</code>, <code>formants-v7.csv</code> et
+  <code>instruments-v7.csv</code> sont identiques.</li>
+<li><strong>22 fiches.</strong> Le bloc « Lignes de preuve complémentaires » était un quatrième titre <code>##</code>
+    entre la mesure et l'interprétation. Il devient une sous-partie de « Mesure »
+    (<code>propager_fiches.py</code>). L'en-tête de statut affiche la version courante du protocole.</li>
+<li><strong>Fiches de variantes.</strong> Chaque variante a désormais ses trois niveaux. La mesure gagne un
+    tableau de descripteurs globaux, nu → variante (<code>descripteurs_variantes.py</code>). La phrase
+    interprétative qui suivait les formants « non retrouvés » quitte la mesure. Interprétation
+    et hypothèse : <code>textes_variantes.md</code>.</li>
+<li><strong>Revérification</strong> de trois conclusions de l'ancienne étude (zone /o/–/ɑ/, « triple
+    convergence » de la clarinette, harmon du trombone) : <code>_REVERIFICATION-ANCIENNES.md</code>,
+    <code>reverifier_anciennes.py</code>. Hors chaîne des statuts.</li>
+<li><strong>1.3.2 (suite) — 2026-12-04.</strong> Relecture du jour. Aucune règle de mesure ni de statut ne
+  change.</li>
+<li><strong>Correction de méthode.</strong> <code>descripteurs_variantes.py</code> comparait l'instrument nu et la
+    variante note par note, nuances moyennées en amplitude. Le ff dominait donc la référence,
+    face à des variantes souvent enregistrées en mf seulement. La comparaison se fait désormais
+    <strong>à nuance égale</strong>, par couple note × nuance.</li>
+<li><strong>Ce qui change.</strong> Les valeurs des tableaux de descripteurs changent. Cinq comparaisons
+    disparaissent faute de nuance commune : le tuba avec sourdine dans SOL et quatre pupitres.
+    Trois verdicts secondaires de <code>_REVERIFICATION-ANCIENNES.md</code> § 3 changent ; ses conclusions
+    tiennent.</li>
+<li><strong>Textes corrigés</strong> dans <code>textes_variantes.md</code>, là où ils ne suivaient plus les nouvelles
+    valeurs. En chemin, une erreur de fait est corrigée : la contrebasse avec piombo de
+    ZSamples retient 783, 1 759 et 2 487 Hz, et non « aucun ».</li>
+<li><strong>Site.</strong> Page « Trois conclusions de l'ancienne étude, revérifiées » ajoutée, site
+    reconstruit.</li>
 </ul>
 <footer>Référence formantique de l'orchestre — Yan Maresz · page produite par <code>construire_site.py</code> depuis les fiches et <code>Resultats-v7/</code>.</footer>
 </body>

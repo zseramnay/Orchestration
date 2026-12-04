@@ -145,28 +145,33 @@ l'attaque y pèse lourd (`00-METHODE.md`, « Source des données »).
 
 ### Recalcul sans attaque
 
-V1 et V2 sont recalculés sur les spectres moyens sans attaque, notes communes à l'instrument nu
-et à la variante, dans chaque corpus (`Mesures/Reverification-anciennes/sourdines-volume.csv`).
-« Hausse » = V1 et V2 montent tous deux.
+V1 et V2 sont recalculés sur les spectres moyens sans attaque, sur les couples note × nuance
+communs à l'instrument nu et à la variante, **à nuance égale**, dans chaque corpus
+(`Mesures/Reverification-anciennes/sourdines-volume.csv`). « Hausse » = V1 et V2 montent tous
+deux. *Corrigé le 04/12/2026 :* la première version comparait la note seule, nuances
+moyennées. L'instrument nu (pp, mf et ff, le ff dominant la moyenne) était alors opposé à une
+variante souvent enregistrée en mf seulement. Les conclusions ci-dessous tiennent ; trois
+verdicts secondaires et les valeurs ont changé.
 
 | Variante | SOL | ZSamples | Xsamples |
 |---|---|---|---|
-| Trombone + **harmon** | **hausse** (V1 1,16 → 1,96 ; V2 0,74 → 0,83) | **hausse** (1,22 → 1,76 ; 0,60 → 0,74) | — |
-| Trombone + **wah fermé** | **hausse** (1,15 → 1,59 ; 0,74 → 0,83) | **hausse** (1,22 → 1,52 ; 0,60 → 0,74) | — |
+| Trombone + **harmon** | **hausse** (V1 1,03 → 1,96 ; V2 0,80 → 0,83) | **hausse** (1,01 → 1,55 ; 0,63 → 0,89) | — |
+| Trombone + **wah fermé** | **hausse** (1,03 → 1,59 ; 0,79 → 0,83) | **hausse** (0,92 → 1,30 ; 0,62 → 0,80) | — |
 | Trombone + cup | baisse | hausse | mixte |
-| Trombone + sourdine sèche | mixte | baisse | — |
-| Trombone + wah ouvert | baisse | baisse | — |
-| Trompette + harmon | baisse (centroïde 2 305 → 4 983 Hz) | **hausse** (1 771 → 1 974 Hz) | baisse (1 411 → 2 581 Hz) |
+| Trombone + sourdine sèche | hausse, faible (1,03 → 1,06 ; 0,79 → 0,83) | baisse | — |
+| Trombone + wah ouvert | baisse | mixte | — |
+| Trompette + harmon | baisse (centroïde 1 822 → 4 983 Hz) | **hausse** (1 607 → 1 308 Hz) | mixte (1 324 → 2 611 Hz) |
 
 ### Lecture
 
 **Mesure.** Sans attaque, la harmon élargit le spectre du trombone et y renforce la part sous
 1 kHz, dans les deux corpus qui la contiennent. La wah fermée produit le même déplacement, dans
-les deux mêmes corpus. La composante MFCC de l'ancien indice n'est pas recalculée, et la
+les deux mêmes corpus. La sourdine sèche le produit aussi dans SOL, mais faiblement, et pas dans
+ZSamples. La composante MFCC de l'ancien indice n'est pas recalculée, et la
 corrélation de l'indice avec l'échelle de Koechlin (ρ = −0,76) n'est pas revérifiée.
 
 **Interprétation acoustique.** Le sens de l'ancien résultat ne venait donc pas de l'attaque.
-Sa singularité, si : deux sourdines à cavité fermée ou presque fermée sur l'axe du pavillon
+Sa singularité, elle, n'existait déjà pas dans les tableaux de l'ancienne étude, et ne se retrouve pas ici : deux sourdines à cavité fermée ou presque fermée sur l'axe du pavillon
 (harmon, wah fermée) se comportent de la même façon sur le trombone. C'est compatible avec un
 filtrage qui affaiblit la région de 1 à 2 kHz du trombone nu plus que son grave ; ce mécanisme
 n'est pas mesuré ici. Sur la trompette, la harmon déplace au contraire l'énergie vers l'aigu dans
@@ -187,3 +192,7 @@ sourdines entre elles et à l'instrument nu, note à note.
 ## Journal
 
 - **2026-12-04** — Première version, à la demande de Yan Maresz.
+- **2026-12-04 (suite)** — Descripteurs recalculés à nuance égale (`descripteurs_variantes.py`) :
+  valeurs du § 3 corrigées. Changent de verdict : trombone avec sourdine sèche dans SOL (mixte →
+  hausse faible), trombone avec wah ouvert dans ZSamples (baisse → mixte), trompette avec harmon
+  dans Xsamples (baisse → mixte). Les conclusions du § 3 sont inchangées.

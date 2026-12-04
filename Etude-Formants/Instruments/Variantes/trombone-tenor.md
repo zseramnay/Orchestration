@@ -55,13 +55,13 @@ source: Validation/variantes.json (2026-12-03, 5000 tirages)
 | — | apparu : 1 244 Hz |
 | — | apparu : 4 432 Hz |
 
-Descripteurs globaux, instrument nu → variante, médianes sur les notes communes (spectres sans attaque, `descripteurs_variantes.py`). Le centroïde est sensible au bruit de fond quand la variante est beaucoup plus faible que l'instrument nu.
+Descripteurs globaux, instrument nu → variante, médianes sur les couples note × nuance communs, à nuance égale (spectres sans attaque, `descripteurs_variantes.py`). Un corpus absent du tableau n'a pas assez de couples communs. Le centroïde est sensible au bruit de fond quand la variante est beaucoup plus faible que l'instrument nu.
 
-| Corpus | Notes communes | Centroïde | Étendue / centroïde | Part sous 1 kHz |
+| Corpus | Couples note × nuance | Centroïde | Étendue / centroïde | Part sous 1 kHz |
 |---|---|---|---|---|
-| SOL | 31 | 952 → 1 018 Hz | 1,15 → 0,99 | 0,74 → 0,69 |
-| ZSamples | 19 | 1 427 → 1 629 Hz | 1,22 → 1,25 | 0,60 → 0,69 |
-| Xsamples | 33 | 1 288 → 2 408 Hz | 0,88 → 0,90 | 0,53 → 0,36 |
+| SOL | 31 | 806 → 1 018 Hz | 1,03 → 0,99 | 0,79 → 0,69 |
+| ZSamples | 33 | 1 051 → 951 Hz | 0,92 → 1,06 | 0,62 → 0,76 |
+| Xsamples | 33 | 1 185 → 2 408 Hz | 0,76 → 0,90 | 0,55 → 0,36 |
 
 **Lecture.** **1 244 Hz (Ré♯6)** est retrouvé dans Xsamples au même point de grille et dépasse le hasard (q < 0,001 sous N2 ±6, 0,097 sous ±12) : **probable**. **2 635 Hz (Mi7)**, absent de SOL, est commun à Xsamples et ZSamples : **probable hors SOL** (q 0,124 / 0,097). Par rapport à l'instrument nu (fiche SOL : 830, 1 567, 2 091, 3 134) : 1 conservé, 3 disparus, 2 apparus.
 
@@ -102,12 +102,12 @@ même phrase.
 | 2 091 Hz | disparu |
 | — | apparu : 1 108 Hz |
 
-Descripteurs globaux, instrument nu → variante, médianes sur les notes communes (spectres sans attaque, `descripteurs_variantes.py`). Le centroïde est sensible au bruit de fond quand la variante est beaucoup plus faible que l'instrument nu.
+Descripteurs globaux, instrument nu → variante, médianes sur les couples note × nuance communs, à nuance égale (spectres sans attaque, `descripteurs_variantes.py`). Un corpus absent du tableau n'a pas assez de couples communs. Le centroïde est sensible au bruit de fond quand la variante est beaucoup plus faible que l'instrument nu.
 
-| Corpus | Notes communes | Centroïde | Étendue / centroïde | Part sous 1 kHz |
+| Corpus | Couples note × nuance | Centroïde | Étendue / centroïde | Part sous 1 kHz |
 |---|---|---|---|---|
-| SOL | 35 | 934 → 667 Hz | 1,16 → 1,96 | 0,74 → 0,83 |
-| ZSamples | 19 | 1 427 → 1 375 Hz | 1,22 → 1,76 | 0,60 → 0,74 |
+| SOL | 35 | 797 → 667 Hz | 1,03 → 1,96 | 0,80 → 0,83 |
+| ZSamples | 34 | 1 047 → 697 Hz | 1,01 → 1,55 | 0,63 → 0,89 |
 
 **Lecture.** Par rapport à l'instrument nu (fiche SOL : 830, 1 567, 2 091, 3 134) : 1 conservé, 3 disparus, 1 apparu.
 
@@ -152,12 +152,12 @@ note à note.
 | — | apparu : 1 244 Hz |
 | — | apparu : 3 517 Hz |
 
-Descripteurs globaux, instrument nu → variante, médianes sur les notes communes (spectres sans attaque, `descripteurs_variantes.py`). Le centroïde est sensible au bruit de fond quand la variante est beaucoup plus faible que l'instrument nu.
+Descripteurs globaux, instrument nu → variante, médianes sur les couples note × nuance communs, à nuance égale (spectres sans attaque, `descripteurs_variantes.py`). Un corpus absent du tableau n'a pas assez de couples communs. Le centroïde est sensible au bruit de fond quand la variante est beaucoup plus faible que l'instrument nu.
 
-| Corpus | Notes communes | Centroïde | Étendue / centroïde | Part sous 1 kHz |
+| Corpus | Couples note × nuance | Centroïde | Étendue / centroïde | Part sous 1 kHz |
 |---|---|---|---|---|
-| SOL | 31 | 952 → 790 Hz | 1,15 → 1,06 | 0,74 → 0,83 |
-| ZSamples | 18 | 1 433 → 1 711 Hz | 1,21 → 0,96 | 0,60 → 0,35 |
+| SOL | 31 | 806 → 790 Hz | 1,03 → 1,06 | 0,79 → 0,83 |
+| ZSamples | 34 | 1 047 → 1 254 Hz | 1,12 → 0,88 | 0,63 → 0,46 |
 
 **Lecture.** **1 244 Hz (Ré♯6)** est retrouvé dans ZSamples au même point de grille et dépasse le hasard (q < 0,001 sous N2 ±6, 0,097 sous ±12) : **probable**. Par rapport à l'instrument nu (fiche SOL : 830, 1 567, 2 091, 3 134) : 0 conservé, 4 disparus, 3 apparus.
 
@@ -194,12 +194,12 @@ l'écoute.
 | 2 091 Hz | disparu |
 | 3 134 Hz | disparu |
 
-Descripteurs globaux, instrument nu → variante, médianes sur les notes communes (spectres sans attaque, `descripteurs_variantes.py`). Le centroïde est sensible au bruit de fond quand la variante est beaucoup plus faible que l'instrument nu.
+Descripteurs globaux, instrument nu → variante, médianes sur les couples note × nuance communs, à nuance égale (spectres sans attaque, `descripteurs_variantes.py`). Un corpus absent du tableau n'a pas assez de couples communs. Le centroïde est sensible au bruit de fond quand la variante est beaucoup plus faible que l'instrument nu.
 
-| Corpus | Notes communes | Centroïde | Étendue / centroïde | Part sous 1 kHz |
+| Corpus | Couples note × nuance | Centroïde | Étendue / centroïde | Part sous 1 kHz |
 |---|---|---|---|---|
-| SOL | 31 | 952 → 850 Hz | 1,15 → 1,59 | 0,74 → 0,83 |
-| ZSamples | 19 | 1 427 → 1 137 Hz | 1,22 → 1,52 | 0,60 → 0,74 |
+| SOL | 31 | 806 → 850 Hz | 1,03 → 1,59 | 0,79 → 0,83 |
+| ZSamples | 33 | 1 051 → 847 Hz | 0,92 → 1,30 | 0,62 → 0,80 |
 
 **Lecture.** 1 660 Hz : ce formant n'existe pas dans l'autre exemplaire enregistré, qui l'aurait pourtant montré. Par rapport à l'instrument nu (fiche SOL : 830, 1 567, 2 091, 3 134) : 1 conservé, 3 disparus, 0 apparu.
 
@@ -238,20 +238,20 @@ Voir la harmon : les deux sourdines élargiraient le son du trombone. Hypothèse
 | 3 134 Hz | disparu |
 | — | apparu : 3 948 Hz |
 
-Descripteurs globaux, instrument nu → variante, médianes sur les notes communes (spectres sans attaque, `descripteurs_variantes.py`). Le centroïde est sensible au bruit de fond quand la variante est beaucoup plus faible que l'instrument nu.
+Descripteurs globaux, instrument nu → variante, médianes sur les couples note × nuance communs, à nuance égale (spectres sans attaque, `descripteurs_variantes.py`). Un corpus absent du tableau n'a pas assez de couples communs. Le centroïde est sensible au bruit de fond quand la variante est beaucoup plus faible que l'instrument nu.
 
-| Corpus | Notes communes | Centroïde | Étendue / centroïde | Part sous 1 kHz |
+| Corpus | Couples note × nuance | Centroïde | Étendue / centroïde | Part sous 1 kHz |
 |---|---|---|---|---|
-| SOL | 31 | 952 → 865 Hz | 1,15 → 0,96 | 0,74 → 0,74 |
-| ZSamples | 18 | 1 433 → 2 064 Hz | 1,21 → 1,10 | 0,60 → 0,41 |
+| SOL | 31 | 806 → 865 Hz | 1,03 → 0,96 | 0,79 → 0,74 |
+| ZSamples | 31 | 1 422 → 1 246 Hz | 0,90 → 0,90 | 0,49 → 0,42 |
 
 **Lecture.** **2 091 Hz (Do7)** est retrouvé dans ZSamples au même point de grille et dépasse le hasard (q < 0,001 sous N2 ±6, 0,097 sous ±12) : **probable**. 1 479 Hz : ce formant n'existe pas dans l'autre exemplaire enregistré, qui l'aurait pourtant montré. Par rapport à l'instrument nu (fiche SOL : 830, 1 567, 2 091, 3 134) : 2 conservés, 2 disparus, 1 apparu.
 
 ### Interprétation acoustique
 
 La wah ouverte est la seule sourdine qui conserve un formant du trombone nu, 2 091 Hz, et il y est
-probable (SOL + ZSamples). Le 1 479 Hz de SOL n'est pas retrouvé dans ZSamples. Les deux corpus
-s'accordent sur une baisse de l'étendue relative du spectre.
+probable (SOL + ZSamples). Le 1 479 Hz de SOL n'est pas retrouvé dans ZSamples. À nuance égale,
+l'étendue relative du spectre baisse dans SOL et ne bouge pas dans ZSamples.
 
 ### Hypothèse d'orchestration
 

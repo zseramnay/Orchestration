@@ -34,18 +34,18 @@ source: Validation/variantes.json (2026-12-03, 5000 tirages)
 
 Formants retenus dans ZSamples (observés hors SOL, un seul corpus) : 783 Hz (Sol5), 1 759 Hz (La6), 2 487 Hz (Ré♯7).
 
-Descripteurs globaux, instrument nu → variante, médianes sur les notes communes (spectres sans attaque, `descripteurs_variantes.py`). Le centroïde est sensible au bruit de fond quand la variante est beaucoup plus faible que l'instrument nu.
+Descripteurs globaux, instrument nu → variante, médianes sur les couples note × nuance communs, à nuance égale (spectres sans attaque, `descripteurs_variantes.py`). Un corpus absent du tableau n'a pas assez de couples communs. Le centroïde est sensible au bruit de fond quand la variante est beaucoup plus faible que l'instrument nu.
 
-| Corpus | Notes communes | Centroïde | Étendue / centroïde | Part sous 1 kHz |
+| Corpus | Couples note × nuance | Centroïde | Étendue / centroïde | Part sous 1 kHz |
 |---|---|---|---|---|
-| ZSamples | 39 | 734 → 1 071 Hz | 1,86 → 1,74 | 0,84 → 0,77 |
+| ZSamples | 74 | 730 → 960 Hz | 1,80 → 1,76 | 0,84 → 0,78 |
 
 **Lecture.** Variante absente de SOL : seuls les formants de ZSamples sont rapportés, comme observés dans un seul corpus.
 
 ### Interprétation acoustique
 
-Variante absente de SOL : seuls les formants de ZSamples sont rapportés, et aucun n'est retenu.
-Un seul corpus.
+Variante absente de SOL : seuls les formants de ZSamples sont rapportés. ZSamples retient 783,
+1 759 et 2 487 Hz, observés dans ce seul corpus.
 
 ### Hypothèse d'orchestration
 
@@ -77,13 +77,13 @@ Aucune hypothèse propre à cette variante.
 | 3 948 Hz | disparu |
 | — | apparu : 1 660 Hz |
 
-Descripteurs globaux, instrument nu → variante, médianes sur les notes communes (spectres sans attaque, `descripteurs_variantes.py`). Le centroïde est sensible au bruit de fond quand la variante est beaucoup plus faible que l'instrument nu.
+Descripteurs globaux, instrument nu → variante, médianes sur les couples note × nuance communs, à nuance égale (spectres sans attaque, `descripteurs_variantes.py`). Un corpus absent du tableau n'a pas assez de couples communs. Le centroïde est sensible au bruit de fond quand la variante est beaucoup plus faible que l'instrument nu.
 
-| Corpus | Notes communes | Centroïde | Étendue / centroïde | Part sous 1 kHz |
+| Corpus | Couples note × nuance | Centroïde | Étendue / centroïde | Part sous 1 kHz |
 |---|---|---|---|---|
-| SOL | 40 | 959 → 1 207 Hz | 1,70 → 1,63 | 0,74 → 0,72 |
-| ZSamples | 39 | 734 → 817 Hz | 1,86 → 1,88 | 0,84 → 0,80 |
-| VO | 26 | 680 → 644 Hz | 1,93 → 1,99 | 0,82 → 0,84 |
+| SOL | 120 | 820 → 932 Hz | 1,70 → 1,70 | 0,77 → 0,77 |
+| ZSamples | 73 | 730 → 878 Hz | 1,80 → 1,85 | 0,83 → 0,81 |
+| VO | 75 | 623 → 621 Hz | 1,90 → 1,90 | 0,82 → 0,85 |
 
 **Lecture.** 2 792 Hz : ce formant n'existe pas dans l'autre exemplaire enregistré, qui l'aurait pourtant montré. Par rapport à l'instrument nu (fiche SOL : 466, 1 396, 2 635, 3 948) : 2 conservés, 2 disparus, 1 apparu.
 
@@ -119,17 +119,11 @@ Aucune hypothèse propre à cette variante.
 | 2 635 Hz | disparu |
 | — | apparu : 1 660 Hz |
 
-Descripteurs globaux, instrument soliste → variante, médianes sur les notes communes (spectres sans attaque, `descripteurs_variantes.py`). Le centroïde est sensible au bruit de fond quand la variante est beaucoup plus faible que l'instrument soliste.
-
-| Corpus | Notes communes | Centroïde | Étendue / centroïde | Part sous 1 kHz |
-|---|---|---|---|---|
-| SOL | 33 | 670 → 688 Hz | 1,94 → 1,80 | 0,81 → 0,81 |
-
 **Lecture.** Aucun autre corpus ne contient ce pupitre : ses formants restent « observés ». La comparaison au soliste ci-dessous est descriptive : le pupitre (VSL) et le soliste (IRCAM) ne sont pas le même enregistrement. Par rapport à l'instrument soliste (fiche SOL : 466, 1 396, 2 635, 3 948) : 1 conservé, 3 disparus, 1 apparu.
 
 ### Interprétation acoustique
 
-4 183 Hz est voisin du 3 948 Hz du soliste, 1 660 Hz est nouveau. Les descripteurs bougent peu.
+4 183 Hz est voisin du 3 948 Hz du soliste, 1 660 Hz est nouveau. Les sons du pupitre sont enregistrés aux nuances p et f, absentes du soliste (pp, mf, ff) : à nuance égale, les descripteurs ne sont pas comparables.
 Comparaison indicative, un seul corpus.
 
 ### Hypothèse d'orchestration

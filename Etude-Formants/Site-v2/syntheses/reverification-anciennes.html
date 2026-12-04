@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trois conclusions de l&#x27;ancienne étude, revérifiées</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="bandeau"><h1>Trois conclusions de l&#x27;ancienne étude, revérifiées</h1></div>
+<p class="fil"><a href="../index.html">Sommaire</a> › Synthèses</p>
+<h1>Trois conclusions de l'ancienne étude, revérifiées</h1>
+<blockquote>
+<p><strong>Aucune mesure nouvelle.</strong> Tout est relu dans <code>Resultats-v7/</code> (méthode 8, statuts du
+protocole), dans la carte vocalique de SOL et sa vérification entre corpus (méthode 12), et
+dans les spectres moyens sans attaque de <code>Mesures/</code>. Relancer :
+<code>python3 Scripts/v7-formants-2026/reverifier_anciennes.py --racine Etude-Formants</code>.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Ancienne conclusion</th>
+<th>Verdict</th>
+<th>En une phrase</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Zone de convergence /o/–/ɑ/, 377–506 Hz, « 11 instruments de 4 familles »</td>
+<td><strong>non confirmée</strong></td>
+<td>Hors de portée de la méthode 8 pour trois des cinq membres nommés ; la méthode 12 n'y place ni /ɑ/ ni un /o/ stable entre corpus.</td>
+</tr>
+<tr>
+<td>« Triple convergence » de la clarinette en Si♭</td>
+<td><strong>non confirmée</strong></td>
+<td>Le candidat vers 1,1 kHz est rejeté comme effet de hauteur ; ce qui subsiste est 1 567 Hz, au statut « probable ».</td>
+</tr>
+<tr>
+<td>La sourdine harmon est la seule à <em>augmenter</em> le volume du trombone (+0,63)</td>
+<td><strong>sens confirmé, singularité non confirmée</strong></td>
+<td>Hausse dans les deux corpus qui ont cette sourdine, mais la wah fermée fait de même.</td>
+</tr>
+</tbody>
+</table>
+<h2>1. La zone de convergence /o/–/ɑ/ (377–506 Hz)</h2>
+<h3>Ce qui était affirmé</h3>
+<p>L'ancienne synthèse (<code>Scripts/v4-html-docx-enriched/build_synthese_html_docx.py</code>) plaçait le
+F1 de onze instruments dans 377–506 Hz et y voyait « la base acoustique des doublures les plus
+admises ». Les membres nommés : cor 388, saxophone alto 398, cor anglais 452, clarinette en Si♭
+463, basson 495, violon 506 Hz. Le saxophone n'est pas dans l'étude actuelle.</p>
+<h3>Pourquoi la valeur de départ ne tient pas</h3>
+<p>Ces F1 venaient des enveloppes <code>specenv</code> d'Orchidea. Leur lissage d'ordre fixe laisse passer le
+peigne harmonique dès f0 &gt; 276 Hz (<code>00-METHODE.md</code>, défaut 1). Un « F1 » vers 400–500 Hz sur
+toute la tessiture est donc, pour une bonne part, la fondamentale ou le deuxième harmonique des
+notes du médium.</p>
+<h3>Méthode 8</h3>
+<table>
+<thead>
+<tr>
+<th>Instrument</th>
+<th>Ancien F1</th>
+<th>Domaine de la méthode 8</th>
+<th>Zone mesurable</th>
+<th>Formant v7 dans la zone</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cor en Fa</td>
+<td>388 Hz</td>
+<td>370–5 583 Hz</td>
+<td>oui</td>
+<td>aucun</td>
+</tr>
+<tr>
+<td>Cor anglais</td>
+<td>452 Hz</td>
+<td>1 244–5 583 Hz</td>
+<td><strong>non</strong></td>
+<td>—</td>
+</tr>
+<tr>
+<td>Clarinette en Si♭</td>
+<td>463 Hz</td>
+<td>1 108–5 583 Hz</td>
+<td><strong>non</strong></td>
+<td>—</td>
+</tr>
+<tr>
+<td>Basson</td>
+<td>495 Hz</td>
+<td>440–5 583 Hz</td>
+<td>oui</td>
+<td>494 Hz (Si4), <strong>observé</strong>, Xsamples + ZSamples, absent de SOL</td>
+</tr>
+<tr>
+<td>Violon</td>
+<td>506 Hz</td>
+<td>1 479–5 583 Hz</td>
+<td><strong>non</strong></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>La méthode 8 ne mesure rien sous 3 à 6 fois la fondamentale la plus grave
+(<code>_FENETRE-DE-REDRESSEMENT.md</code>). Pour le cor anglais, la clarinette et le violon, la zone est
+hors de son domaine : la méthode ne peut ni confirmer ni infirmer. Là où elle mesure (cor,
+basson), elle ne retient rien de répliqué ni de probable.</p>
+<h3>Méthode 12 (carte vocalique, Bark)</h3>
+<p>C'est l'outil adapté à la question, puisqu'il nomme une voyelle sans supposer de formant fixe.
+Sur les 22 instruments de SOL, <strong>21 cellules</strong> assignables (registre × nuance) ont un F1 dans
+377–506 Hz (<code>Mesures/Reverification-anciennes/zone-o-a-methode12.csv</code>) :</p>
+<table>
+<thead>
+<tr>
+<th>Voyelle</th>
+<th>Cellules</th>
+<th>Dont même voyelle dans tous les corpus qui ont la cellule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>/ɛ/</td>
+<td>7</td>
+<td>1 (cor, médium, fort)</td>
+</tr>
+<tr>
+<td>/ɔ/</td>
+<td>6</td>
+<td>1 (cor, aigu, moyen — mais F1 = f0)</td>
+</tr>
+<tr>
+<td>/œ/</td>
+<td>4</td>
+<td>1 (contrebasse, suraigu, doux)</td>
+</tr>
+<tr>
+<td>/e/</td>
+<td>2</td>
+<td>0</td>
+</tr>
+<tr>
+<td>/ø/</td>
+<td>2</td>
+<td>0</td>
+</tr>
+<tr>
+<td>/o/, /ɑ/, /a/</td>
+<td>0</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>Parmi les membres nommés de l'ancien cluster : <strong>clarinette 0 cellule sur 12, basson 0 sur 12</strong>
+(son F1 est vers 500–530 Hz et ses voyelles sont /ɔ/, /œ/, /ɛ/), cor 4 sur 10, violon 3 sur 12,
+cor anglais 2 sur 9.</p>
+<h3>Lecture</h3>
+<p><strong>Mesure.</strong> Aucun formant répliqué ou probable dans la zone ; aucune cellule vocalique /o/ ou /ɑ/
+dans la zone ; une seule cellule /ɔ/ concordante entre corpus, et son F1 est la fondamentale.</p>
+<p><strong>Interprétation acoustique.</strong> L'ancienne zone nommait une voyelle d'après F1 seul. Une voyelle se
+définit par F1 <em>et</em> F2 : à F1 égal, les instruments de la zone se répartissent surtout entre /ɛ/,
+/œ/ et /ø/, selon F2. Le regroupement par F1 n'est donc pas une convergence vocalique, même là où
+les F1 coïncident. La coïncidence de F1 elle-même est compatible avec la tessiture commune des
+instruments concernés : un F1 qui suit la note tombe là où tombent les notes.</p>
+<p><strong>Hypothèse d'orchestration.</strong> Les doublures citées (cor, basson, clarinette, cor anglais,
+violoncelle) restent des usages, et des hypothèses d'écoute. Elles ne peuvent plus s'appuyer sur
+une « voyelle commune » mesurée.</p>
+<h2>2. La « triple convergence » de la clarinette en Si♭</h2>
+<h3>Ce qui était affirmé</h3>
+<p>L'audit de juin 2026 (<code>Audits and resume/260601-AUDIT_et_MISES_A_JOUR.md</code>) notait :
+LPC-F1 = 1 126 Hz ≈ Fp = 1 134 Hz, « cas unique de convergence des trois métriques ». Le
+troisième chiffre de ce même audit, le cepstre (Cep-80), valait <strong>1 443 Hz</strong>, soit 4,4 demi-tons
+plus haut. Il n'y avait donc que <strong>deux</strong> valeurs concordantes. La convergence vraiment triple
+de l'audit (LPC 1 109, Fp 1 063, cepstre 1 055 Hz) était celle du <strong>cor anglais</strong>.</p>
+<h3>Pourquoi elle ne compte plus</h3>
+<ul>
+<li>Le Fp est abandonné : un centroïde borné ne mesure pas une résonance (<code>00-METHODE.md</code>, défaut 2).</li>
+<li>Le LPC et le cepstre de mai 2026 forment <strong>une seule</strong> famille de preuves (<code>PROTOCOLE.md</code> § 5) :
+  même s'ils concordaient, ils compteraient pour une corroboration, pas pour deux.</li>
+<li>L'audit attribuait lui-même l'accord LPC–Fp à la domination spectrale du registre de clairon,
+  c'est-à-dire à un effet de hauteur.</li>
+</ul>
+<h3>Méthode 8</h3>
+<table>
+<thead>
+<tr>
+<th>Zone</th>
+<th>Note</th>
+<th>Verdict</th>
+<th>Statut</th>
+<th>Corpus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>≈ 1 108 Hz</td>
+<td>Do♯6</td>
+<td><strong>rejeté</strong></td>
+<td>—</td>
+<td>+15,4 dB aux rangs 2–3, +4,3 dB aux rangs 4–7, robuste à aucune fenêtre</td>
+</tr>
+<tr>
+<td>1 567 Hz</td>
+<td>Sol6</td>
+<td>retenu</td>
+<td><strong>probable</strong></td>
+<td>SOL ; route B (cepstre mai26 1 636 Hz, Backus/Meyer 1 500 Hz, carte vocalique 1 498 Hz)</td>
+</tr>
+<tr>
+<td>3 517 Hz</td>
+<td>La7</td>
+<td>retenu</td>
+<td>observé</td>
+<td>SOL + ZSamples (Xsamples à 3 726 Hz)</td>
+</tr>
+<tr>
+<td>4 974 Hz</td>
+<td>Ré♯8</td>
+<td>fragile</td>
+<td>—</td>
+<td>SOL</td>
+</tr>
+</tbody>
+</table>
+<p>Le cor anglais, lui, n'est pas mesurable vers 1,06 kHz : son domaine commence à 1 244 Hz. Ses
+formants v7 sont 2 216 Hz (observé, SOL + VN, même bibliothèque VSL) et 4 183 Hz (observé).</p>
+<h3>Lecture</h3>
+<p><strong>Mesure.</strong> Le seul candidat de la clarinette proche de 1,1 kHz est rejeté par le test du rang
+harmonique ; la zone qui subsiste est 1 567 Hz, « probable », non répliquée.</p>
+<p><strong>Interprétation acoustique.</strong> L'accord LPC–Fp vers 1,13 kHz est compatible avec ce que la
+méthode 8 décrit : une énergie qui suit les notes du clairon, non une résonance fixe. La
+clarinette n'est pas un cas « unique » de convergence : c'est un instrument de classe B (ρ = 0,77
+dans SOL), dont le spectre suit largement la hauteur.</p>
+<p><strong>Hypothèse d'orchestration.</strong> Aucune ne découle de l'ancienne convergence. Celles de la fiche
+(<code>FullSOL2020/10-clarinette-sib.md</code>) portent sur 1 567 Hz et sur la dominance impaire au chalumeau.</p>
+<h2>3. La sourdine harmon du trombone et le « volume »</h2>
+<h3>Ce qui était affirmé</h3>
+<p>L'étude du volume (<code>Etude-Volume/</code>) donnait au trombone avec harmon, au grave, un indice de
+volume supérieur de 0,63 à celui du trombone nu (1,18 contre 0,55), et la présentait comme la
+seule sourdine à augmenter le volume. Les propres tableaux de cette étude
+(<code>volume_koechlin_v3.csv</code>) ne le disaient déjà pas : au grave, la wah (0,67) et la sèche (0,65)
+dépassaient aussi le trombone nu, de moins. La harmon était la plus forte hausse, pas la seule.</p>
+<p>L'indice combinait étendue
+/ centroïde (V1), part d'énergie basse (V2) et MFCC 1 (V4), calculés sur les <code>moments</code>
+d'Orchidea, qui moyennent les trames depuis l'échantillon 0 en les pondérant par l'énergie :
+l'attaque y pèse lourd (<code>00-METHODE.md</code>, « Source des données »).</p>
+<h3>Recalcul sans attaque</h3>
+<p>V1 et V2 sont recalculés sur les spectres moyens sans attaque, sur les couples note × nuance
+communs à l'instrument nu et à la variante, <strong>à nuance égale</strong>, dans chaque corpus
+(<code>Mesures/Reverification-anciennes/sourdines-volume.csv</code>). « Hausse » = V1 et V2 montent tous
+deux. <em>Corrigé le 04/12/2026 :</em> la première version comparait la note seule, nuances
+moyennées. L'instrument nu (pp, mf et ff, le ff dominant la moyenne) était alors opposé à une
+variante souvent enregistrée en mf seulement. Les conclusions ci-dessous tiennent ; trois
+verdicts secondaires et les valeurs ont changé.</p>
+<table>
+<thead>
+<tr>
+<th>Variante</th>
+<th>SOL</th>
+<th>ZSamples</th>
+<th>Xsamples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Trombone + <strong>harmon</strong></td>
+<td><strong>hausse</strong> (V1 1,03 → 1,96 ; V2 0,80 → 0,83)</td>
+<td><strong>hausse</strong> (1,01 → 1,55 ; 0,63 → 0,89)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Trombone + <strong>wah fermé</strong></td>
+<td><strong>hausse</strong> (1,03 → 1,59 ; 0,79 → 0,83)</td>
+<td><strong>hausse</strong> (0,92 → 1,30 ; 0,62 → 0,80)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Trombone + cup</td>
+<td>baisse</td>
+<td>hausse</td>
+<td>mixte</td>
+</tr>
+<tr>
+<td>Trombone + sourdine sèche</td>
+<td>hausse, faible (1,03 → 1,06 ; 0,79 → 0,83)</td>
+<td>baisse</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Trombone + wah ouvert</td>
+<td>baisse</td>
+<td>mixte</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Trompette + harmon</td>
+<td>baisse (centroïde 1 822 → 4 983 Hz)</td>
+<td><strong>hausse</strong> (1 607 → 1 308 Hz)</td>
+<td>mixte (1 324 → 2 611 Hz)</td>
+</tr>
+</tbody>
+</table>
+<h3>Lecture</h3>
+<p><strong>Mesure.</strong> Sans attaque, la harmon élargit le spectre du trombone et y renforce la part sous
+1 kHz, dans les deux corpus qui la contiennent. La wah fermée produit le même déplacement, dans
+les deux mêmes corpus. La sourdine sèche le produit aussi dans SOL, mais faiblement, et pas dans
+ZSamples. La composante MFCC de l'ancien indice n'est pas recalculée, et la
+corrélation de l'indice avec l'échelle de Koechlin (ρ = −0,76) n'est pas revérifiée.</p>
+<p><strong>Interprétation acoustique.</strong> Le sens de l'ancien résultat ne venait donc pas de l'attaque.
+Sa singularité, elle, n'existait déjà pas dans les tableaux de l'ancienne étude, et ne se retrouve pas ici : deux sourdines à cavité fermée ou presque fermée sur l'axe du pavillon
+(harmon, wah fermée) se comportent de la même façon sur le trombone. C'est compatible avec un
+filtrage qui affaiblit la région de 1 à 2 kHz du trombone nu plus que son grave ; ce mécanisme
+n'est pas mesuré ici. Sur la trompette, la harmon déplace au contraire l'énergie vers l'aigu dans
+SOL et Xsamples, et vers le grave dans ZSamples : l'exemplaire et son réglage (tige) comptent,
+comme pour les formants des variantes (<code>_SOURDINES-PUPITRES.md</code>).</p>
+<p><strong>Hypothèse d'orchestration.</strong> Harmon et wah fermée donneraient au trombone un son plus « large »
+au sens de Koechlin que l'instrument nu. Hypothèse testable à l'écoute, en comparant les deux
+sourdines entre elles et à l'instrument nu, note à note.</p>
+<h2>Ce qui reste à revérifier</h2>
+<ul>
+<li>La corrélation de l'indice de volume avec l'échelle de Koechlin, une fois l'indice entier
+  recalculé sans attaque (y compris MFCC 1).</li>
+<li>Les autres résultats de <code>Etude-Volume/</code> (plans orchestraux, matrice d'homogénéité), qui
+  reposent sur les mêmes <code>moments</code> et, pour certains, sur le Fp.</li>
+</ul>
+<h2>Journal</h2>
+<ul>
+<li><strong>2026-12-04</strong> — Première version, à la demande de Yan Maresz.</li>
+<li><strong>2026-12-04 (suite)</strong> — Descripteurs recalculés à nuance égale (<code>descripteurs_variantes.py</code>) :
+  valeurs du § 3 corrigées. Changent de verdict : trombone avec sourdine sèche dans SOL (mixte →
+  hausse faible), trombone avec wah ouvert dans ZSamples (baisse → mixte), trompette avec harmon
+  dans Xsamples (baisse → mixte). Les conclusions du § 3 sont inchangées.</li>
+</ul>
+<footer>Référence formantique de l'orchestre — Yan Maresz · page produite par <code>construire_site.py</code> depuis les fiches et <code>Resultats-v7/</code>.</footer>
+</body>
+</html>

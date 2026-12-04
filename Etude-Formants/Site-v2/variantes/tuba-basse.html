@@ -10,7 +10,7 @@
 <div class="bandeau"><h1>Tuba basse — sourdines</h1><p>1 variante(s) · statuts selon le protocole § 9</p></div>
 <p class="fil"><a href="../index.html">Sommaire</a> › Sourdines et pupitres</p>
 <blockquote>
-<p>Fiche <strong>générée</strong> depuis <code>Validation/variantes.json</code> selon le <a href="../syntheses/protocole.html">protocole</a> § 9 : mêmes statuts que pour les instruments (<strong>répliqué</strong> ≥ 3 corpus ; <strong>probable</strong> q ≤ 0,10 sous N2 ; <strong>observé</strong>), plus <strong>non retrouvé</strong> — formant absent de l'autre exemplaire enregistré alors que celui-ci l'aurait montré à la même force. Les variantes forment une famille de tests séparée : les statuts de la fiche de l'instrument ne sont pas touchés. Interprétation d'ensemble : <a href="../syntheses/sourdines-pupitres.html"><code>_SOURDINES-PUPITRES.md</code></a>.</p>
+<p>Fiche <strong>générée</strong> depuis <code>Validation/variantes.json</code> selon le <a href="../syntheses/protocole.html">protocole</a> § 9 : mêmes statuts que pour les instruments (<strong>répliqué</strong> ≥ 3 corpus ; <strong>probable</strong> q ≤ 0,10 sous N2 ; <strong>observé</strong>), plus <strong>non retrouvé</strong> — formant absent de l'autre exemplaire enregistré alors que celui-ci l'aurait montré à la même force. Les variantes forment une famille de tests séparée : les statuts de la fiche de l'instrument ne sont pas touchés. Chaque variante suit les trois niveaux du § 8 : la <strong>mesure</strong> est générée, l'<strong>interprétation acoustique</strong> et l'<strong>hypothèse d'orchestration</strong> sont rédigées (<code>Scripts/v7-formants-2026/textes_variantes.md</code>). Interprétation d'ensemble : <a href="../syntheses/sourdines-pupitres.html"><code>_SOURDINES-PUPITRES.md</code></a>.</p>
 </blockquote>
 <table>
 <thead>
@@ -33,6 +33,7 @@
 <h2 id="tuba-basse-sourdine-seche">Tuba basse + sourdine sèche</h2>
 <figure><img src="../figures/variante-tuba-basse-sourdine-seche.png" alt="Résidu local médian. Gris : l&#x27;instrument sans sourdine (ou le soliste) dans SOL ; couleurs : la variante, corpus par cor" loading="lazy"><figcaption>Résidu local médian. Gris : l&#x27;instrument sans sourdine (ou le soliste) dans SOL ; couleurs : la variante, corpus par corpus. Traits : formants de la variante dans SOL — plein foncé répliqué, plein clair probable, tireté observé, pointillé rouge non retrouvé. ◆ : zone probable hors SOL.</figcaption></figure>
 
+<h3 id="mesure">Mesure</h3>
 <table>
 <thead>
 <tr>
@@ -132,11 +133,39 @@
 </tr>
 </tbody>
 </table>
+<p>Descripteurs globaux, instrument nu → variante, médianes sur les couples note × nuance communs, à nuance égale (spectres sans attaque, <code>descripteurs_variantes.py</code>). Un corpus absent du tableau n'a pas assez de couples communs. Le centroïde est sensible au bruit de fond quand la variante est beaucoup plus faible que l'instrument nu.</p>
+<table>
+<thead>
+<tr>
+<th>Corpus</th>
+<th>Couples note × nuance</th>
+<th>Centroïde</th>
+<th>Étendue / centroïde</th>
+<th>Part sous 1 kHz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ZSamples</td>
+<td>30</td>
+<td>425 → 489 Hz</td>
+<td>0,91 → 1,09</td>
+<td>0,99 → 0,98</td>
+</tr>
+</tbody>
+</table>
 <p><strong>Lecture.</strong> Par rapport à l'instrument nu (fiche SOL : 466, 659, 987, 1 479) : 1 conservé, 3 disparus, 2 apparus.</p>
+<h3 id="interpretation-acoustique">Interprétation acoustique</h3>
+<p>Un seul formant proche de l'instrument nu (1 396 Hz contre 1 479 Hz) ; les autres sont nouveaux, et
+aucun n'est retrouvé dans ZSamples. Dans SOL, les sons avec sourdine sont enregistrés aux nuances p et f, absentes de l'instrument nu (pp, mf, ff) : à nuance égale, les descripteurs ne sont pas comparables.
+Dans ZSamples, le centroïde monte un peu (425 → 489 Hz) et la part sous 1 kHz ne change pas.</p>
+<h3 id="hypothese-dorchestration">Hypothèse d'orchestration</h3>
+<p>Aucune hypothèse propre à cette variante.</p>
 <h2 id="journal">Journal</h2>
 <ul>
 <li><strong>2026-10-23/24</strong> — premières mesures (SOL, ZSamples) ; fiches suspendues (<code>_REPLICATION.md</code> § Sourdines : écart médian de 4 demi-tons entre corpus).</li>
 <li><strong>2026-12-03</strong> — mesures refaites depuis l'audio dans SOL, ZSamples, Xsamples et VO (<code>mesurer_variantes.py</code>), validation sous le protocole v1.3 § 9 (<code>Validation/variantes_validation.py</code>). Fiche générée.</li>
+<li><strong>2026-12-04</strong> — Fiche mise en trois niveaux (PROTOCOLE.md v1.3.2, § 8) ; descripteurs globaux nu → variante ajoutés à la mesure.</li>
 </ul>
 <footer>Référence formantique de l'orchestre — Yan Maresz · page produite par <code>construire_site.py</code> depuis les fiches et <code>Resultats-v7/</code>.</footer>
 </body>

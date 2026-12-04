@@ -38,11 +38,11 @@ source: Validation/variantes.json (2026-12-03, 5000 tirages)
 |---|---|
 | 4 183 Hz | conservé (3 948 Hz, -1,0 demi-ton) |
 
-Descripteurs globaux, instrument nu → variante, médianes sur les notes communes (spectres sans attaque, `descripteurs_variantes.py`). Le centroïde est sensible au bruit de fond quand la variante est beaucoup plus faible que l'instrument nu.
+Descripteurs globaux, instrument nu → variante, médianes sur les couples note × nuance communs, à nuance égale (spectres sans attaque, `descripteurs_variantes.py`). Un corpus absent du tableau n'a pas assez de couples communs. Le centroïde est sensible au bruit de fond quand la variante est beaucoup plus faible que l'instrument nu.
 
-| Corpus | Notes communes | Centroïde | Étendue / centroïde | Part sous 1 kHz |
+| Corpus | Couples note × nuance | Centroïde | Étendue / centroïde | Part sous 1 kHz |
 |---|---|---|---|---|
-| SOL | 36 | 1 747 → 1 501 Hz | 0,74 → 0,71 | 0,25 → 0,30 |
+| SOL | 35 | 1 722 → 1 493 Hz | 0,70 → 0,72 | 0,25 → 0,30 |
 
 **Lecture.** Aucun autre corpus ne contient cette sourdine : statut « observé » au mieux. Par rapport à l'instrument nu (fiche SOL : 4 183) : 1 conservé, 0 disparu, 0 apparu.
 

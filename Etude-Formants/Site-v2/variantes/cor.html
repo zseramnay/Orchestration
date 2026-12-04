@@ -10,7 +10,7 @@
 <div class="bandeau"><h1>Cor — sourdines</h1><p>2 variante(s) · statuts selon le protocole § 9</p></div>
 <p class="fil"><a href="../index.html">Sommaire</a> › Sourdines et pupitres</p>
 <blockquote>
-<p>Fiche <strong>générée</strong> depuis <code>Validation/variantes.json</code> selon le <a href="../syntheses/protocole.html">protocole</a> § 9 : mêmes statuts que pour les instruments (<strong>répliqué</strong> ≥ 3 corpus ; <strong>probable</strong> q ≤ 0,10 sous N2 ; <strong>observé</strong>), plus <strong>non retrouvé</strong> — formant absent de l'autre exemplaire enregistré alors que celui-ci l'aurait montré à la même force. Les variantes forment une famille de tests séparée : les statuts de la fiche de l'instrument ne sont pas touchés. Interprétation d'ensemble : <a href="../syntheses/sourdines-pupitres.html"><code>_SOURDINES-PUPITRES.md</code></a>.</p>
+<p>Fiche <strong>générée</strong> depuis <code>Validation/variantes.json</code> selon le <a href="../syntheses/protocole.html">protocole</a> § 9 : mêmes statuts que pour les instruments (<strong>répliqué</strong> ≥ 3 corpus ; <strong>probable</strong> q ≤ 0,10 sous N2 ; <strong>observé</strong>), plus <strong>non retrouvé</strong> — formant absent de l'autre exemplaire enregistré alors que celui-ci l'aurait montré à la même force. Les variantes forment une famille de tests séparée : les statuts de la fiche de l'instrument ne sont pas touchés. Chaque variante suit les trois niveaux du § 8 : la <strong>mesure</strong> est générée, l'<strong>interprétation acoustique</strong> et l'<strong>hypothèse d'orchestration</strong> sont rédigées (<code>Scripts/v7-formants-2026/textes_variantes.md</code>). Interprétation d'ensemble : <a href="../syntheses/sourdines-pupitres.html"><code>_SOURDINES-PUPITRES.md</code></a>.</p>
 </blockquote>
 <table>
 <thead>
@@ -39,6 +39,7 @@
 <h2 id="cor-bouche">Cor bouché</h2>
 <figure><img src="../figures/variante-cor-bouche.png" alt="Résidu local médian. Gris : l&#x27;instrument sans sourdine (ou le soliste) dans SOL ; couleurs : la variante, corpus par cor" loading="lazy"><figcaption>Résidu local médian. Gris : l&#x27;instrument sans sourdine (ou le soliste) dans SOL ; couleurs : la variante, corpus par corpus. Traits : formants de la variante dans SOL — plein foncé répliqué, plein clair probable, tireté observé, pointillé rouge non retrouvé. ◆ : zone probable hors SOL.</figcaption></figure>
 
+<h3 id="mesure">Mesure</h3>
 <table>
 <thead>
 <tr>
@@ -145,10 +146,54 @@
 </tr>
 </tbody>
 </table>
+<p>Descripteurs globaux, instrument nu → variante, médianes sur les couples note × nuance communs, à nuance égale (spectres sans attaque, <code>descripteurs_variantes.py</code>). Un corpus absent du tableau n'a pas assez de couples communs. Le centroïde est sensible au bruit de fond quand la variante est beaucoup plus faible que l'instrument nu.</p>
+<table>
+<thead>
+<tr>
+<th>Corpus</th>
+<th>Couples note × nuance</th>
+<th>Centroïde</th>
+<th>Étendue / centroïde</th>
+<th>Part sous 1 kHz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SOL</td>
+<td>42</td>
+<td>580 → 754 Hz</td>
+<td>1,15 → 2,11</td>
+<td>0,93 → 0,90</td>
+</tr>
+<tr>
+<td>ZSamples</td>
+<td>30</td>
+<td>609 → 1 125 Hz</td>
+<td>1,16 → 1,39</td>
+<td>0,93 → 0,73</td>
+</tr>
+<tr>
+<td>Xsamples</td>
+<td>24</td>
+<td>538 → 2 713 Hz</td>
+<td>0,56 → 1,00</td>
+<td>0,96 → 0,42</td>
+</tr>
+</tbody>
+</table>
 <p><strong>Lecture.</strong> Par rapport à l'instrument nu (fiche SOL : 739, 2 216, 4 183) : 0 conservé, 3 disparus, 3 apparus.</p>
+<h3 id="interpretation-acoustique">Interprétation acoustique</h3>
+<p>Aucun des trois formants du cor nu ne subsiste dans SOL ; les trois nouveaux (1 174, 2 487,
+4 695 Hz) ont un ρ de 1,0 et suivent donc entièrement la note. Le 2 487 Hz a un candidat fragile
+au même point dans Xsamples, seule trace d'accord. Les courbes de SOL et ZSamples gardent un fort
+relief vers 740–780 Hz, que la méthode n'a pas retenu.</p>
+<h3 id="hypothese-dorchestration">Hypothèse d'orchestration</h3>
+<p>Le bouché conserverait la région grave du cor et ajouterait une région vers 2,5 kHz. Hypothèse
+testable à l'écoute.</p>
 <h2 id="cor-sourdine-seche">Cor + sourdine sèche</h2>
 <figure><img src="../figures/variante-cor-sourdine-seche.png" alt="Résidu local médian. Gris : l&#x27;instrument sans sourdine (ou le soliste) dans SOL ; couleurs : la variante, corpus par cor" loading="lazy"><figcaption>Résidu local médian. Gris : l&#x27;instrument sans sourdine (ou le soliste) dans SOL ; couleurs : la variante, corpus par corpus. Traits : formants de la variante dans SOL — plein foncé répliqué, plein clair probable, tireté observé, pointillé rouge non retrouvé. ◆ : zone probable hors SOL.</figcaption></figure>
 
+<h3 id="mesure_1">Mesure</h3>
 <table>
 <thead>
 <tr>
@@ -255,11 +300,55 @@
 </tr>
 </tbody>
 </table>
+<p>Descripteurs globaux, instrument nu → variante, médianes sur les couples note × nuance communs, à nuance égale (spectres sans attaque, <code>descripteurs_variantes.py</code>). Un corpus absent du tableau n'a pas assez de couples communs. Le centroïde est sensible au bruit de fond quand la variante est beaucoup plus faible que l'instrument nu.</p>
+<table>
+<thead>
+<tr>
+<th>Corpus</th>
+<th>Couples note × nuance</th>
+<th>Centroïde</th>
+<th>Étendue / centroïde</th>
+<th>Part sous 1 kHz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SOL</td>
+<td>46</td>
+<td>559 → 557 Hz</td>
+<td>1,19 → 1,42</td>
+<td>0,93 → 0,91</td>
+</tr>
+<tr>
+<td>ZSamples</td>
+<td>32</td>
+<td>590 → 861 Hz</td>
+<td>1,16 → 1,00</td>
+<td>0,93 → 0,73</td>
+</tr>
+<tr>
+<td>Xsamples</td>
+<td>37</td>
+<td>532 → 1 818 Hz</td>
+<td>0,61 → 0,91</td>
+<td>0,96 → 0,34</td>
+</tr>
+</tbody>
+</table>
 <p><strong>Lecture.</strong> Par rapport à l'instrument nu (fiche SOL : 739, 2 216, 4 183) : 0 conservé, 3 disparus, 3 apparus.</p>
+<h3 id="interpretation-acoustique_1">Interprétation acoustique</h3>
+<p>Les trois formants de SOL sont nouveaux et observés seulement ; 987 et 1 863 Hz ont un voisin à un
+demi-ton dans ZSamples, sans couple strict. Les descripteurs divergent : SOL laisse la part sous
+1 kHz presque inchangée (0,93 → 0,91), ZSamples et Xsamples l'affaiblissent nettement. C'est compatible avec des sourdines de cor de
+conception différente.</p>
+<h3 id="hypothese-dorchestration_1">Hypothèse d'orchestration</h3>
+<p>Aucune hypothèse propre à cette variante : la mesure ne permet pas de dire ce que fait « la »
+sourdine sèche du cor.</p>
 <h2 id="journal">Journal</h2>
 <ul>
 <li><strong>2026-10-23/24</strong> — premières mesures (SOL, ZSamples) ; fiches suspendues (<code>_REPLICATION.md</code> § Sourdines : écart médian de 4 demi-tons entre corpus).</li>
 <li><strong>2026-12-03</strong> — mesures refaites depuis l'audio dans SOL, ZSamples, Xsamples et VO (<code>mesurer_variantes.py</code>), validation sous le protocole v1.3 § 9 (<code>Validation/variantes_validation.py</code>). Fiche générée.</li>
+<li><strong>2026-12-04</strong> — Fiche mise en trois niveaux (PROTOCOLE.md v1.3.2, § 8) ; descripteurs globaux nu → variante ajoutés à la mesure.</li>
 </ul>
 <footer>Référence formantique de l'orchestre — Yan Maresz · page produite par <code>construire_site.py</code> depuis les fiches et <code>Resultats-v7/</code>.</footer>
 </body>

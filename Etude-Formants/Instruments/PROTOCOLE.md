@@ -302,7 +302,7 @@ générée (v1.1).
 | `Scripts/v7-formants-2026/statut_formants.py` | `40a40077851e24a3` | |
 | `Scripts/v7-formants-2026/statut_protocole.py` | `f90a88c6add1e717` | version affichée 1.3.2 (v1.3.2) |
 | `Scripts/v7-formants-2026/exporter_csv.py` | `1eeba39030526ab5` | |
-| `Scripts/v7-site/construire_site.py` | `967156e0f490e224` | pages `variantes/` (v1.3) |
+| `Scripts/v7-site/construire_site.py` | `95f4fd93a5f83ba0` | pages `variantes/` (v1.3) ; page de revérification (v1.3.2, suite) |
 | `Scripts/v7-site/figures.py` | `9c1d77f7d07f548b` | |
 | `Scripts/v7-site/fig_simplifiee.py` | `fac77aa7b65d4fa6` | |
 | `Etude-Formants/Validation/permutation_5corpus.py` | `113e4e23f094d247` | |
@@ -311,9 +311,9 @@ générée (v1.1).
 | `Etude-Formants/Reproduction/reproduire.py` | `dd14d7c282bb6209` | niveau 2b (v1.3) |
 | `Scripts/v7-formants-2026/mesurer_variantes.py` | `908ccffe275af09e` | nouveau (v1.3) ; cor bouché (v1.3.1) |
 | `Etude-Formants/Validation/variantes_validation.py` | `49edf4b7a0b31c27` | nouveau (v1.3) ; règle du fragile (v1.3.1) |
-| `Scripts/v7-formants-2026/variantes_fiches.py` | `f3e4cc810e46f9df` | nouveau (v1.3) ; trois niveaux et descripteurs (v1.3.2) |
-| `Scripts/v7-formants-2026/textes_variantes.md` | `f0a296d4a1c0bc35` | nouveau (v1.3.2) : textes rédigés des variantes |
-| `Scripts/v7-formants-2026/descripteurs_variantes.py` | `3974bd792107693c` | nouveau (v1.3.2) |
+| `Scripts/v7-formants-2026/variantes_fiches.py` | `569907163fc18e38` | nouveau (v1.3) ; trois niveaux et descripteurs (v1.3.2) ; libellé du tableau (v1.3.2, suite) |
+| `Scripts/v7-formants-2026/textes_variantes.md` | `4caa13b3fe2a5120` | nouveau (v1.3.2) : textes rédigés des variantes ; corrigé (v1.3.2, suite) |
+| `Scripts/v7-formants-2026/descripteurs_variantes.py` | `ad481a92e58e988d` | nouveau (v1.3.2) ; à nuance égale (v1.3.2, suite) |
 | `Scripts/v7-formants-2026/propager_fiches.py` | `2150ac86e1bd6d74` | lignes de preuve sous « Mesure » (v1.3.2) |
 | `Scripts/v7-formants-2026/reverifier_anciennes.py` | `f93895f3c9b6c85c` | nouveau (v1.3.2), hors chaîne des statuts |
 | `Scripts/v7-site/fig_variantes.py` | `e839fc6fc44145f3` | nouveau (v1.3) |
@@ -325,7 +325,7 @@ des instruments sans formant dans SOL) → `statut_formants.py --tout --ecrire` 
 `figures.py` → `fig_simplifiee.py` → `construire_site.py`. Variantes (§ 9) : `mesurer_variantes.py`
 → `Validation/variantes_validation.py` → `variantes_fiches.py` → `fig_variantes.py` (après
 `figures.py`, qui réécrit `figures.json`) → `construire_site.py`. Contrôle :
-`Reproduction/reproduire.py` (rapport `reproduction-2026-12-04-1617.md` : **REPRODUIT**, niveau
+`Reproduction/reproduire.py` (rapport `reproduction-2026-12-04-1639.md` : **REPRODUIT**, niveau
 2b compris ; seul écart, un arrondi de 1 Hz déjà connu sur VO / trombone basse). Les fiches des
 22 instruments passent ensuite par `propager_fiches.py`.
 
@@ -395,3 +395,18 @@ des instruments sans formant dans SOL) → `statut_formants.py --tout --ecrire` 
   - **Revérification** de trois conclusions de l'ancienne étude (zone /o/–/ɑ/, « triple
     convergence » de la clarinette, harmon du trombone) : `_REVERIFICATION-ANCIENNES.md`,
     `reverifier_anciennes.py`. Hors chaîne des statuts.
+- **1.3.2 (suite) — 2026-12-04.** Relecture du jour. Aucune règle de mesure ni de statut ne
+  change.
+  - **Correction de méthode.** `descripteurs_variantes.py` comparait l'instrument nu et la
+    variante note par note, nuances moyennées en amplitude. Le ff dominait donc la référence,
+    face à des variantes souvent enregistrées en mf seulement. La comparaison se fait désormais
+    **à nuance égale**, par couple note × nuance.
+  - **Ce qui change.** Les valeurs des tableaux de descripteurs changent. Cinq comparaisons
+    disparaissent faute de nuance commune : le tuba avec sourdine dans SOL et quatre pupitres.
+    Trois verdicts secondaires de `_REVERIFICATION-ANCIENNES.md` § 3 changent ; ses conclusions
+    tiennent.
+  - **Textes corrigés** dans `textes_variantes.md`, là où ils ne suivaient plus les nouvelles
+    valeurs. En chemin, une erreur de fait est corrigée : la contrebasse avec piombo de
+    ZSamples retient 783, 1 759 et 2 487 Hz, et non « aucun ».
+  - **Site.** Page « Trois conclusions de l'ancienne étude, revérifiées » ajoutée, site
+    reconstruit.

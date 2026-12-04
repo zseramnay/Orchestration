@@ -1,25 +1,25 @@
 corpus,variante,notes_communes,centroide_nu_hz,centroide_var_hz,etendue_sur_centroide_nu,etendue_sur_centroide_var,energie_sous_1kHz_nu,energie_sous_1kHz_var,sens_volume
-SOL,Trombone ténor+cup,31,952,1018,1.15,0.99,0.74,0.69,baisse
-SOL,Trombone ténor+harmon,35,934,667,1.16,1.96,0.74,0.83,hausse
-SOL,Trombone ténor+sourdine sèche,31,952,790,1.15,1.06,0.74,0.83,mixte
-SOL,Trombone ténor+wah fermé,31,952,850,1.15,1.59,0.74,0.83,hausse
-SOL,Trombone ténor+wah ouvert,31,952,865,1.15,0.96,0.74,0.74,baisse
-ZSamples,Trombone ténor+cup,19,1427,1629,1.22,1.25,0.6,0.69,hausse
-ZSamples,Trombone ténor+harmon,19,1427,1375,1.22,1.76,0.6,0.74,hausse
-ZSamples,Trombone ténor+sourdine sèche,18,1433,1711,1.21,0.96,0.6,0.35,baisse
-ZSamples,Trombone ténor+wah fermé,19,1427,1137,1.22,1.52,0.6,0.74,hausse
-ZSamples,Trombone ténor+wah ouvert,18,1433,2064,1.21,1.1,0.6,0.41,baisse
-Xsamples,Trombone ténor+cup,33,1288,2408,0.88,0.9,0.53,0.36,mixte
-SOL,Trompette+cup,33,2305,3215,0.92,0.68,0.31,0.03,baisse
-SOL,Trompette+harmon,33,2305,4983,0.92,0.52,0.31,0.06,baisse
-SOL,Trompette+sourdine sèche,33,2305,2854,0.92,0.66,0.31,0.15,baisse
-SOL,Trompette+wah fermé,32,2301,2316,0.92,0.85,0.32,0.24,baisse
-SOL,Trompette+wah ouvert,33,2305,1131,0.92,0.89,0.31,0.69,mixte
-ZSamples,Trompette+cup,23,1746,1461,0.9,0.91,0.35,0.41,hausse
-ZSamples,Trompette+harmon,24,1771,1974,0.9,1.26,0.35,0.57,hausse
-ZSamples,Trompette+sourdine sèche,24,1771,2187,0.9,0.79,0.33,0.22,baisse
-ZSamples,Trompette+wah fermé,25,1794,1398,0.9,1.09,0.33,0.51,hausse
-ZSamples,Trompette+wah ouvert,25,1807,2263,0.9,0.81,0.32,0.11,baisse
-Xsamples,Trompette+cup,31,1390,1455,0.79,0.89,0.45,0.48,hausse
-Xsamples,Trompette+harmon,34,1411,2581,0.79,0.67,0.44,0.17,baisse
-Xsamples,Trompette+sourdine sèche,31,1390,1928,0.79,0.75,0.45,0.37,baisse
+SOL,Trombone ténor+cup,31,806,1018,1.03,0.99,0.79,0.69,baisse
+SOL,Trombone ténor+harmon,35,797,667,1.03,1.96,0.8,0.83,hausse
+SOL,Trombone ténor+sourdine sèche,31,806,790,1.03,1.06,0.79,0.83,hausse
+SOL,Trombone ténor+wah fermé,31,806,850,1.03,1.59,0.79,0.83,hausse
+SOL,Trombone ténor+wah ouvert,31,806,865,1.03,0.96,0.79,0.74,baisse
+ZSamples,Trombone ténor+cup,33,1051,951,0.92,1.06,0.62,0.76,hausse
+ZSamples,Trombone ténor+harmon,34,1047,697,1.01,1.55,0.63,0.89,hausse
+ZSamples,Trombone ténor+sourdine sèche,34,1047,1254,1.12,0.88,0.63,0.46,baisse
+ZSamples,Trombone ténor+wah fermé,33,1051,847,0.92,1.3,0.62,0.8,hausse
+ZSamples,Trombone ténor+wah ouvert,31,1422,1246,0.9,0.9,0.49,0.42,mixte
+Xsamples,Trombone ténor+cup,33,1185,2408,0.76,0.9,0.55,0.36,mixte
+SOL,Trompette+cup,33,1822,3215,0.78,0.68,0.31,0.03,baisse
+SOL,Trompette+harmon,33,1822,4983,0.78,0.52,0.31,0.06,baisse
+SOL,Trompette+sourdine sèche,33,1822,2854,0.78,0.66,0.31,0.15,baisse
+SOL,Trompette+wah fermé,32,1816,2316,0.78,0.85,0.31,0.24,mixte
+SOL,Trompette+wah ouvert,33,1822,1131,0.78,0.89,0.31,0.69,hausse
+ZSamples,Trompette+cup,36,1622,1382,0.83,0.86,0.35,0.39,hausse
+ZSamples,Trompette+harmon,37,1607,1308,0.83,1.55,0.34,0.71,hausse
+ZSamples,Trompette+sourdine sèche,37,1665,2097,0.83,0.74,0.32,0.2,baisse
+ZSamples,Trompette+wah fermé,33,1618,1231,0.83,0.99,0.32,0.53,hausse
+ZSamples,Trompette+wah ouvert,35,1807,2045,0.79,0.75,0.3,0.09,baisse
+Xsamples,Trompette+cup,31,1318,1455,0.67,0.89,0.44,0.48,hausse
+Xsamples,Trompette+harmon,32,1324,2611,0.67,0.67,0.45,0.17,mixte
+Xsamples,Trompette+sourdine sèche,31,1318,1928,0.67,0.75,0.44,0.37,mixte

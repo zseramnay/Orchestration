@@ -48,13 +48,13 @@ source: Validation/variantes.json (2026-12-03, 5000 tirages)
 | — | apparu : 1 174 Hz |
 | — | apparu : 4 695 Hz |
 
-Descripteurs globaux, instrument nu → variante, médianes sur les notes communes (spectres sans attaque, `descripteurs_variantes.py`). Le centroïde est sensible au bruit de fond quand la variante est beaucoup plus faible que l'instrument nu.
+Descripteurs globaux, instrument nu → variante, médianes sur les couples note × nuance communs, à nuance égale (spectres sans attaque, `descripteurs_variantes.py`). Un corpus absent du tableau n'a pas assez de couples communs. Le centroïde est sensible au bruit de fond quand la variante est beaucoup plus faible que l'instrument nu.
 
-| Corpus | Notes communes | Centroïde | Étendue / centroïde | Part sous 1 kHz |
+| Corpus | Couples note × nuance | Centroïde | Étendue / centroïde | Part sous 1 kHz |
 |---|---|---|---|---|
-| SOL | 42 | 719 → 754 Hz | 1,27 → 2,11 | 0,86 → 0,90 |
-| ZSamples | 16 | 736 → 1 395 Hz | 1,16 → 1,20 | 0,88 → 0,63 |
-| Xsamples | 24 | 782 → 2 713 Hz | 1,00 → 1,00 | 0,85 → 0,42 |
+| SOL | 42 | 580 → 754 Hz | 1,15 → 2,11 | 0,93 → 0,90 |
+| ZSamples | 30 | 609 → 1 125 Hz | 1,16 → 1,39 | 0,93 → 0,73 |
+| Xsamples | 24 | 538 → 2 713 Hz | 0,56 → 1,00 | 0,96 → 0,42 |
 
 **Lecture.** Par rapport à l'instrument nu (fiche SOL : 739, 2 216, 4 183) : 0 conservé, 3 disparus, 3 apparus.
 
@@ -97,21 +97,21 @@ testable à l'écoute.
 | — | apparu : 1 318 Hz |
 | — | apparu : 987 Hz |
 
-Descripteurs globaux, instrument nu → variante, médianes sur les notes communes (spectres sans attaque, `descripteurs_variantes.py`). Le centroïde est sensible au bruit de fond quand la variante est beaucoup plus faible que l'instrument nu.
+Descripteurs globaux, instrument nu → variante, médianes sur les couples note × nuance communs, à nuance égale (spectres sans attaque, `descripteurs_variantes.py`). Un corpus absent du tableau n'a pas assez de couples communs. Le centroïde est sensible au bruit de fond quand la variante est beaucoup plus faible que l'instrument nu.
 
-| Corpus | Notes communes | Centroïde | Étendue / centroïde | Part sous 1 kHz |
+| Corpus | Couples note × nuance | Centroïde | Étendue / centroïde | Part sous 1 kHz |
 |---|---|---|---|---|
-| SOL | 46 | 697 → 557 Hz | 1,28 → 1,42 | 0,86 → 0,91 |
-| ZSamples | 17 | 741 → 1 079 Hz | 1,15 → 1,02 | 0,88 → 0,61 |
-| Xsamples | 37 | 788 → 1 818 Hz | 1,03 → 0,91 | 0,84 → 0,34 |
+| SOL | 46 | 559 → 557 Hz | 1,19 → 1,42 | 0,93 → 0,91 |
+| ZSamples | 32 | 590 → 861 Hz | 1,16 → 1,00 | 0,93 → 0,73 |
+| Xsamples | 37 | 532 → 1 818 Hz | 0,61 → 0,91 | 0,96 → 0,34 |
 
 **Lecture.** Par rapport à l'instrument nu (fiche SOL : 739, 2 216, 4 183) : 0 conservé, 3 disparus, 3 apparus.
 
 ### Interprétation acoustique
 
 Les trois formants de SOL sont nouveaux et observés seulement ; 987 et 1 863 Hz ont un voisin à un
-demi-ton dans ZSamples, sans couple strict. Les descripteurs divergent : SOL renforce le grave,
-ZSamples et Xsamples l'affaiblissent nettement. C'est compatible avec des sourdines de cor de
+demi-ton dans ZSamples, sans couple strict. Les descripteurs divergent : SOL laisse la part sous
+1 kHz presque inchangée (0,93 → 0,91), ZSamples et Xsamples l'affaiblissent nettement. C'est compatible avec des sourdines de cor de
 conception différente.
 
 ### Hypothèse d'orchestration

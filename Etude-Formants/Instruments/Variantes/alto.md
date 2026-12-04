@@ -42,20 +42,20 @@ source: Validation/variantes.json (2026-12-03, 5000 tirages)
 | 3 517 Hz | disparu |
 | 4 974 Hz | disparu |
 
-Descripteurs globaux, instrument nu → variante, médianes sur les notes communes (spectres sans attaque, `descripteurs_variantes.py`). Le centroïde est sensible au bruit de fond quand la variante est beaucoup plus faible que l'instrument nu.
+Descripteurs globaux, instrument nu → variante, médianes sur les couples note × nuance communs, à nuance égale (spectres sans attaque, `descripteurs_variantes.py`). Un corpus absent du tableau n'a pas assez de couples communs. Le centroïde est sensible au bruit de fond quand la variante est beaucoup plus faible que l'instrument nu.
 
-| Corpus | Notes communes | Centroïde | Étendue / centroïde | Part sous 1 kHz |
+| Corpus | Couples note × nuance | Centroïde | Étendue / centroïde | Part sous 1 kHz |
 |---|---|---|---|---|
-| SOL | 32 | 2 517 → 3 670 Hz | 0,79 → 0,85 | 0,25 → 0,31 |
-| ZSamples | 28 | 1 594 → 2 273 Hz | 1,02 → 1,13 | 0,52 → 0,45 |
-| VO | 34 | 1 779 → 1 847 Hz | 1,01 → 1,30 | 0,41 → 0,60 |
+| SOL | 32 | 2 535 → 3 670 Hz | 0,78 → 0,85 | 0,25 → 0,31 |
+| ZSamples | 56 | 1 740 → 2 528 Hz | 0,99 → 1,06 | 0,49 → 0,42 |
+| VO | 102 | 1 832 → 1 869 Hz | 0,98 → 1,30 | 0,39 → 0,62 |
 
 **Lecture.** Aucun formant retenu dans SOL. Par rapport à l'instrument nu (fiche SOL : 1 318, 2 091, 3 517, 4 974) : 0 conservé, 4 disparus, 0 apparu.
 
 ### Interprétation acoustique
 
 Aucun formant retenu dans SOL, ZSamples ni VO. Le centroïde de SOL monte fortement
-(2 517 → 3 670 Hz), ce qui appelle la même réserve que pour le violon avec piombo : un signal très
+(2 535 → 3 670 Hz), ce qui appelle la même réserve que pour le violon avec piombo : un signal très
 atténué laisse plus de poids au bruit de fond.
 
 ### Hypothèse d'orchestration
@@ -91,13 +91,13 @@ Aucune hypothèse propre à cette variante.
 | — | apparu : 4 183 Hz |
 | — | apparu : 2 958 Hz |
 
-Descripteurs globaux, instrument nu → variante, médianes sur les notes communes (spectres sans attaque, `descripteurs_variantes.py`). Le centroïde est sensible au bruit de fond quand la variante est beaucoup plus faible que l'instrument nu.
+Descripteurs globaux, instrument nu → variante, médianes sur les couples note × nuance communs, à nuance égale (spectres sans attaque, `descripteurs_variantes.py`). Un corpus absent du tableau n'a pas assez de couples communs. Le centroïde est sensible au bruit de fond quand la variante est beaucoup plus faible que l'instrument nu.
 
-| Corpus | Notes communes | Centroïde | Étendue / centroïde | Part sous 1 kHz |
+| Corpus | Couples note × nuance | Centroïde | Étendue / centroïde | Part sous 1 kHz |
 |---|---|---|---|---|
-| SOL | 38 | 1 785 → 1 633 Hz | 0,92 → 1,20 | 0,42 → 0,58 |
-| ZSamples | 28 | 1 594 → 1 349 Hz | 1,02 → 1,32 | 0,52 → 0,69 |
-| VO | 34 | 1 779 → 1 406 Hz | 1,01 → 1,22 | 0,41 → 0,58 |
+| SOL | 114 | 1 820 → 1 667 Hz | 0,91 → 1,20 | 0,41 → 0,57 |
+| ZSamples | 56 | 1 740 → 1 461 Hz | 0,99 → 1,27 | 0,49 → 0,68 |
+| VO | 102 | 1 832 → 1 410 Hz | 0,98 → 1,22 | 0,39 → 0,58 |
 
 **Lecture.** Par rapport à l'instrument nu (fiche SOL : 1 318, 2 091, 3 517, 4 974) : 1 conservé, 3 disparus, 3 apparus.
 
@@ -136,11 +136,11 @@ La sourdine assombrirait l'alto de façon prévisible, quel que soit l'instrumen
 | — | apparu : 4 183 Hz |
 | — | apparu : 2 348 Hz |
 
-Descripteurs globaux, instrument soliste → variante, médianes sur les notes communes (spectres sans attaque, `descripteurs_variantes.py`). Le centroïde est sensible au bruit de fond quand la variante est beaucoup plus faible que l'instrument soliste.
+Descripteurs globaux, instrument soliste → variante, médianes sur les couples note × nuance communs, à nuance égale (spectres sans attaque, `descripteurs_variantes.py`). Un corpus absent du tableau n'a pas assez de couples communs. Le centroïde est sensible au bruit de fond quand la variante est beaucoup plus faible que l'instrument soliste.
 
-| Corpus | Notes communes | Centroïde | Étendue / centroïde | Part sous 1 kHz |
+| Corpus | Couples note × nuance | Centroïde | Étendue / centroïde | Part sous 1 kHz |
 |---|---|---|---|---|
-| SOL | 37 | 1 791 → 1 837 Hz | 0,92 → 0,92 | 0,41 → 0,40 |
+| SOL | 74 | 1 900 → 1 802 Hz | 0,91 → 0,90 | 0,40 → 0,40 |
 
 **Lecture.** Aucun autre corpus ne contient ce pupitre : ses formants restent « observés ». La comparaison au soliste ci-dessous est descriptive : le pupitre (VSL) et le soliste (IRCAM) ne sont pas le même enregistrement. Par rapport à l'instrument soliste (fiche SOL : 1 318, 2 091, 3 517, 4 974) : 0 conservé, 4 disparus, 2 apparus.
 
@@ -175,18 +175,11 @@ Aucune hypothèse propre à cette variante.
 | 4 974 Hz | disparu |
 | — | apparu : 4 183 Hz |
 
-Descripteurs globaux, instrument soliste → variante, médianes sur les notes communes (spectres sans attaque, `descripteurs_variantes.py`). Le centroïde est sensible au bruit de fond quand la variante est beaucoup plus faible que l'instrument soliste.
-
-| Corpus | Notes communes | Centroïde | Étendue / centroïde | Part sous 1 kHz |
-|---|---|---|---|---|
-| SOL | 19 | 1 779 → 2 355 Hz | 0,92 → 1,06 | 0,41 → 0,48 |
-
 **Lecture.** Aucun autre corpus ne contient ce pupitre : ses formants restent « observés ». La comparaison au soliste ci-dessous est descriptive : le pupitre (VSL) et le soliste (IRCAM) ne sont pas le même enregistrement. Par rapport à l'instrument soliste (fiche SOL : 1 318, 2 091, 3 517, 4 974) : 0 conservé, 4 disparus, 1 apparu.
 
 ### Interprétation acoustique
 
-Le pupitre garde 4 183 Hz. Le centroïde monte (1 779 → 2 355 Hz), à l'inverse de l'alto solo avec
-sourdine ; les deux ne sont pas le même enregistrement, et seules 19 notes sont communes.
+Le pupitre garde 4 183 Hz. Ses sons sont enregistrés aux nuances p et f, absentes du soliste (pp, mf, ff) : à nuance égale, les descripteurs ne sont pas comparables.
 
 ### Hypothèse d'orchestration
 

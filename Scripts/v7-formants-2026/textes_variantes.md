@@ -140,8 +140,8 @@ Voir la harmon : les deux sourdines élargiraient le son du trombone. Hypothèse
 ### Interprétation acoustique
 
 La wah ouverte est la seule sourdine qui conserve un formant du trombone nu, 2 091 Hz, et il y est
-probable (SOL + ZSamples). Le 1 479 Hz de SOL n'est pas retrouvé dans ZSamples. Les deux corpus
-s'accordent sur une baisse de l'étendue relative du spectre.
+probable (SOL + ZSamples). Le 1 479 Hz de SOL n'est pas retrouvé dans ZSamples. À nuance égale,
+l'étendue relative du spectre baisse dans SOL et ne bouge pas dans ZSamples.
 
 ### Hypothèse d'orchestration
 
@@ -153,8 +153,8 @@ Hypothèse testable : écoute comparée de la wah ouverte, de la wah fermée et 
 ### Interprétation acoustique
 
 Les trois formants de SOL sont nouveaux et observés seulement ; 987 et 1 863 Hz ont un voisin à un
-demi-ton dans ZSamples, sans couple strict. Les descripteurs divergent : SOL renforce le grave,
-ZSamples et Xsamples l'affaiblissent nettement. C'est compatible avec des sourdines de cor de
+demi-ton dans ZSamples, sans couple strict. Les descripteurs divergent : SOL laisse la part sous
+1 kHz presque inchangée (0,93 → 0,91), ZSamples et Xsamples l'affaiblissent nettement. C'est compatible avec des sourdines de cor de
 conception différente.
 
 ### Hypothèse d'orchestration
@@ -181,8 +181,8 @@ testable à l'écoute.
 ### Interprétation acoustique
 
 Un seul formant proche de l'instrument nu (1 396 Hz contre 1 479 Hz) ; les autres sont nouveaux, et
-aucun n'est retrouvé dans ZSamples. Dans SOL, le centroïde monte de 443 à 764 Hz et la part sous
-1 kHz baisse : la sourdine y amincit le son ; ZSamples ne le confirme pas.
+aucun n'est retrouvé dans ZSamples. Dans SOL, les sons avec sourdine sont enregistrés aux nuances p et f, absentes de l'instrument nu (pp, mf, ff) : à nuance égale, les descripteurs ne sont pas comparables.
+Dans ZSamples, le centroïde monte un peu (425 → 489 Hz) et la part sous 1 kHz ne change pas.
 
 ### Hypothèse d'orchestration
 
@@ -231,7 +231,7 @@ l'écoute, sur plusieurs violons.
 ### Interprétation acoustique
 
 Aucun formant retenu dans SOL. Les descripteurs divergent entre corpus, et le centroïde de SOL
-monte fortement (2 899 → 4 881 Hz). Une montée aussi forte sous une sourdine lourde est plus
+monte fortement (2 914 → 4 881 Hz). Une montée aussi forte sous une sourdine lourde est plus
 compatible avec un bruit de fond qui pèse davantage sur un signal très atténué qu'avec une
 propriété de la sourdine.
 
@@ -257,7 +257,7 @@ La sourdine assombrirait l'alto de façon prévisible, quel que soit l'instrumen
 ### Interprétation acoustique
 
 Aucun formant retenu dans SOL, ZSamples ni VO. Le centroïde de SOL monte fortement
-(2 517 → 3 670 Hz), ce qui appelle la même réserve que pour le violon avec piombo : un signal très
+(2 535 → 3 670 Hz), ce qui appelle la même réserve que pour le violon avec piombo : un signal très
 atténué laisse plus de poids au bruit de fond.
 
 ### Hypothèse d'orchestration
@@ -305,8 +305,8 @@ Aucune hypothèse propre à cette variante.
 
 ### Interprétation acoustique
 
-Variante absente de SOL : seuls les formants de ZSamples sont rapportés, et aucun n'est retenu.
-Un seul corpus.
+Variante absente de SOL : seuls les formants de ZSamples sont rapportés. ZSamples retient 783,
+1 759 et 2 487 Hz, observés dans ce seul corpus.
 
 ### Hypothèse d'orchestration
 
@@ -330,8 +330,8 @@ pupitre et un soliste enregistrés dans la même salle.
 
 ### Interprétation acoustique
 
-Aucun formant retenu. Les descripteurs vont dans le sens du violon solo avec sourdine : spectre plus
-large, part sous 1 kHz plus forte.
+Aucun formant retenu. Les sons du pupitre ne partagent pas assez de notes à nuance égale avec le
+soliste pour comparer les descripteurs.
 
 ### Hypothèse d'orchestration
 
@@ -352,8 +352,7 @@ Aucune hypothèse propre à cette variante.
 
 ### Interprétation acoustique
 
-Le pupitre garde 4 183 Hz. Le centroïde monte (1 779 → 2 355 Hz), à l'inverse de l'alto solo avec
-sourdine ; les deux ne sont pas le même enregistrement, et seules 19 notes sont communes.
+Le pupitre garde 4 183 Hz. Ses sons sont enregistrés aux nuances p et f, absentes du soliste (pp, mf, ff) : à nuance égale, les descripteurs ne sont pas comparables.
 
 ### Hypothèse d'orchestration
 
@@ -375,7 +374,7 @@ Aucune hypothèse propre à cette variante.
 ### Interprétation acoustique
 
 Le pupitre passe à 1 479 et 3 134 Hz, sans formant commun avec le pupitre sans sourdine. Un seul
-corpus, 19 notes communes avec le soliste.
+corpus ; pas assez de notes à nuance égale avec le soliste pour comparer les descripteurs.
 
 ### Hypothèse d'orchestration
 
@@ -385,7 +384,7 @@ Aucune hypothèse propre à cette variante.
 
 ### Interprétation acoustique
 
-4 183 Hz est voisin du 3 948 Hz du soliste, 1 660 Hz est nouveau. Les descripteurs bougent peu.
+4 183 Hz est voisin du 3 948 Hz du soliste, 1 660 Hz est nouveau. Les sons du pupitre sont enregistrés aux nuances p et f, absentes du soliste (pp, mf, ff) : à nuance égale, les descripteurs ne sont pas comparables.
 Comparaison indicative, un seul corpus.
 
 ### Hypothèse d'orchestration
